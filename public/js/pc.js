@@ -7,6 +7,7 @@ async function showCode() {
     // the phone cannot open "localhost", it needs the Wi-Fi address of this computer
     const res = await fetch('/api/address');
     address = (await res.json()).address;
+    if (address?.startsWith('https:')) help.textContent = "Scan this code with your phone's camera.";
   } else if (location.protocol === 'https:') {
     help.textContent = "Scan this code with your phone's camera.";
   }

@@ -13,6 +13,7 @@ Scan a plant, read the diagnosis and follow the tasks.
 4. `npm run db`
 5. `npm run dev`
 6. Open http://localhost:5000 on the computer and scan the QR code with your phone (same Wi-Fi)
+7. For the live camera, phones need https: in VS Code open Ports, forward 5000, make it Public, and write that link in `.env` as `APP_URL`
 
 Nabta is a phone app. To see it on a computer, press F12, choose the phone view (Ctrl+Shift+M) and reload.
 

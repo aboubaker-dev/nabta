@@ -37,6 +37,9 @@ app.use('/api/tasks', taskRoutes);
 
 // العنوان ديال هاد الـ PC فالويفي، باش التيليفون يحل التطبيق (QR)
 app.get('/api/address', (req, res) => {
+  // الرابط ديال https من Ports، مكتوب فـ .env
+  if (process.env.APP_URL) return res.json({ address: process.env.APP_URL });
+
   const networks = Object.entries(os.networkInterfaces())
     .filter(([name]) => !/virtual|vethernet|vmware|vbox|wsl|docker/i.test(name))
     .flatMap(([, addresses]) => addresses)
