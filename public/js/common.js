@@ -8,7 +8,7 @@ async function api(url, options = {}) {
   const res = await fetch('/api' + url, options);
 
   // the session is finished
-  if (res.status === 401 && !url.startsWith('/auth')) logout();
+  if (res.status === 401 && !['/auth/login', '/auth/register'].includes(url)) logout();
 
   const data = await res.json();
   if (!res.ok) {
@@ -78,8 +78,26 @@ const photos = {};
 
 async function getPlants() {
   const { plants } = await api('/plants');
-  plants.forEach(plant => (photos[plant.id] = plant.photo));
+  for (const plant of plants) {
+    photos[plant.id] = plant.photo;
+    if (!plant.photo) sendOldPhoto(plant.id);
+  }
   return plants;
+}
+
+// Before, the photos were saved only in this browser.
+// We send them to the backend, so they appear on the other devices.
+async function sendOldPhoto(plantId) {
+  const old = localStorage.getItem('photo-' + plantId);
+  if (!old) return;
+  try {
+    const bytes = Uint8Array.from(atob(old.split(',')[1]), letter => letter.charCodeAt(0));
+    const data = new FormData();
+    data.append('image', new Blob([bytes], { type: 'image/jpeg' }), 'plant.jpg');
+    await api(`/plants/${plantId}/photo`, { method: 'PATCH', body: data });
+  } catch (error) {
+    console.error(error);
+  }
 }
 
 function plantPhoto(plantId) {

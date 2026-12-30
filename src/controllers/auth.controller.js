@@ -47,4 +47,18 @@ async function login(req, res) {
   }
 }
 
-module.exports = { register, login };
+// شكون اللي داخل دابا
+async function me(req, res) {
+  try {
+    const user = await prisma.user.findUnique({
+      where: { id: req.user.id },
+      select: { name: true, email: true },
+    });
+    if (!user) return res.status(401).json({ error: 'المرجو تسجيل الدخول.' });
+    res.json({ success: true, user });
+  } catch (error) {
+    res.status(500).json({ error: 'خطأ في جلب الحساب.' });
+  }
+}
+
+module.exports = { register, login, me };

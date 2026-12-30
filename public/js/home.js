@@ -1,3 +1,10 @@
+async function showAccount() {
+  const { user } = await api('/auth/me');
+  const box = document.getElementById('account');
+  box.textContent = `Hi ${user.name} (${user.email})`;
+  box.hidden = false;
+}
+
 async function loadHome() {
   try {
     const plants = await getPlants();
@@ -28,6 +35,7 @@ async function loadHome() {
 }
 
 if (token) {
+  showAccount().catch(console.error);
   loadHome();
   listenTasks(document.getElementById('today'), loadHome);
 }

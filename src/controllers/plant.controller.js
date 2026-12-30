@@ -30,4 +30,20 @@ async function getPlantDetails(req, res) {
   }
 }
 
-module.exports = { getMyPlants, getPlantDetails };
+// تصويرة قديمة كانت غير فالتيليفون، كتسجل هنا
+async function savePhoto(req, res) {
+  try {
+    if (!req.file) return res.status(400).json({ error: 'المرجو إرفاق صورة النبتة.' });
+
+    const photo = `data:${req.file.mimetype};base64,${req.file.buffer.toString('base64')}`;
+    const result = await prisma.plant.updateMany({
+      where: { id: req.params.id, userId: req.user.id, photo: null },
+      data: { photo },
+    });
+    res.json({ success: true, saved: result.count === 1 });
+  } catch (error) {
+    res.status(500).json({ error: 'خطأ في حفظ الصورة.' });
+  }
+}
+
+module.exports = { getMyPlants, getPlantDetails, savePhoto };

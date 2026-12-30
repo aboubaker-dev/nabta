@@ -42,6 +42,7 @@ main { max-width: 1400px; margin: auto; padding: 24px 20px 130px; }
 
 .link { min-height: 44px; color: var(--green); font-weight: 500; }
 .grey { color: var(--grey); }
+.account-name { margin-bottom: 12px; overflow-wrap: anywhere; }
 .error { min-height: 24px; color: #b3261e; }
 .credit { margin-top: 28px; font-size: 13px; color: var(--grey); }
 .credit a, .sheet .empty a { text-decoration: underline; }
