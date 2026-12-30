@@ -39,6 +39,48 @@ function showMenu() {
     ${tab('profile.html', 'Profile', 'user')}`;
 }
 
+// ---------- The green button opens the camera ----------
+// Draws the photo smaller, so it is quick to send
+function resize(source, width, height, max) {
+  const scale = Math.min(1, max / Math.max(width, height));
+  const canvas = document.createElement('canvas');
+  canvas.width = width * scale;
+  canvas.height = height * scale;
+  canvas.getContext('2d').drawImage(source, 0, 0, canvas.width, canvas.height);
+  return canvas;
+}
+
+// With https, the scan page shows the live camera.
+// Without it, the camera of the phone opens at once, and the scan page receives the photo.
+function openPhoneCamera(page) {
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.accept = 'image/*';
+  input.setAttribute('capture', 'environment');
+  input.hidden = true;
+  document.body.append(input);
+
+  input.addEventListener('change', async function () {
+    try {
+      const image = await createImageBitmap(input.files[0]);
+      sessionStorage.setItem('taken', resize(image, image.width, image.height, 800).toDataURL('image/jpeg', 0.85));
+    } catch (error) {
+      console.error(error); // the scan page then shows its two buttons
+    }
+    location.href = page;
+  });
+  // the camera was closed without a photo: the scan page also has "Upload a photo"
+  input.addEventListener('cancel', () => { location.href = page; });
+  input.click();
+}
+
+document.addEventListener('click', function (event) {
+  const link = event.target.closest('a[href^="scan.html"]');
+  if (!link || navigator.mediaDevices) return;
+  event.preventDefault();
+  openPhoneCamera(link.href);
+});
+
 // ---------- Window from the bottom ----------
 function openSheet(html) {
   const sheet = document.createElement('dialog');

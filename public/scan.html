@@ -18,10 +18,10 @@
       <video id="video" autoplay playsinline muted></video>
       <img id="preview" alt="" hidden>
       <a class="round" href="index.html" aria-label="Back"><i class="icon back"></i></a>
-      <h1>Frame your plant</h1>
+      <h1>Scan your plant</h1>
       <div class="frame"><i></i></div>
       <p id="message" role="alert"></p>
-      <div id="cameraHelp" class="camera-help" role="alert" hidden><h2></h2><p></p><button class="button white"></button></div>
+      <div id="cameraHelp" class="camera-help" role="alert" hidden><h2></h2><p></p><button class="button white"></button><button class="button upload"><i class="icon photo"></i>Upload a photo</button></div>
 
       <div class="controls">
         <div class="parts" id="parts" aria-label="What should we check?">
@@ -30,7 +30,7 @@
           <button data-part="soil">Soil</button>
         </div>
         <div class="shoot">
-          <button class="round" id="upload" aria-label="Upload a photo"><i class="icon photo"></i></button>
+          <button class="side" id="upload"><span class="round"><i class="icon photo"></i></span>Upload</button>
           <button class="shutter" id="shutter" aria-label="Take the photo"><i class="icon scan"></i></button>
         </div>
         <input id="file" type="file" accept="image/*" hidden>

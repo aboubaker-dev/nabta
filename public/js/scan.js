@@ -25,10 +25,9 @@ async function startCamera() {
   cameraHelp.hidden = true;
   message.textContent = '';
 
-  // phones give the live camera only to https pages
+  // no live camera on this address: the button opens the camera of the phone
   if (!navigator.mediaDevices) {
-    showCameraHelp('The live camera needs the https link',
-      'This page was opened with http. Open the https link of the app, or take a photo here.', 'Take a photo');
+    showCameraHelp('', 'Take a photo, or choose one that you already have.', 'Open the camera');
     return;
   }
 
@@ -52,15 +51,22 @@ async function startCamera() {
   }
 }
 
+// one place for the text: in the middle, above the buttons if they are open
+function say(text) {
+  if (cameraHelp.hidden) message.textContent = text;
+  else cameraHelp.querySelector('p').textContent = text;
+}
+
 function showCameraHelp(title, text, button) {
   cameraHelp.querySelector('h2').textContent = title;
   cameraHelp.querySelector('p').textContent = text;
-  cameraHelp.querySelector('button').textContent = button;
+  cameraHelp.querySelector('.white').textContent = button;
   cameraHelp.hidden = false;
 }
 
-cameraHelp.querySelector('button').addEventListener('click', () =>
+cameraHelp.querySelector('.white').addEventListener('click', () =>
   navigator.mediaDevices ? startCamera() : phoneCamera.click());
+cameraHelp.querySelector('.upload').addEventListener('click', () => file.click());
 
 function stopCamera() {
   if (stream) stream.getTracks().forEach(track => track.stop());
@@ -91,7 +97,7 @@ async function readPhoto(event) {
     const image = await createImageBitmap(photo);
     scan(image, image.width, image.height);
   } catch (error) {
-    message.textContent = 'This photo cannot be read. Try a JPG or a PNG.';
+    say('This photo cannot be read. Try a JPG or a PNG.');
   }
   event.target.value = '';
 }
@@ -100,16 +106,6 @@ file.addEventListener('change', readPhoto);
 phoneCamera.addEventListener('change', readPhoto);
 
 // ---------- Scan ----------
-// Draws the photo smaller, so it is quick to send
-function resize(source, width, height, max) {
-  const scale = Math.min(1, max / Math.max(width, height));
-  const canvas = document.createElement('canvas');
-  canvas.width = width * scale;
-  canvas.height = height * scale;
-  canvas.getContext('2d').drawImage(source, 0, 0, canvas.width, canvas.height);
-  return canvas;
-}
-
 // Water, soil, insects, light: one after the other while the AI works
 function showSteps() {
   let number = 0;
@@ -144,11 +140,12 @@ async function scan(source, width, height) {
     clearInterval(timer);
     scanner.classList.remove('busy');
     preview.hidden = true;
-    if (error.status === 422) message.textContent = 'No plant found in this photo. Move closer and try again.';
-    else if (error.status === 429) message.textContent = 'Too many scans. Wait a minute and try again.';
-    else if (error.status === 503) message.textContent = 'The AI key is missing or wrong.';
-    else if (error.status === 502) message.textContent = 'The AI is busy right now. Try again in a minute.';
-    else message.textContent = 'The scan failed. Try again.';
+    if (!stream) startCamera(); // shows the two buttons again
+    if (error.status === 422) say('No plant found in this photo. Move closer and try again.');
+    else if (error.status === 429) say('Too many scans. Wait a minute and try again.');
+    else if (error.status === 503) say('The AI key is missing or wrong.');
+    else if (error.status === 502) say('The AI is busy right now. Try again in a minute.');
+    else say('The scan failed. Try again.');
   }
 }
 
@@ -176,4 +173,15 @@ function showResult({ plant, aiDetails }, photo) {
   document.querySelector('main').scrollTo(0, 0);
 }
 
-startCamera();
+// the photo was already taken with the green button of another page
+async function start() {
+  const taken = sessionStorage.getItem('taken');
+  sessionStorage.removeItem('taken');
+  if (!taken) return startCamera();
+  const image = new Image();
+  image.src = taken;
+  await image.decode();
+  scan(image, image.naturalWidth, image.naturalHeight);
+}
+
+start();
