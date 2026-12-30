@@ -1,4 +1,6 @@
 // The 3 messages of the first visit
+translatePage();
+listenLangButton();
 const welcome = document.getElementById('welcome');
 const words = document.getElementById('words').children;
 const dots = document.getElementById('dots').children;
@@ -12,7 +14,7 @@ function show(number) {
     words[i].classList.toggle('on', i === step);
     dots[i].classList.toggle('on', i === step);
   }
-  next.textContent = step === words.length - 1 ? 'Start' : 'Next';
+  next.textContent = step === words.length - 1 ? t('Start') : t('Next');
 }
 
 function finish() {
@@ -28,5 +30,5 @@ let startX = 0;
 welcome.addEventListener('touchstart', event => { startX = event.touches[0].clientX; }, { passive: true });
 welcome.addEventListener('touchend', event => {
   const move = event.changedTouches[0].clientX - startX;
-  if (Math.abs(move) > 50) show(step + (move < 0 ? 1 : -1));
+  if (Math.abs(move) > 50) show(step + (move < 0 === (lang === 'en') ? 1 : -1));
 });

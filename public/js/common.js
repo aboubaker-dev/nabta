@@ -1,4 +1,6 @@
 // Used by all the pages
+translatePage();
+listenLangButton();
 
 const token = localStorage.getItem('token');
 
@@ -26,7 +28,7 @@ function logout() {
 
 // ---------- Bottom buttons ----------
 function tab(page, name, picture) {
-  return `<a class="tab ${page === thisPage ? 'active' : ''}" href="${page}">${icon(picture)}${name}</a>`;
+  return `<a class="tab ${page === thisPage ? 'active' : ''}" href="${page}">${icon(picture)}${t(name)}</a>`;
 }
 
 function showMenu() {
@@ -34,52 +36,10 @@ function showMenu() {
   document.getElementById('tabs').innerHTML = `
     ${tab('index.html', 'Home', 'home')}
     ${tab('plants.html', 'Plants', 'plants')}
-    <a class="scan-tab" href="scan.html" aria-label="Scan a plant">${icon('scan')}</a>
+    <a class="scan-tab" href="scan.html" aria-label="${t('Scan a plant')}">${icon('scan')}</a>
     ${tab('tasks.html', 'Tasks', 'tasks')}
     ${tab('profile.html', 'Profile', 'user')}`;
 }
-
-// ---------- The green button opens the camera ----------
-// Draws the photo smaller, so it is quick to send
-function resize(source, width, height, max) {
-  const scale = Math.min(1, max / Math.max(width, height));
-  const canvas = document.createElement('canvas');
-  canvas.width = width * scale;
-  canvas.height = height * scale;
-  canvas.getContext('2d').drawImage(source, 0, 0, canvas.width, canvas.height);
-  return canvas;
-}
-
-// With https, the scan page shows the live camera.
-// Without it, the camera of the phone opens at once, and the scan page receives the photo.
-function openPhoneCamera(page) {
-  const input = document.createElement('input');
-  input.type = 'file';
-  input.accept = 'image/*';
-  input.setAttribute('capture', 'environment');
-  input.hidden = true;
-  document.body.append(input);
-
-  input.addEventListener('change', async function () {
-    try {
-      const image = await createImageBitmap(input.files[0]);
-      sessionStorage.setItem('taken', resize(image, image.width, image.height, 800).toDataURL('image/jpeg', 0.85));
-    } catch (error) {
-      console.error(error); // the scan page then shows its two buttons
-    }
-    location.href = page;
-  });
-  // the camera was closed without a photo: the scan page also has "Upload a photo"
-  input.addEventListener('cancel', () => { location.href = page; });
-  input.click();
-}
-
-document.addEventListener('click', function (event) {
-  const link = event.target.closest('a[href^="scan.html"]');
-  if (!link || navigator.mediaDevices) return;
-  event.preventDefault();
-  openPhoneCamera(link.href);
-});
 
 // ---------- Window from the bottom ----------
 function openSheet(html) {
@@ -98,11 +58,11 @@ function openSheet(html) {
 // onDone runs when the server has deleted the plant
 function askDelete(plantId, name, onDone) {
   const sheet = openSheet(`
-    <h2>Delete ${clean(name)}?</h2>
-    <p>Its tasks and its history are deleted too. You cannot get them back.</p>
+    <h2>${clean(t('Delete {0}?', name))}</h2>
+    <p>${t('Its tasks and its history are deleted too. You cannot get them back.')}</p>
     <p class="error" role="alert"></p>
-    <button class="button danger" id="delete">${icon('trash')}Delete</button>
-    <button class="button soft close">Keep it</button>`);
+    <button class="button danger" id="delete">${icon('trash')}${t('Delete')}</button>
+    <button class="button soft close">${t('Keep it')}</button>`);
 
   sheet.querySelector('#delete').addEventListener('click', async function () {
     this.disabled = true;
@@ -113,7 +73,7 @@ function askDelete(plantId, name, onDone) {
       onDone();
     } catch (error) {
       this.disabled = false;
-      sheet.querySelector('.error').textContent = 'The plant was not deleted. Try again.';
+      sheet.querySelector('.error').textContent = t('The plant was not deleted. Try again.');
     }
   });
 }
@@ -162,11 +122,11 @@ function plantPhoto(plantId) {
   return photos[plantId] || localStorage.getItem('photo-' + plantId) || 'img/leaf.svg';
 }
 
-const statusTitles = { healthy: "It's healthy", thirsty: "It's thirsty", pest: 'It has insects', soil_issue: 'The soil is bad' };
+const statusTitles = { healthy: t("It's healthy"), thirsty: t("It's thirsty"), pest: t('It has insects'), soil_issue: t('The soil is bad') };
 
 function healthRing(score) {
   return `
-    <svg class="ring ${score < 70 ? 'care' : ''}" viewBox="0 0 100 100" role="img" aria-label="Health ${score} out of 100">
+    <svg class="ring ${score < 70 ? 'care' : ''}" viewBox="0 0 100 100" role="img" aria-label="${t('Health {0} out of 100', score)}">
       <circle cx="50" cy="50" r="42"/>
       <circle class="value" cx="50" cy="50" r="42" pathLength="100" stroke-dasharray="${score} 100"/>
       <text x="50" y="60">${score}</text>
@@ -176,10 +136,10 @@ function healthRing(score) {
 // Water, soil, insects, light
 function checkList(plant, checks) {
   const list = [
-    { icon: 'water', name: 'Water', value: plant.waterNeeds, bad: plant.status === 'thirsty' },
-    { icon: 'soil', name: 'Soil', value: checks.soilCondition, bad: plant.status === 'soil_issue' },
-    { icon: 'insects', name: 'Insects', value: checks.insects, bad: plant.status === 'pest' },
-    { icon: 'light', name: 'Light', value: plant.lightNeeds, bad: false }
+    { icon: 'water', name: t('Water'), value: plant.waterNeeds, bad: plant.status === 'thirsty' },
+    { icon: 'soil', name: t('Soil'), value: checks.soilCondition, bad: plant.status === 'soil_issue' },
+    { icon: 'insects', name: t('Insects'), value: checks.insects, bad: plant.status === 'pest' },
+    { icon: 'light', name: t('Light'), value: plant.lightNeeds, bad: false }
   ];
   return `<ul class="checks">${list.map(one => `
     <li class="${one.bad ? 'bad' : ''}">${icon(one.icon)}<span>${one.name}</span><b>${clean(one.value || '-')}</b></li>`).join('')}</ul>`;
@@ -193,7 +153,7 @@ function plantCard(plant) {
         <span><h3>${clean(plant.name)}</h3>
         <small class="${plant.status === 'healthy' ? 'good' : ''}">${statusTitles[plant.status] || clean(plant.status)}</small></span>
       </a>
-      <button class="remove" data-id="${plant.id}" data-name="${clean(plant.name)}" aria-label="Delete ${clean(plant.name)}">${icon('trash')}</button>
+      <button class="remove" data-id="${plant.id}" data-name="${clean(plant.name)}" aria-label="${clean(t('Delete {0}', plant.name))}">${icon('trash')}</button>
     </div>`;
 }
 
@@ -205,8 +165,8 @@ function taskRow(task, text) {
   return `
     <li class="task ${task.category} ${task.isCompleted ? 'done' : ''}">
       <span class="what">${icon(taskIcons[task.category] || 'plants')}</span>
-      <div><b>${clean(task.title)}</b>${late ? '<small class="late">Late, do it today</small>' : text ? `<small>${text}</small>` : ''}</div>
-      <button class="tick" data-id="${task.id}" ${task.isCompleted ? 'disabled' : ''} aria-label="Done: ${clean(task.title)}">${icon('check')}<span>Done</span></button>
+      <div><b>${clean(task.title)}</b>${late ? '<small class="late">' + t('Late, do it today') + '</small>' : text ? `<small>${text}</small>` : ''}</div>
+      <button class="tick" data-id="${task.id}" ${task.isCompleted ? 'disabled' : ''} aria-label="${clean(t('Done: {0}', task.title))}">${icon('check')}<span>${t('Done')}</span></button>
     </li>`;
 }
 
@@ -224,7 +184,7 @@ function listenTasks(box, onDone) {
     } catch (error) {
       row.classList.remove('done', 'filling');
       button.disabled = false;
-      alert('The task was not saved. Try again.');
+      alert(t('The task was not saved. Try again.'));
     }
   });
 }
@@ -242,9 +202,9 @@ function sameDay(a, b) {
 }
 
 function dayName(date) {
-  if (sameDay(date, addDays(0))) return 'Today';
-  if (sameDay(date, addDays(1))) return 'Tomorrow';
-  return new Date(date).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric' });
+  if (sameDay(date, addDays(0))) return t('Today');
+  if (sameDay(date, addDays(1))) return t('Tomorrow');
+  return new Date(date).toLocaleDateString(dateLang, { weekday: 'long', day: 'numeric' });
 }
 
 function isBeforeToday(date) {

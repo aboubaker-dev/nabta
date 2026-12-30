@@ -13,9 +13,9 @@ function choose(register) {
   form.classList.toggle('register', register);
   loginTab.setAttribute('aria-pressed', !register);
   registerTab.setAttribute('aria-pressed', register);
-  document.getElementById('title').textContent = register ? 'Grow with Nabta' : 'Welcome back';
-  submit.textContent = register ? 'Create my account' : 'Login';
-  password.placeholder = register ? 'Password (6 or more)' : 'Password';
+  document.getElementById('title').textContent = register ? t('Grow with Nabta') : t('Welcome back');
+  submit.textContent = register ? t('Create my account') : t('Login');
+  password.placeholder = register ? t('Password (6 or more)') : t('Password');
   password.autocomplete = register ? 'new-password' : 'current-password';
   nameInput.required = register;
   message.textContent = '';
@@ -56,11 +56,11 @@ form.addEventListener('submit', async function (event) {
     location.href = 'index.html';
   } catch (error) {
     submit.disabled = false;
-    if (error.status === 404) message.textContent = 'This email is not registered. Press Sign up.';
-    else if (error.status === 401) message.textContent = 'Wrong password.';
-    else if (error.status === 409) message.textContent = 'This email is already used.';
-    else if (error.status === 429) message.textContent = 'Too many tries. Wait 15 minutes.';
-    else if (error.status === 400) message.textContent = 'Please check your information.';
-    else message.textContent = 'Server error. Try again later.';
+    if (error.status === 404) message.textContent = t('This email is not registered. Press Sign up.');
+    else if (error.status === 401) message.textContent = t('Wrong password.');
+    else if (error.status === 409) message.textContent = t('This email is already used.');
+    else if (error.status === 429) message.textContent = t('Too many tries. Wait 15 minutes.');
+    else if (error.status === 400) message.textContent = t('Please check your information.');
+    else message.textContent = t('Server error. Try again later.');
   }
 });

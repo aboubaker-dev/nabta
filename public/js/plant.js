@@ -11,8 +11,8 @@ async function loadPlant() {
     box.innerHTML = `
       <div class="cover">
         <img src="${plantPhoto(plant.id)}" alt="">
-        <a class="round" href="plants.html" aria-label="Back">${icon('back')}</a>
-        <button class="round right" id="trash" aria-label="Delete this plant">${icon('trash')}</button>
+        <a class="round" href="plants.html" aria-label="${t('Back')}">${icon('back')}</a>
+        <button class="round right" id="trash" aria-label="${t('Delete this plant')}">${icon('trash')}</button>
       </div>
       <div class="details">
         <div class="title">
@@ -21,15 +21,15 @@ async function loadPlant() {
         </div>
         ${lastScan ? `<p class="diagnosis">${clean(lastScan.diagnosis)}</p>` : ''}
         ${checkList(plant, lastScan ? lastScan.checksJson : {})}
-        <a class="button" href="scan.html?plant=${plant.id}">${icon('scan')}Scan again</a>
+        <a class="button" href="scan.html?plant=${plant.id}">${icon('scan')}${t('Scan again')}</a>
 
-        ${tasks.length ? `<h2>Tasks</h2>
+        ${tasks.length ? `<h2>${t('Tasks')}</h2>
         <ul>${tasks.map(task => taskRow({ ...task, plant }, dayName(task.dueDate))).join('')}</ul>` : ''}
 
-        <h2>History</h2>
+        <h2>${t('History')}</h2>
         <ol class="history">${plant.scans.map(scan => `
           <li>
-            <small>${new Date(scan.createdAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}</small>
+            <small>${new Date(scan.createdAt).toLocaleDateString(dateLang, { day: 'numeric', month: 'short' })}</small>
             <b>${clean(scan.diagnosis)}</b>
             <span>${scan.healthScore}</span>
           </li>`).join('')}
@@ -38,7 +38,7 @@ async function loadPlant() {
     document.getElementById('trash').addEventListener('click', () =>
       askDelete(plant.id, plant.name, () => location.replace('plants.html')));
   } catch (error) {
-    box.innerHTML = '<p class="empty">Plant not found. <a href="plants.html">My plants</a></p>';
+    box.innerHTML = `<p class="empty">${t('Plant not found.')} <a href="plants.html">${t('My plants')}</a></p>`;
   }
 }
 

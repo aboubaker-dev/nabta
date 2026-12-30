@@ -15,8 +15,8 @@ function slide(plant, tasks) {
         <p class="${plant.status === 'healthy' ? 'good' : ''}">${statusTitles[plant.status] || clean(plant.status)}</p>
         <ul>${list.length
           ? list.slice(0, 2).map(task => taskRow(task)).join('')
-          : '<li class="task"><div><small>Nothing to do today</small></div></li>'}</ul>
-        ${more > 0 ? `<a class="more" href="tasks.html">${more} more today</a>` : ''}
+          : '<li class="task"><div><small>' + t('Nothing to do today') + '</small></div></li>'}</ul>
+        ${more > 0 ? `<a class="more" href="tasks.html">${t('{0} more today', more)}</a>` : ''}
       </div>
     </section>`;
 }
@@ -25,9 +25,9 @@ const firstSlide = `
   <section class="slide">
     <img src="img/dahlia.jpg" alt="">
     <div class="slide-text">
-      <h1 class="long">Is your plant sick?</h1>
-      <p class="good">Take a photo and Nabta finds the problem.</p>
-      <a class="button white" href="scan.html">Scan my first plant</a>
+      <h1 class="long">${t('Is your plant sick?')}</h1>
+      <p class="good">${t('Take a photo and Nabta finds the problem.')}</p>
+      <a class="button white" href="scan.html">${t('Scan my first plant')}</a>
     </div>
   </section>`;
 
@@ -53,8 +53,8 @@ async function loadHome() {
   } catch (error) {
     console.error(error);
     slides.innerHTML = `
-      <section class="slide"><div class="slide-text"><h1 class="long">No connection</h1>
-      <p>Check that the server is running, then open the page again.</p></div></section>`;
+      <section class="slide"><div class="slide-text"><h1 class="long">${t('No connection')}</h1>
+      <p>${t('Check that the server is running, then open the page again.')}</p></div></section>`;
   }
   watchSlides();
 }

@@ -1,0 +1,109 @@
+// English and Arabic. The key is the English text.
+const arabic = {
+  // buttons at the bottom
+  'Home': 'الرئيسية', 'Plants': 'النباتات', 'Tasks': 'المهام', 'Profile': 'حسابي', 'Scan a plant': 'فحص نبتة',
+
+  // first messages
+  'Skip': 'تخطي', 'Next': 'التالي', 'Start': 'ابدأ',
+  'Nabta takes care of your plants': 'نبتة تعتني بنباتاتك',
+  'It scans a sick plant, tells you what is wrong and helps you treat it.': 'تفحص النبتة المريضة، وتخبرك بالمشكل، وتساعدك على علاجها.',
+  'Take one photo': 'صورة واحدة تكفي',
+  'Nabta looks at the water, the soil, the insects and the light.': 'ننظر إلى الماء والتربة والحشرات والضوء.',
+  'Treat it day by day': 'عالجها يوما بيوم',
+  'You get small tasks for the week. Tick them until your plant is healthy again.': 'مهام صغيرة خلال الأسبوع، أنجزها حتى تتعافى نبتتك.',
+  'Water it slowly': 'اسقها ببطء', 'Move it to the shade': 'انقلها إلى الظل', 'Check the leaves': 'راقب الأوراق',
+
+  // login
+  'Login': 'دخول', 'Sign up': 'حساب جديد', 'Welcome back': 'مرحبا بعودتك', 'Grow with Nabta': 'انضم إلى نبتة',
+  'Name': 'الاسم', 'Email': 'البريد الإلكتروني', 'Password': 'كلمة السر', 'Password (6 or more)': 'كلمة السر (6 على الأقل)',
+  'Create my account': 'إنشاء حسابي', 'Show the password': 'إظهار كلمة السر',
+  'This email is not registered. Press Sign up.': 'هذا البريد غير مسجل. اضغط على "حساب جديد".',
+  'Wrong password.': 'كلمة السر غير صحيحة.', 'This email is already used.': 'هذا البريد مستعمل من قبل.',
+  'Too many tries. Wait 15 minutes.': 'محاولات كثيرة. انتظر 15 دقيقة.',
+  'Please check your information.': 'تحقق من معلوماتك.', 'Server error. Try again later.': 'خطأ في الخادم. حاول لاحقا.',
+
+  // home
+  'Is your plant sick?': 'هل نبتتك مريضة؟', 'Take a photo and Nabta finds the problem.': 'التقط صورة ونحن نجد المشكل.',
+  'Scan my first plant': 'افحص أول نبتة', 'Nothing to do today': 'لا شيء اليوم', '{0} more today': 'مهام أخرى اليوم: {0}',
+  'No connection': 'لا يوجد اتصال', 'Check that the server is running, then open the page again.': 'تأكد أن الخادم يعمل، ثم أعد فتح الصفحة.',
+
+  // a plant
+  "It's healthy": 'بصحة جيدة', "It's thirsty": 'عطشانة', 'It has insects': 'فيها حشرات', 'The soil is bad': 'التربة سيئة',
+  'Water': 'الماء', 'Soil': 'التربة', 'Insects': 'الحشرات', 'Light': 'الضوء', 'Health {0} out of 100': 'الصحة {0} من 100',
+  'My plants': 'نباتاتي', '1 plant': 'نبتة واحدة', '2 plants': 'نبتتان', '{0} plants': 'عدد النباتات: {0}',
+  'No plants yet. Press the green button to scan your first one.': 'لا توجد نباتات بعد. اضغط على الزر الأخضر لفحص أول نبتة.',
+  'The plants could not be loaded.': 'تعذر تحميل النباتات.', 'Plant not found.': 'النبتة غير موجودة.',
+  'Scan again': 'أعد الفحص', 'History': 'السجل', 'Back': 'رجوع',
+  'Delete': 'حذف', 'Delete {0}?': 'حذف {0}؟', 'Delete {0}': 'حذف {0}', 'Delete this plant': 'حذف هذه النبتة', 'Keep it': 'لا، أبقها',
+  'Its tasks and its history are deleted too. You cannot get them back.': 'ستحذف معها مهامها وسجلها، ولا يمكن استرجاعها.',
+  'The plant was not deleted. Try again.': 'لم تحذف النبتة. حاول مرة أخرى.',
+
+  // tasks
+  'Done': 'تم', 'Done: {0}': 'تم: {0}', 'Late, do it today': 'متأخرة، أنجزها اليوم', 'The task was not saved. Try again.': 'لم تحفظ المهمة. حاول مرة أخرى.',
+  'Today': 'اليوم', 'Tomorrow': 'غدا', 'After this week': 'بعد هذا الأسبوع', 'Nothing to do': 'لا شيء',
+  '{0} of {1} done': 'تم {0} من {1}', 'All done. Your plants thank you!': 'أنجزت كل شيء. نباتاتك تشكرك!',
+  '{0}, {1} tasks': '{0}، المهام: {1}', 'Scan a plant and its tasks come here.': 'افحص نبتة وستظهر مهامها هنا.',
+  'Your plants can rest.': 'نباتاتك مرتاحة.', 'See the next tasks': 'المهام القادمة', 'The tasks could not be loaded.': 'تعذر تحميل المهام.',
+
+  // scan
+  'Scan your plant': 'افحص نبتتك', 'Take a photo, or choose one that you already have.': 'التقط صورة، أو اختر واحدة من هاتفك.',
+  'Open the camera': 'افتح الكاميرا', 'Upload a photo': 'اختر صورة', 'Upload': 'صورة', 'Take the photo': 'التقط الصورة',
+  'Looking at your plant': 'ننظر إلى نبتتك', 'Your new tasks': 'مهامك الجديدة', 'See my week': 'مهام الأسبوع',
+  'The camera is blocked. Press Open the camera, then Allow.': 'الكاميرا ممنوعة. اضغط على "افتح الكاميرا" ثم اسمح بها.',
+  'The camera did not open. Close the other apps that use it and try again.': 'لم تفتح الكاميرا. أغلق التطبيقات التي تستعملها وحاول مرة أخرى.',
+  'This photo cannot be read. Try a JPG or a PNG.': 'تعذرت قراءة الصورة. جرب JPG أو PNG.',
+  'No plant found in this photo. Move closer and try again.': 'لا توجد نبتة في الصورة. اقترب وحاول مرة أخرى.',
+  'Too many scans. Wait a minute and try again.': 'فحوصات كثيرة. انتظر دقيقة وحاول مرة أخرى.',
+  'The AI key is missing or wrong.': 'مفتاح الذكاء الاصطناعي غير موجود أو غير صحيح.',
+  'The AI is busy right now. Try again in a minute.': 'الذكاء الاصطناعي مشغول الآن. حاول بعد دقيقة.',
+  'The scan failed. Try again.': 'فشل الفحص. حاول مرة أخرى.',
+
+  // profile
+  '{0}, since {1}': '{0}، منذ {1}', 'Scans': 'الفحوصات', 'Tasks done': 'مهام منجزة', 'My garden': 'حديقتي',
+  'Scan your first plant to start.': 'افحص أول نبتة لتبدأ.', 'All your plants are healthy.': 'كل نباتاتك بصحة جيدة.',
+  '{0} of {1} need your help.': '{0} من {1} تحتاج مساعدتك.',
+  'Badges': 'الأوسمة', 'First scan': 'أول فحص', 'Plant doctor': 'طبيب النباتات', '7 days': '7 أيام', 'You have it': 'حصلت عليه',
+  'Scan a plant now': 'افحص نبتة', 'Heal a sick plant': 'عالج نبتة مريضة', 'Do a task 7 days in a row': 'مهمة كل يوم لمدة 7 أيام', 'Day {0} of 7': 'اليوم {0} من 7',
+  'Settings': 'الإعدادات', 'Language': 'اللغة', 'Change my name': 'تغيير الاسم', 'Change my password': 'تغيير كلمة السر', 'Dark mode': 'الوضع الداكن',
+  'What is Nabta?': 'ما هي نبتة؟', 'Logout': 'خروج', 'Save': 'حفظ', 'Saved': 'تم الحفظ', 'Cancel': 'إلغاء',
+  'Old password': 'كلمة السر القديمة', 'New password (6 or more)': 'كلمة السر الجديدة (6 على الأقل)', 'New password': 'كلمة السر الجديدة',
+  'The old password is wrong.': 'كلمة السر القديمة غير صحيحة.', 'It was not saved. Try again.': 'لم يتم الحفظ. حاول مرة أخرى.',
+  'Dahlia photo: vultilion, Flickr,': 'صورة الداليا: vultilion، Flickr،', ', colors changed': '، مع تغيير الألوان'
+};
+
+const lang = localStorage.getItem('lang') === 'ar' ? 'ar' : 'en';
+const dateLang = lang === 'ar' ? 'ar-MA' : 'en-GB';
+document.documentElement.lang = lang;
+document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+
+// t('{0} of {1} done', 1, 4) gives "1 of 4 done", or the same in Arabic
+function t(text, ...values) {
+  const sentence = lang === 'ar' ? arabic[text] || text : text;
+  return sentence.replace(/\{(\d)\}/g, (all, number) => values[number]);
+}
+
+// the texts written in the HTML files
+function translatePage() {
+  if (lang === 'en') return;
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (walker.nextNode()) {
+    const text = walker.currentNode.data.trim();
+    if (arabic[text]) walker.currentNode.data = walker.currentNode.data.replace(text, arabic[text]);
+  }
+  for (const name of ['placeholder', 'aria-label']) {
+    document.querySelectorAll(`[${name}]`).forEach(one => one.setAttribute(name, t(one.getAttribute(name))));
+  }
+}
+
+function changeLang(name) {
+  localStorage.setItem('lang', name);
+  location.reload();
+}
+
+// the small button on the first pages: it shows the other language
+function listenLangButton() {
+  const button = document.getElementById('lang');
+  if (!button) return;
+  button.textContent = lang === 'ar' ? 'English' : 'العربية';
+  button.addEventListener('click', () => changeLang(lang === 'ar' ? 'en' : 'ar'));
+}

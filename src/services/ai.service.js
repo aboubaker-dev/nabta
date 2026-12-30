@@ -7,6 +7,7 @@ const responseSchema = {
   type: 'OBJECT',
   properties: {
     isPlant: { type: 'BOOLEAN' },
+    photoShows: { type: 'STRING', enum: ['flower', 'leaf', 'soil'] },
     plantName: { type: 'STRING' },
     scientificName: { type: 'STRING' },
     healthScore: { type: 'INTEGER' },
@@ -36,12 +37,13 @@ const responseSchema = {
       },
     },
   },
-  required: ['isPlant', 'plantName', 'scientificName', 'healthScore', 'status', 'waterNeeds', 'lightNeeds', 'diagnosis', 'checks', 'suggestedTasks'],
+  required: ['isPlant', 'photoShows', 'plantName', 'scientificName', 'healthScore', 'status', 'waterNeeds', 'lightNeeds', 'diagnosis', 'checks', 'suggestedTasks'],
 };
 
 // كنتأكدو من الجواب قبل ما يدخل لقاعدة البيانات
 const answerSchema = z.object({
   isPlant: z.boolean(),
+  photoShows: z.enum(['flower', 'leaf', 'soil']).catch('leaf'),
   plantName: z.string(),
   scientificName: z.string(),
   healthScore: z.number().transform((n) => Math.round(Math.min(100, Math.max(0, n)))),
@@ -62,10 +64,12 @@ const answerSchema = z.object({
 });
 
 function getPrompt(scanTarget, lang) {
-  return `You are a careful plant doctor. The user says the photo shows ${TARGETS[scanTarget]}.
+  return `You are a careful plant doctor. ${scanTarget ? `The user says the photo shows ${TARGETS[scanTarget]}.` : 'Decide yourself what the photo shows: a flower, leaves or the soil. Check everything you can see.'}
 Look at the photo and fill the JSON. Write every text in ${lang === 'ar' ? 'simple Arabic' : 'simple English'}.
 
 - isPlant: false if there is no plant, flower, leaf or pot in the photo.
+- photoShows: the main thing in the photo: flower, leaf or soil. Use "leaf" for a whole plant without flowers.
+- plantName: the common name of the plant, 1 to 3 words.
 - healthScore: 0 to 100. Below 70 means the plant has a problem.
 - status: the main problem you can see. Use "healthy" if you see no problem.
 - waterNeeds, lightNeeds and the 3 checks: 1 to 3 words each.

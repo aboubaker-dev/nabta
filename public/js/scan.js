@@ -2,16 +2,14 @@ const scanner = document.getElementById('scanner');
 const video = document.getElementById('video');
 const preview = document.getElementById('preview');
 const message = document.getElementById('message');
-const cameraHelp = document.getElementById('cameraHelp');
+const help = document.getElementById('help');
 const file = document.getElementById('file');
 const phoneCamera = document.getElementById('phoneCamera');
-const parts = document.getElementById('parts');
 const result = document.getElementById('result');
 const steps = [...document.getElementById('steps').children];
 
 // scan.html?plant=ID scans the same plant again
 const plantId = new URLSearchParams(location.search).get('plant');
-let part = 'flower';
 let stream = null;
 
 // ---------- Camera ----------
@@ -21,15 +19,10 @@ function openCamera() {
   return navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
 }
 
+// The live camera works only on an https address.
+// On the others, the button opens the camera of the phone.
 async function startCamera() {
-  cameraHelp.hidden = true;
-  message.textContent = '';
-
-  // no live camera on this address: the button opens the camera of the phone
-  if (!navigator.mediaDevices) {
-    showCameraHelp('', 'Take a photo, or choose one that you already have.', 'Open the camera');
-    return;
-  }
+  if (!navigator.mediaDevices) return phoneCamera.click();
 
   try {
     // sometimes the camera is still busy: we wait a little and try once more
@@ -39,56 +32,33 @@ async function startCamera() {
       return openCamera();
     });
     video.srcObject = stream;
+    scanner.classList.remove('choosing');
     await video.play().catch(() => {});
   } catch (error) {
     console.error(error);
-    if (error.name === 'NotAllowedError') {
-      showCameraHelp('The camera is blocked',
-        'Press Try again, then Allow. On iPhone you can also open the page menu next to the address, then Website Settings, Camera, Allow.', 'Try again');
-    } else {
-      showCameraHelp('The camera did not open', `Close the other apps that use it, then try again. (${error.name})`, 'Try again');
-    }
+    say(error.name === 'NotAllowedError'
+      ? 'The camera is blocked. Press Open the camera, then Allow.'
+      : 'The camera did not open. Close the other apps that use it and try again.');
   }
 }
-
-// one place for the text: in the middle, above the buttons if they are open
-function say(text) {
-  if (cameraHelp.hidden) message.textContent = text;
-  else cameraHelp.querySelector('p').textContent = text;
-}
-
-function showCameraHelp(title, text, button) {
-  cameraHelp.querySelector('h2').textContent = title;
-  cameraHelp.querySelector('p').textContent = text;
-  cameraHelp.querySelector('.white').textContent = button;
-  cameraHelp.hidden = false;
-}
-
-cameraHelp.querySelector('.white').addEventListener('click', () =>
-  navigator.mediaDevices ? startCamera() : phoneCamera.click());
-cameraHelp.querySelector('.upload').addEventListener('click', () => file.click());
 
 function stopCamera() {
   if (stream) stream.getTracks().forEach(track => track.stop());
 }
 
+// in the middle of the live camera, or above the two buttons
+function say(text) {
+  const place = scanner.classList.contains('choosing') ? help : message;
+  place.textContent = t(text);
+}
+
 // ---------- Buttons ----------
-parts.addEventListener('click', function (event) {
-  if (!event.target.dataset.part) return;
-  parts.querySelector('.selected').classList.remove('selected');
-  event.target.classList.add('selected');
-  part = event.target.dataset.part;
-});
-
-document.getElementById('shutter').addEventListener('click', function () {
-  if (video.videoWidth) {
-    scan(video, video.videoWidth, video.videoHeight);
-  } else {
-    phoneCamera.click();
-  }
-});
-
+document.getElementById('open').addEventListener('click', startCamera);
+document.getElementById('choosePhoto').addEventListener('click', () => file.click());
 document.getElementById('upload').addEventListener('click', () => file.click());
+document.getElementById('shutter').addEventListener('click', function () {
+  if (video.videoWidth) scan(video, video.videoWidth, video.videoHeight);
+});
 
 async function readPhoto(event) {
   const photo = event.target.files[0];
@@ -106,6 +76,16 @@ file.addEventListener('change', readPhoto);
 phoneCamera.addEventListener('change', readPhoto);
 
 // ---------- Scan ----------
+// Draws the photo smaller, so it is quick to send
+function resize(source, width, height, max) {
+  const scale = Math.min(1, max / Math.max(width, height));
+  const canvas = document.createElement('canvas');
+  canvas.width = width * scale;
+  canvas.height = height * scale;
+  canvas.getContext('2d').drawImage(source, 0, 0, canvas.width, canvas.height);
+  return canvas;
+}
+
 // Water, soil, insects, light: one after the other while the AI works
 function showSteps() {
   let number = 0;
@@ -122,14 +102,12 @@ async function scan(source, width, height) {
   preview.src = photo;
   preview.hidden = false;
   message.textContent = '';
-  cameraHelp.hidden = true;
   scanner.classList.add('busy');
   const timer = showSteps();
 
   const data = new FormData();
   data.append('image', blob, 'plant.jpg');
-  data.append('scanTarget', part);
-  data.append('lang', 'en');
+  data.append('lang', lang);
   if (plantId) data.append('plantId', plantId);
 
   try {
@@ -140,7 +118,6 @@ async function scan(source, width, height) {
     clearInterval(timer);
     scanner.classList.remove('busy');
     preview.hidden = true;
-    if (!stream) startCamera(); // shows the two buttons again
     if (error.status === 422) say('No plant found in this photo. Move closer and try again.');
     else if (error.status === 429) say('Too many scans. Wait a minute and try again.');
     else if (error.status === 503) say('The AI key is missing or wrong.');
@@ -163,25 +140,12 @@ function showResult({ plant, aiDetails }, photo) {
       </div>
       <p class="diagnosis">${clean(aiDetails.diagnosis)}</p>
       ${checkList(plant, aiDetails.checks)}
-      <h2>Your new tasks</h2>
+      <h2>${t('Your new tasks')}</h2>
       <ul class="plan">${aiDetails.suggestedTasks.map(task => `
         <li><b>${clean(task.title)}</b><small>${dayName(addDays(task.daysFromNow || 0))}</small></li>`).join('')}
       </ul>
-      <a class="button" href="tasks.html">See my week</a>
+      <a class="button" href="tasks.html">${t('See my week')}</a>
     </div>`;
   result.hidden = false;
   document.querySelector('main').scrollTo(0, 0);
 }
-
-// the photo was already taken with the green button of another page
-async function start() {
-  const taken = sessionStorage.getItem('taken');
-  sessionStorage.removeItem('taken');
-  if (!taken) return startCamera();
-  const image = new Image();
-  image.src = taken;
-  await image.decode();
-  scan(image, image.naturalWidth, image.naturalHeight);
-}
-
-start();

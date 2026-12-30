@@ -11,6 +11,9 @@ function tasksOf(number) {
   return tasks.filter(task => sameDay(task.dueDate, addDays(number)));
 }
 
+// Wed, or the Arabic name without its first two letters: it is long
+const shortDay = date => date.toLocaleDateString(dateLang, { weekday: 'short' }).replace(/^ال/, '');
+
 const isOpen = task => !task.isCompleted;
 
 function showStrip() {
@@ -18,8 +21,8 @@ function showStrip() {
     const date = addDays(number);
     const open = tasksOf(number).filter(isOpen).length;
     return `
-      <button data-day="${number}" class="${number === chosen ? 'now' : ''}" aria-label="${dayName(date)}, ${open} tasks">
-        ${date.toLocaleDateString('en-GB', { weekday: 'short' })}<b>${date.getDate()}</b>${open ? `<i>${open}</i>` : ''}
+      <button data-day="${number}" class="${number === chosen ? 'now' : ''}" aria-label="${t('{0}, {1} tasks', dayName(date), open)}">
+        ${shortDay(date)}<b>${date.getDate()}</b>${open ? `<i>${open}</i>` : ''}
       </button>`;
   }).join('');
 }
@@ -27,10 +30,10 @@ function showStrip() {
 function showTitle() {
   const day = tasksOf(chosen);
   const done = day.length - day.filter(isOpen).length;
-  document.getElementById('title').textContent = chosen === 7 ? 'After this week' : dayName(addDays(chosen));
-  if (!day.length) message.textContent = 'Nothing to do';
-  else if (done === day.length) message.textContent = 'All done. Your plants thank you!';
-  else message.textContent = `${done} of ${day.length} done`;
+  document.getElementById('title').textContent = chosen === 7 ? t('After this week') : dayName(addDays(chosen));
+  if (!day.length) message.textContent = t('Nothing to do');
+  else if (done === day.length) message.textContent = t('All done. Your plants thank you!');
+  else message.textContent = t('{0} of {1} done', done, day.length);
   document.getElementById('progress').style.width = day.length ? `${100 * done / day.length}%` : '0';
 }
 
@@ -51,10 +54,10 @@ function showList() {
   if (!boxes.length) {
     const next = [0, 1, 2, 3, 4, 5, 6, 7].find(number => number > chosen && tasksOf(number).some(isOpen));
     boxes.push(plants.length === 0
-      ? '<p class="empty">Scan a plant and its tasks come here.</p>'
-      : `<p class="empty">Your plants can rest.${next ? ` <button data-day="${next}">See the next tasks</button>` : ''}</p>`);
+      ? `<p class="empty">${t('Scan a plant and its tasks come here.')}</p>`
+      : `<p class="empty">${t('Your plants can rest.')}${next ? ` <button data-day="${next}">${t('See the next tasks')}</button>` : ''}</p>`);
   } else if (chosen !== 7 && tasksOf(7).some(isOpen)) {
-    boxes.push('<button class="link" data-day="7">After this week</button>');
+    boxes.push(`<button class="link" data-day="7">${t('After this week')}</button>`);
   }
   list.innerHTML = boxes.join('');
 }
@@ -84,7 +87,7 @@ async function loadTasks() {
     tasks = (await api('/tasks/week')).tasks;
     show(0);
   } catch (error) {
-    message.textContent = 'The tasks could not be loaded.';
+    message.textContent = t('The tasks could not be loaded.');
   }
 }
 

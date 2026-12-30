@@ -10,32 +10,34 @@
   <meta name="apple-mobile-web-app-title" content="Nabta">
   <link rel="stylesheet" href="style.css">
   <script src="js/theme.js"></script>
+  <script src="js/lang.js"></script>
 </head>
 <body class="scan-page">
   <script src="js/hello.js"></script>
   <main>
-    <div class="scanner" id="scanner">
+    <div class="scanner choosing" id="scanner">
       <video id="video" autoplay playsinline muted></video>
       <img id="preview" alt="" hidden>
       <a class="round" href="index.html" aria-label="Back"><i class="icon back"></i></a>
       <h1>Scan your plant</h1>
       <div class="frame"><i></i></div>
       <p id="message" role="alert"></p>
-      <div id="cameraHelp" class="camera-help" role="alert" hidden><h2></h2><p></p><button class="button white"></button><button class="button upload"><i class="icon photo"></i>Upload a photo</button></div>
+      <!-- first: the camera or a photo -->
+      <div class="choose" id="choose">
+        <p id="help" role="status">Take a photo, or choose one that you already have.</p>
+        <button class="button white" id="open"><i class="icon scan"></i>Open the camera</button>
+        <button class="button see" id="choosePhoto"><i class="icon photo"></i>Upload a photo</button>
+      </div>
 
+      <!-- the live camera -->
       <div class="controls">
-        <div class="parts" id="parts" aria-label="What should we check?">
-          <button data-part="flower" class="selected">Flower</button>
-          <button data-part="leaf">Leaf</button>
-          <button data-part="soil">Soil</button>
-        </div>
         <div class="shoot">
           <button class="side" id="upload"><span class="round"><i class="icon photo"></i></span>Upload</button>
           <button class="shutter" id="shutter" aria-label="Take the photo"><i class="icon scan"></i></button>
         </div>
-        <input id="file" type="file" accept="image/*" hidden>
-        <input id="phoneCamera" type="file" accept="image/*" capture="environment" hidden>
       </div>
+      <input id="file" type="file" accept="image/*" hidden>
+      <input id="phoneCamera" type="file" accept="image/*" capture="environment" hidden>
 
       <div class="waiting">
         <h2>Looking at your plant</h2>

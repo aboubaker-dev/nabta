@@ -62,7 +62,7 @@ async function scanPlant(req, res) {
       data: {
         userId,
         plantId: plant.id,
-        scanTarget,
+        scanTarget: scanTarget || aiResult.photoShows,
         healthScore: aiResult.healthScore,
         diagnosis: aiResult.diagnosis,
         checksJson: aiResult.checks,

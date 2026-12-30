@@ -19,7 +19,7 @@ const passwordSchema = z.object({
 });
 
 const scanBodySchema = z.object({
-  scanTarget: z.enum(['flower', 'leaf', 'soil']),
+  scanTarget: z.enum(['flower', 'leaf', 'soil']).optional(), // إلا ما كانتش، الذكاء الاصطناعي كيحدد بوحدو
   lang: z.enum(['ar', 'en']).default('ar'),
   plantId: z.string().optional(),
 });

@@ -3,8 +3,8 @@ const count = document.getElementById('count');
 
 function showCount() {
   const number = box.querySelectorAll('.plant').length;
-  count.textContent = number ? `${number} ${number === 1 ? 'plant' : 'plants'}` : '';
-  if (!number) box.innerHTML = '<p class="empty">No plants yet. Press the green button to scan your first one.</p>';
+  count.textContent = number ? t(number === 1 ? '1 plant' : number === 2 ? '2 plants' : '{0} plants', number) : '';
+  if (!number) box.innerHTML = `<p class="empty">${t('No plants yet. Press the green button to scan your first one.')}</p>`;
 }
 
 async function loadPlants() {
@@ -13,7 +13,7 @@ async function loadPlants() {
     box.innerHTML = plants.map(plantCard).join('');
     showCount();
   } catch (error) {
-    box.innerHTML = '<p class="error">The plants could not be loaded.</p>';
+    box.innerHTML = `<p class="error">${t('The plants could not be loaded.')}</p>`;
   }
 }
 
