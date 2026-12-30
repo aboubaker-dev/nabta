@@ -2,10 +2,7 @@ const scanner = document.getElementById('scanner');
 const video = document.getElementById('video');
 const preview = document.getElementById('preview');
 const message = document.getElementById('message');
-<<<<<<< HEAD
-=======
 const cameraHelp = document.getElementById('cameraHelp');
->>>>>>> 8e10619ceaf24525ee2e237fcb6fdae2360289d7
 const file = document.getElementById('file');
 const phoneCamera = document.getElementById('phoneCamera');
 const parts = document.getElementById('parts');
@@ -18,19 +15,6 @@ let part = 'flower';
 let stream = null;
 
 // ---------- Camera ----------
-<<<<<<< HEAD
-async function startCamera() {
-  try {
-    stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
-    video.srcObject = stream;
-  } catch (error) {
-    // The live camera needs https (or localhost) and the permission of the user.
-    // Without it, the green button opens the camera of the phone.
-    message.textContent = 'Press the green button to take a photo.';
-  }
-}
-
-=======
 const wait = time => new Promise(resolve => setTimeout(resolve, time));
 
 function openCamera() {
@@ -78,7 +62,6 @@ function showCameraHelp(title, text, button) {
 cameraHelp.querySelector('button').addEventListener('click', () =>
   navigator.mediaDevices ? startCamera() : phoneCamera.click());
 
->>>>>>> 8e10619ceaf24525ee2e237fcb6fdae2360289d7
 function stopCamera() {
   if (stream) stream.getTracks().forEach(track => track.stop());
 }
@@ -143,10 +126,7 @@ async function scan(source, width, height) {
   preview.src = photo;
   preview.hidden = false;
   message.textContent = '';
-<<<<<<< HEAD
-=======
   cameraHelp.hidden = true;
->>>>>>> 8e10619ceaf24525ee2e237fcb6fdae2360289d7
   scanner.classList.add('busy');
   const timer = showSteps();
 
