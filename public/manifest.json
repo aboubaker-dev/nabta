@@ -1,0 +1,9 @@
+{
+  "name": "Nabta",
+  "short_name": "Nabta",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#0b2417",
+  "theme_color": "#0b2417",
+  "icons": [{ "src": "img/icon.png", "sizes": "512x512", "type": "image/png" }]
+}

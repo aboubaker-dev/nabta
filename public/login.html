@@ -5,25 +5,44 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Login - Nabta</title>
   <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="img/icon.png">
+  <meta name="apple-mobile-web-app-title" content="Nabta">
   <link rel="stylesheet" href="style.css">
   <script src="js/theme.js"></script>
 </head>
 <body class="login-page">
   <main>
-    <img src="img/dahlia.jpg" alt="">
-    <form id="form">
+    <div class="login-photo">
+      <img src="img/dahlia.jpg" alt="">
+      <span class="logo">nabta</span>
       <h1 id="title">Welcome back</h1>
-      <div id="nameField" hidden>
-        <label for="name">Name</label>
-        <input id="name" type="text" minlength="2" autocomplete="name">
+    </div>
+
+    <form id="form">
+      <div class="switch">
+        <button type="button" id="loginTab" aria-pressed="true">Login</button>
+        <button type="button" id="registerTab" aria-pressed="false">Sign up</button>
       </div>
-      <label for="email">Email</label>
-      <input id="email" type="email" required autocomplete="email">
-      <label for="password">Password</label>
-      <input id="password" type="password" minlength="6" required autocomplete="current-password">
+
+      <div class="name-field"><div>
+        <div class="field">
+          <i class="icon user"></i>
+          <input id="name" type="text" placeholder="Name" aria-label="Name" minlength="2" autocomplete="name">
+        </div>
+      </div></div>
+      <div class="field">
+        <i class="icon mail"></i>
+        <input id="email" type="email" placeholder="Email" aria-label="Email" required autocomplete="email">
+      </div>
+      <div class="field">
+        <i class="icon lock"></i>
+        <input id="password" type="password" placeholder="Password" aria-label="Password" minlength="6" required autocomplete="current-password">
+        <button type="button" id="eye" aria-label="Show the password" aria-pressed="false"><i class="icon eye on"></i><i class="icon eye-off off"></i></button>
+      </div>
+
       <p id="message" class="error" role="alert"></p>
       <button class="button" type="submit" id="submit">Login</button>
-      <button class="link" type="button" id="switch">Create an account</button>
     </form>
   </main>
 

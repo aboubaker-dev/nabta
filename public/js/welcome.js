@@ -17,7 +17,7 @@ function show(number) {
 
 function finish() {
   localStorage.setItem('welcome', 'seen');
-  location.href = localStorage.getItem('token') ? 'index.html' : 'login.html';
+  location.href = localStorage.getItem('token') ? 'index.html' : 'login.html#signup';
 }
 
 next.addEventListener('click', () => step === words.length - 1 ? finish() : show(step + 1));

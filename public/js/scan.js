@@ -137,7 +137,7 @@ function showResult({ plant, aiDetails }, photo) {
       <a class="button" href="tasks.html">See my week</a>
     </div>`;
   result.hidden = false;
-  scrollTo(0, 0);
+  document.querySelector('main').scrollTo(0, 0);
 }
 
 startCamera();

@@ -1,25 +1,48 @@
 const form = document.getElementById('form');
 const message = document.getElementById('message');
+const submit = document.getElementById('submit');
 const nameInput = document.getElementById('name');
+const password = document.getElementById('password');
+const loginTab = document.getElementById('loginTab');
+const registerTab = document.getElementById('registerTab');
+const eye = document.getElementById('eye');
 let isRegister = false;
 
-document.getElementById('switch').addEventListener('click', function () {
-  isRegister = !isRegister;
-  document.getElementById('title').textContent = isRegister ? 'Create an account' : 'Welcome back';
-  document.getElementById('submit').textContent = isRegister ? 'Register' : 'Login';
-  this.textContent = isRegister ? 'I already have an account' : 'Create an account';
-  document.getElementById('nameField').hidden = !isRegister;
-  nameInput.required = isRegister;
+function choose(register) {
+  isRegister = register;
+  form.classList.toggle('register', register);
+  loginTab.setAttribute('aria-pressed', !register);
+  registerTab.setAttribute('aria-pressed', register);
+  document.getElementById('title').textContent = register ? 'Grow with Nabta' : 'Welcome back';
+  submit.textContent = register ? 'Create my account' : 'Login';
+  password.placeholder = register ? 'Password (6 or more)' : 'Password';
+  password.autocomplete = register ? 'new-password' : 'current-password';
+  nameInput.required = register;
   message.textContent = '';
+}
+
+loginTab.addEventListener('click', () => choose(false));
+registerTab.addEventListener('click', () => choose(true));
+// after the first messages, a new user goes directly to "Sign up"
+if (location.hash === '#signup') choose(true);
+
+eye.addEventListener('click', function () {
+  const show = password.type === 'password';
+  password.type = show ? 'text' : 'password';
+  eye.setAttribute('aria-pressed', show);
 });
+
+// when the keyboard of the phone closes, the page goes back to its place
+form.addEventListener('focusout', () => scrollTo(0, 0));
 
 form.addEventListener('submit', async function (event) {
   event.preventDefault();
   message.textContent = '';
+  submit.disabled = true;
 
   const user = {
     email: document.getElementById('email').value,
-    password: document.getElementById('password').value
+    password: password.value
   };
   if (isRegister) user.name = nameInput.value;
 
@@ -32,7 +55,8 @@ form.addEventListener('submit', async function (event) {
     localStorage.setItem('token', data.token);
     location.href = 'index.html';
   } catch (error) {
-    if (error.status === 404) message.textContent = 'This email is not registered. Create an account first.';
+    submit.disabled = false;
+    if (error.status === 404) message.textContent = 'This email is not registered. Press Sign up.';
     else if (error.status === 401) message.textContent = 'Wrong password.';
     else if (error.status === 409) message.textContent = 'This email is already used.';
     else if (error.status === 400) message.textContent = 'Please check your information.';
