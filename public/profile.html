@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>My profile - Nabta</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="img/icon.png">
+  <meta name="apple-mobile-web-app-title" content="Nabta">
+  <link rel="stylesheet" href="style.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <script src="js/hello.js"></script>
+  <main>
+    <div class="sheet">
+      <div class="profile-top">
+        <img id="photo" src="img/dahlia.jpg" alt="">
+        <div>
+          <span id="letter" class="letter"></span>
+          <h1 id="name">...</h1>
+          <p id="email"></p>
+        </div>
+      </div>
+
+      <div class="details">
+        <ul class="numbers">
+          <li><b id="plants">0</b>Plants</li>
+          <li><b id="scans">0</b>Scans</li>
+          <li><b id="tasksDone">0</b>Tasks done</li>
+        </ul>
+
+        <div class="health">
+          <div id="ring"></div>
+          <div><h2>My garden</h2><p id="health" class="grey"></p></div>
+        </div>
+
+        <h2>Badges</h2>
+        <ul id="badges" class="badges"></ul>
+
+        <h2>Settings</h2>
+        <ul class="settings">
+          <li><button id="changeName"><i class="icon user"></i>Change my name</button></li>
+          <li><button id="changePassword"><i class="icon lock"></i>Change my password</button></li>
+          <li><button id="dark" role="switch"><i class="icon moon"></i>Dark mode<span class="switch-dot"></span></button></li>
+          <li><a href="welcome.html"><i class="icon info"></i>What is Nabta?</a></li>
+          <li><button id="logout" class="late"><i class="icon logout"></i>Logout</button></li>
+        </ul>
+        <small>Dahlia photo: vultilion, Flickr, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, colors changed</small>
+      </div>
+    </div>
+  </main>
+
+  <nav id="tabs"></nav>
+
+  <script src="js/common.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>

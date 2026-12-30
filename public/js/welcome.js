@@ -1,0 +1,32 @@
+// The 3 messages of the first visit
+const welcome = document.getElementById('welcome');
+const words = document.getElementById('words').children;
+const dots = document.getElementById('dots').children;
+const next = document.getElementById('next');
+let step = 0;
+
+function show(number) {
+  step = Math.max(0, Math.min(number, words.length - 1));
+  welcome.dataset.step = step;
+  for (let i = 0; i < words.length; i++) {
+    words[i].classList.toggle('on', i === step);
+    dots[i].classList.toggle('on', i === step);
+  }
+  next.textContent = step === words.length - 1 ? 'Start' : 'Next';
+}
+
+function finish() {
+  localStorage.setItem('welcome', 'seen');
+  location.href = localStorage.getItem('token') ? 'index.html' : 'login.html#signup';
+}
+
+next.addEventListener('click', () => step === words.length - 1 ? finish() : show(step + 1));
+document.getElementById('skip').addEventListener('click', finish);
+
+// slide with the finger
+let startX = 0;
+welcome.addEventListener('touchstart', event => { startX = event.touches[0].clientX; }, { passive: true });
+welcome.addEventListener('touchend', event => {
+  const move = event.changedTouches[0].clientX - startX;
+  if (Math.abs(move) > 50) show(step + (move < 0 ? 1 : -1));
+});

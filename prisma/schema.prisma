@@ -1,0 +1,82 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+
+model User {
+  id           String      @id @default(uuid())
+  name         String
+  email        String      @unique
+  password     String
+  streakDays   Int         @default(0)
+  waterSavedMl Int         @default(0)
+  lastActiveAt DateTime?
+  plants       Plant[]
+  scans        PlantScan[]
+  tasks        Task[]
+  badges       Badge[]
+  createdAt    DateTime    @default(now())
+}
+
+model Plant {
+  id             String      @id @default(uuid())
+  userId         String
+  user           User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name           String
+  scientificName String?
+  healthScore    Int         @default(100)
+  status         String      @default("healthy") // healthy | thirsty | pest | soil_issue
+  waterNeeds     String?
+  lightNeeds     String?
+  photo          String?     // آخر تصويرة ديال النبتة (base64)
+  scans          PlantScan[]
+  healthLogs     HealthLog[]
+  tasks          Task[]
+  createdAt      DateTime    @default(now())
+}
+
+model PlantScan {
+  id          String   @id @default(uuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  plantId     String?
+  plant       Plant?   @relation(fields: [plantId], references: [id], onDelete: SetNull)
+  scanTarget  String   // flower | leaf | soil
+  healthScore Int
+  diagnosis   String
+  checksJson  Json     // تفاصيل الفحوصات (الحشرات، البتلات، التربة...)
+  createdAt   DateTime @default(now())
+}
+
+model Task {
+  id          String   @id @default(uuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  plantId     String?
+  plant       Plant?   @relation(fields: [plantId], references: [id], onDelete: Cascade)
+  title       String
+  category    String   // water | rotate | pest_control | soil
+  dueDate     DateTime
+  isCompleted Boolean  @default(false)
+  createdAt   DateTime @default(now())
+}
+
+model HealthLog {
+  id         String   @id @default(uuid())
+  plantId    String
+  plant      Plant    @relation(fields: [plantId], references: [id], onDelete: Cascade)
+  score      Int
+  recordedAt DateTime @default(now())
+}
+
+model Badge {
+  id         String   @id @default(uuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  code       String   // FIRST_SCAN | PLANT_SAVED | STREAK_7
+  unlockedAt DateTime @default(now())
+}

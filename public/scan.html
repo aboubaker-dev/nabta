@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Scan - Nabta</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="img/icon.png">
+  <meta name="apple-mobile-web-app-title" content="Nabta">
+  <link rel="stylesheet" href="style.css">
+  <script src="js/theme.js"></script>
+</head>
+<body class="scan-page">
+  <script src="js/hello.js"></script>
+  <main>
+    <div class="scanner" id="scanner">
+      <video id="video" autoplay playsinline muted></video>
+      <img id="preview" alt="" hidden>
+      <a class="round" href="index.html" aria-label="Back"><i class="icon back"></i></a>
+      <h1>Frame your plant</h1>
+      <div class="frame"><i></i></div>
+      <p id="message" role="alert"></p>
+
+      <div class="controls">
+        <div class="parts" id="parts" aria-label="What should we check?">
+          <button data-part="flower" class="selected">Flower</button>
+          <button data-part="leaf">Leaf</button>
+          <button data-part="soil">Soil</button>
+        </div>
+        <div class="shoot">
+          <button class="round" id="upload" aria-label="Upload a photo"><i class="icon photo"></i></button>
+          <button class="shutter" id="shutter" aria-label="Take the photo"><i class="icon scan"></i></button>
+        </div>
+        <input id="file" type="file" accept="image/*" hidden>
+        <input id="phoneCamera" type="file" accept="image/*" capture="environment" hidden>
+      </div>
+
+      <div class="waiting">
+        <h2>Looking at your plant</h2>
+        <ul class="steps" id="steps">
+          <li><i class="icon water"></i>Water</li>
+          <li><i class="icon soil"></i>Soil</li>
+          <li><i class="icon insects"></i>Insects</li>
+          <li><i class="icon light"></i>Light</li>
+        </ul>
+      </div>
+    </div>
+
+    <article id="result" class="sheet" hidden></article>
+  </main>
+
+  <nav id="tabs"></nav>
+
+  <script src="js/common.js"></script>
+  <script src="js/scan.js"></script>
+</body>
+</html>
