@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Login - Nabta</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="js/theme.js"></script>
+</head>
+<body class="login-page">
+  <header id="top"></header>
+
+  <main>
+    <div class="login">
+      <img src="img/dahlia.jpg" alt="">
+      <form id="form">
+        <h1 id="title">Welcome back</h1>
+        <div id="nameField" hidden>
+          <label for="name">Name</label>
+          <input id="name" type="text" minlength="2" autocomplete="name">
+        </div>
+        <label for="email">Email</label>
+        <input id="email" type="email" required autocomplete="email">
+        <label for="password">Password</label>
+        <input id="password" type="password" minlength="6" required autocomplete="current-password">
+        <p id="message" class="error" role="alert"></p>
+        <button class="button" type="submit" id="submit">Login</button>
+        <button class="link" type="button" id="switch">Create an account</button>
+      </form>
+    </div>
+  </main>
+
+  <nav id="tabs"></nav>
+
+  <script src="js/common.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

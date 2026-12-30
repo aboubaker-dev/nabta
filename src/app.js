@@ -1,0 +1,45 @@
+const path = require('path');
+const express = require('express');
+const helmet = require('helmet');
+const cors = require('cors');
+const { rateLimit } = require('express-rate-limit');
+
+const authRoutes = require('./routes/auth.routes');
+const scanRoutes = require('./routes/scan.routes');
+const plantRoutes = require('./routes/plant.routes');
+const taskRoutes = require('./routes/task.routes');
+
+const app = express();
+app.set('trust proxy', 'loopback'); // باش يخدم مع رابط https ديال VS Code
+
+// 1. Security Middlewares
+// upgradeInsecureRequests: null باش الموقع يتحل من التيليفون بـ http
+app.use(helmet({ contentSecurityPolicy: { directives: { upgradeInsecureRequests: null } } }));
+app.use(cors());
+app.use(express.json({ limit: '10kb' })); // حماية من إرسال بيانات JSON ضخمة
+
+const limiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 100,
+  message: { error: 'تجاوزت الحد المسموح به من الطلبات، حاول لاحقاً.' },
+});
+app.use('/api/', limiter);
+
+// 2. Routes
+app.use('/api/auth', authRoutes);
+app.use('/api/scans', scanRoutes);
+app.use('/api/plants', plantRoutes);
+app.use('/api/tasks', taskRoutes);
+
+// الـ front
+app.use(express.static(path.join(__dirname, '../public')));
+
+// 3. Global Error Handler (لأخطاء Multer وغيرها)
+app.use((err, req, res, next) => {
+  if (err) {
+    return res.status(400).json({ error: err.message });
+  }
+  next();
+});
+
+module.exports = app;
