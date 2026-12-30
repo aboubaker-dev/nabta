@@ -24,14 +24,9 @@ function logout() {
   location.href = 'login.html';
 }
 
-function needLogin() {
-  if (!token) location.href = 'login.html';
-}
-
 // ---------- Bottom buttons ----------
 function tab(page, name, picture) {
-  const current = location.pathname.split('/').pop() || 'index.html';
-  return `<a class="tab ${page === current ? 'active' : ''}" href="${page}">${icon(picture)}${name}</a>`;
+  return `<a class="tab ${page === thisPage ? 'active' : ''}" href="${page}">${icon(picture)}${name}</a>`;
 }
 
 function showMenu() {
@@ -41,41 +36,44 @@ function showMenu() {
     ${tab('plants.html', 'Plants', 'plants')}
     <a class="scan-tab" href="scan.html" aria-label="Scan a plant">${icon('scan')}</a>
     ${tab('tasks.html', 'Tasks', 'tasks')}
-    <button class="tab" id="me">${icon('user')}Me</button>`;
-  document.getElementById('me').addEventListener('click', showMe);
+    ${tab('profile.html', 'Profile', 'user')}`;
 }
 
-// "Me" opens from the bottom: account, dark mode, logout
-async function showMe() {
-  const box = document.createElement('dialog');
-  box.className = 'me';
-  box.innerHTML = `
-    <h2>My account</h2>
-    <p>...</p>
-    <button data-do="theme">${icon('moon')}Light or dark</button>
-    <button data-do="welcome">${icon('info')}What is Nabta?</button>
-    <button data-do="logout">${icon('logout')}Logout</button>
-    <button data-do="close">${icon('back')}Close</button>
-    <small>Dahlia photo: vultilion, Flickr, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, colors changed</small>`;
-  document.body.append(box);
-  box.showModal();
-
-  box.addEventListener('close', () => box.remove());
-  box.addEventListener('click', function (event) {
-    const action = event.target.closest('button')?.dataset.do;
-    if (action === 'theme') changeTheme();
-    if (action === 'welcome') location.href = 'welcome.html';
-    if (action === 'logout') logout();
-    if (action === 'close' || event.target === box) box.close();
+// ---------- Window from the bottom ----------
+function openSheet(html) {
+  const sheet = document.createElement('dialog');
+  sheet.className = 'bottom-sheet';
+  sheet.innerHTML = html;
+  document.body.append(sheet);
+  sheet.showModal();
+  sheet.addEventListener('close', () => sheet.remove());
+  sheet.addEventListener('click', event => {
+    if (event.target === sheet || event.target.closest('.close')) sheet.close();
   });
+  return sheet;
+}
 
-  try {
-    const { user } = await api('/auth/me');
-    box.querySelector('h2').textContent = user.name;
-    box.querySelector('p').textContent = user.email;
-  } catch (error) {
-    box.querySelector('p').textContent = 'No connection';
-  }
+// onDone runs when the server has deleted the plant
+function askDelete(plantId, name, onDone) {
+  const sheet = openSheet(`
+    <h2>Delete ${clean(name)}?</h2>
+    <p>Its tasks and its history are deleted too. You cannot get them back.</p>
+    <p class="error" role="alert"></p>
+    <button class="button danger" id="delete">${icon('trash')}Delete</button>
+    <button class="button soft close">Keep it</button>`);
+
+  sheet.querySelector('#delete').addEventListener('click', async function () {
+    this.disabled = true;
+    try {
+      await api('/plants/' + plantId, { method: 'DELETE' });
+      localStorage.removeItem('photo-' + plantId);
+      sheet.close();
+      onDone();
+    } catch (error) {
+      this.disabled = false;
+      sheet.querySelector('.error').textContent = 'The plant was not deleted. Try again.';
+    }
+  });
 }
 
 // ---------- Small helpers ----------
@@ -147,26 +145,31 @@ function checkList(plant, checks) {
 
 function plantCard(plant) {
   return `
-    <a class="plant" href="plant.html?id=${plant.id}">
-      <img src="${plantPhoto(plant.id)}" alt="">
-      <div><h3>${clean(plant.name)}</h3>
-      <small class="${plant.status === 'healthy' ? 'good' : ''}">${statusTitles[plant.status] || clean(plant.status)}</small></div>
-    </a>`;
+    <div class="plant">
+      <a href="plant.html?id=${plant.id}">
+        <img src="${plantPhoto(plant.id)}" alt="">
+        <span><h3>${clean(plant.name)}</h3>
+        <small class="${plant.status === 'healthy' ? 'good' : ''}">${statusTitles[plant.status] || clean(plant.status)}</small></span>
+      </a>
+      <button class="remove" data-id="${plant.id}" data-name="${clean(plant.name)}" aria-label="Delete ${clean(plant.name)}">${icon('trash')}</button>
+    </div>`;
 }
 
-// text: the small line under the task. Without it we show the name and the photo of the plant
+const taskIcons = { water: 'water', rotate: 'light', pest_control: 'insects', soil: 'soil' };
+
+// what to do, then a button "Done"
 function taskRow(task, text) {
   const late = !task.isCompleted && isBeforeToday(task.dueDate);
   return `
-    <li class="task ${task.isCompleted ? 'done' : ''}">
-      <button class="tick" data-id="${task.id}" ${task.isCompleted ? 'disabled' : ''} aria-label="Done: ${clean(task.title)}"><span>${icon('check')}</span></button>
-      <a href="plant.html?id=${task.plantId}"><b>${clean(task.title)}</b><small>${late ? '<em>Late</em>' : ''} ${text && late ? '' : clean(text || task.plant?.name)}</small></a>
-      ${text ? '' : `<img src="${plantPhoto(task.plantId)}" alt="">`}
+    <li class="task ${task.category} ${task.isCompleted ? 'done' : ''}">
+      <span class="what">${icon(taskIcons[task.category] || 'plants')}</span>
+      <div><b>${clean(task.title)}</b>${late ? '<small class="late">Late, do it today</small>' : text ? `<small>${text}</small>` : ''}</div>
+      <button class="tick" data-id="${task.id}" ${task.isCompleted ? 'disabled' : ''} aria-label="Done: ${clean(task.title)}">${icon('check')}<span>Done</span></button>
     </li>`;
 }
 
-// Click on the circle of a task: it fills with water
-function listenTasks(box) {
+// Click on "Done": the task fills with water, then onDone runs
+function listenTasks(box, onDone) {
   box.addEventListener('click', async function (event) {
     const button = event.target.closest('.tick');
     if (!button) return;
@@ -175,6 +178,7 @@ function listenTasks(box) {
     row.classList.add('done', 'filling');
     try {
       await api(`/tasks/${button.dataset.id}/complete`, { method: 'PATCH' });
+      if (onDone) onDone(button.dataset.id);
     } catch (error) {
       row.classList.remove('done', 'filling');
       button.disabled = false;

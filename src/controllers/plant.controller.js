@@ -46,4 +46,21 @@ async function savePhoto(req, res) {
   }
 }
 
-module.exports = { getMyPlants, getPlantDetails, savePhoto };
+// كيتمسحو معاها المهام والسكانات ديالها
+async function deletePlant(req, res) {
+  try {
+    const mine = { id: req.params.id, userId: req.user.id };
+    const plant = await prisma.plant.findFirst({ where: mine });
+    if (!plant) return res.status(404).json({ error: 'النبتة غير موجودة.' });
+
+    await prisma.$transaction([
+      prisma.plantScan.deleteMany({ where: { plantId: plant.id } }),
+      prisma.plant.delete({ where: { id: plant.id } }),
+    ]);
+    res.json({ success: true });
+  } catch (error) {
+    res.status(500).json({ error: 'خطأ في مسح النبتة.' });
+  }
+}
+
+module.exports = { getMyPlants, getPlantDetails, savePhoto, deletePlant };

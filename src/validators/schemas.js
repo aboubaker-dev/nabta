@@ -11,10 +11,17 @@ const loginSchema = z.object({
   password: z.string().min(1),
 });
 
+const nameSchema = registerSchema.pick({ name: true });
+
+const passwordSchema = z.object({
+  oldPassword: z.string().min(1),
+  newPassword: z.string().min(6),
+});
+
 const scanBodySchema = z.object({
   scanTarget: z.enum(['flower', 'leaf', 'soil']),
   lang: z.enum(['ar', 'en']).default('ar'),
   plantId: z.string().optional(),
 });
 
-module.exports = { registerSchema, loginSchema, scanBodySchema };
+module.exports = { registerSchema, loginSchema, nameSchema, passwordSchema, scanBodySchema };

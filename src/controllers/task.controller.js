@@ -33,14 +33,19 @@ async function completeTask(req, res) {
     let newStreak = user.streakDays;
 
     if (!lastActive || now.toDateString() !== lastActive.toDateString()) {
-      newStreak += 1;
+      // البارح كان خدام: كنزيدو نهار. وإلا كنعاودو من 1
+      const yesterday = new Date();
+      yesterday.setDate(yesterday.getDate() - 1);
+      const workedYesterday = lastActive && lastActive.toDateString() === yesterday.toDateString();
+      newStreak = workedYesterday ? newStreak + 1 : 1;
       await prisma.user.update({
         where: { id: req.user.id },
         data: { streakDays: newStreak, lastActiveAt: now },
       });
 
-      if (newStreak === 7) {
-        await prisma.badge.create({ data: { userId: req.user.id, code: 'STREAK_7' } });
+      const badge = { userId: req.user.id, code: 'STREAK_7' };
+      if (newStreak === 7 && !(await prisma.badge.findFirst({ where: badge }))) {
+        await prisma.badge.create({ data: badge });
       }
     }
 

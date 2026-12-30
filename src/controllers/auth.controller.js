@@ -1,7 +1,7 @@
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const prisma = require('../config/db');
-const { registerSchema, loginSchema } = require('../validators/schemas');
+const { registerSchema, loginSchema, nameSchema, passwordSchema } = require('../validators/schemas');
 
 function sendUser(res, status, user) {
   const token = jwt.sign({ userId: user.id }, process.env.JWT_SECRET, { expiresIn: '7d' });
@@ -47,18 +47,63 @@ async function login(req, res) {
   }
 }
 
-// شكون اللي داخل دابا
+// شكون اللي داخل دابا + الأرقام ديال الصفحة Profile
 async function me(req, res) {
   try {
+    const userId = req.user.id;
     const user = await prisma.user.findUnique({
-      where: { id: req.user.id },
-      select: { name: true, email: true },
+      where: { id: userId },
+      select: {
+        name: true,
+        email: true,
+        createdAt: true,
+        streakDays: true,
+        lastActiveAt: true,
+        badges: { select: { code: true } },
+      },
     });
     if (!user) return res.status(401).json({ error: 'المرجو تسجيل الدخول.' });
-    res.json({ success: true, user });
+
+    const [plants, scans, tasksDone] = await Promise.all([
+      prisma.plant.count({ where: { userId } }),
+      prisma.plantScan.count({ where: { userId } }),
+      prisma.task.count({ where: { userId, isCompleted: true } }),
+    ]);
+    res.json({ success: true, user, stats: { plants, scans, tasksDone } });
   } catch (error) {
     res.status(500).json({ error: 'خطأ في جلب الحساب.' });
   }
 }
 
-module.exports = { register, login, me };
+async function changeName(req, res) {
+  const form = nameSchema.safeParse(req.body);
+  if (!form.success) return res.status(400).json({ error: 'الاسم قصير بزاف.' });
+
+  try {
+    await prisma.user.update({ where: { id: req.user.id }, data: { name: form.data.name } });
+    res.json({ success: true, name: form.data.name });
+  } catch (error) {
+    res.status(500).json({ error: 'خطأ في تغيير الاسم.' });
+  }
+}
+
+async function changePassword(req, res) {
+  const form = passwordSchema.safeParse(req.body);
+  if (!form.success) return res.status(400).json({ error: 'كلمة السر الجديدة قصيرة بزاف.' });
+
+  try {
+    const user = await prisma.user.findUnique({ where: { id: req.user.id } });
+    const ok = user && (await bcrypt.compare(form.data.oldPassword, user.password));
+    if (!ok) return res.status(403).json({ error: 'كلمة السر القديمة غير صحيحة.' });
+
+    await prisma.user.update({
+      where: { id: user.id },
+      data: { password: await bcrypt.hash(form.data.newPassword, 10) },
+    });
+    res.json({ success: true });
+  } catch (error) {
+    res.status(500).json({ error: 'خطأ في تغيير كلمة السر.' });
+  }
+}
+
+module.exports = { register, login, me, changeName, changePassword };

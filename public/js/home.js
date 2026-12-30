@@ -1,5 +1,3 @@
-needLogin();
-
 const slides = document.getElementById('slides');
 const dots = document.getElementById('dots');
 
@@ -16,8 +14,8 @@ function slide(plant, tasks) {
         </a>
         <p class="${plant.status === 'healthy' ? 'good' : ''}">${statusTitles[plant.status] || clean(plant.status)}</p>
         <ul>${list.length
-          ? list.slice(0, 2).map(task => taskRow(task, 'Today')).join('')
-          : '<li class="task"><small>Nothing to do today</small></li>'}</ul>
+          ? list.slice(0, 2).map(task => taskRow(task)).join('')
+          : '<li class="task"><div><small>Nothing to do today</small></div></li>'}</ul>
         ${more > 0 ? `<a class="more" href="tasks.html">${more} more today</a>` : ''}
       </div>
     </section>`;
@@ -61,5 +59,5 @@ async function loadHome() {
   watchSlides();
 }
 
-if (token) loadHome();
+loadHome();
 listenTasks(slides);

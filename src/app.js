@@ -21,10 +21,13 @@ app.use(express.json({ limit: '10kb' })); // حماية من إرسال بيان
 
 const limiter = rateLimit({
   windowMs: 15 * 60 * 1000,
-  max: 100,
+  max: 600, // كل صفحة كتدير 2 ولا 3 ديال الطلبات
   message: { error: 'تجاوزت الحد المسموح به من الطلبات، حاول لاحقاً.' },
 });
 app.use('/api/', limiter);
+
+// ضد اللي كيجرب بزاف ديال المودباسات
+app.use(['/api/auth/login', '/api/auth/register', '/api/auth/password'], rateLimit({ windowMs: 15 * 60 * 1000, max: 30, message: { error: 'محاولات كثيرة، حاول لاحقاً.' } }));
 
 // 2. Routes
 app.use('/api/auth', authRoutes);

@@ -12,9 +12,10 @@ async function scanPlant(req, res) {
     const userId = req.user.id;
 
     // النبتة خاصها تكون ديال هاد المستخدم
+    let before = null;
     if (plantId) {
-      const mine = await prisma.plant.findFirst({ where: { id: plantId, userId } });
-      if (!mine) return res.status(404).json({ error: 'النبتة غير موجودة.' });
+      before = await prisma.plant.findFirst({ where: { id: plantId, userId } });
+      if (!before) return res.status(404).json({ error: 'النبتة غير موجودة.' });
     }
 
     // 1. تحليل الصورة بالذكاء الاصطناعي
@@ -85,12 +86,12 @@ async function scanPlant(req, res) {
     await prisma.task.deleteMany({ where: { plantId: plant.id, isCompleted: false } });
     await prisma.task.createMany({ data: tasksToCreate });
 
-    // 6. منح وسام "أول فحص" يلا كان أول سكان للمستخدم
-    const scanCount = await prisma.plantScan.count({ where: { userId } });
-    if (scanCount === 1) {
-      await prisma.badge.create({
-        data: { userId, code: 'FIRST_SCAN' },
-      });
+    // 6. الأوسمة: أول سكان، ونبتة كانت مريضة وبرات
+    const saved = before && before.status !== 'healthy' && plant.status === 'healthy';
+    const codes = saved ? ['FIRST_SCAN', 'PLANT_SAVED'] : ['FIRST_SCAN'];
+    for (const code of codes) {
+      const badge = { userId, code };
+      if (!(await prisma.badge.findFirst({ where: badge }))) await prisma.badge.create({ data: badge });
     }
 
     res.status(201).json({

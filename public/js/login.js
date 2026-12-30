@@ -59,6 +59,7 @@ form.addEventListener('submit', async function (event) {
     if (error.status === 404) message.textContent = 'This email is not registered. Press Sign up.';
     else if (error.status === 401) message.textContent = 'Wrong password.';
     else if (error.status === 409) message.textContent = 'This email is already used.';
+    else if (error.status === 429) message.textContent = 'Too many tries. Wait 15 minutes.';
     else if (error.status === 400) message.textContent = 'Please check your information.';
     else message.textContent = 'Server error. Try again later.';
   }

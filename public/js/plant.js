@@ -1,5 +1,3 @@
-needLogin();
-
 const id = new URLSearchParams(location.search).get('id');
 const box = document.getElementById('plant');
 
@@ -14,6 +12,7 @@ async function loadPlant() {
       <div class="cover">
         <img src="${plantPhoto(plant.id)}" alt="">
         <a class="round" href="plants.html" aria-label="Back">${icon('back')}</a>
+        <button class="round right" id="trash" aria-label="Delete this plant">${icon('trash')}</button>
       </div>
       <div class="details">
         <div class="title">
@@ -36,6 +35,8 @@ async function loadPlant() {
           </li>`).join('')}
         </ol>
       </div>`;
+    document.getElementById('trash').addEventListener('click', () =>
+      askDelete(plant.id, plant.name, () => location.replace('plants.html')));
   } catch (error) {
     box.innerHTML = '<p class="empty">Plant not found. <a href="plants.html">My plants</a></p>';
   }

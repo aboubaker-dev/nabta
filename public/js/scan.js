@@ -1,5 +1,3 @@
-needLogin();
-
 const scanner = document.getElementById('scanner');
 const video = document.getElementById('video');
 const preview = document.getElementById('preview');
