@@ -85,7 +85,7 @@ const arabic = {
   'Do one small thing at a time': 'خطوة صغيرة كل مرة',
   'Nabta puts the care in your week. Press Done, and the task fills with water.': 'نبتة ترتب العناية في أسبوعك. اضغط على "تم" فتمتلئ المهمة بالماء.',
   'Watch it heal': 'شاهدها تتعافى', 'Scan it again after a few days. The history keeps every score, so you see the change.': 'أعد الفحص بعد أيام. السجل يحفظ كل نقطة، فترى الفرق.',
-  'Your plant is waiting': 'نبتتك في انتظارك', 'Design and front end by': 'التصميم والواجهة:',
+  'Your plant is waiting': 'نبتتك في انتظارك',
   'With HTML, CSS and JavaScript, Node.js, Express, PostgreSQL and Gemini.': 'باستعمال HTML وCSS وJavaScript وNode.js وExpress وPostgreSQL وGemini.',
   'Try it on your phone': 'جربها على هاتفك',
   'Too dry': 'جاف جدا', 'Dry': 'جافة', 'None': 'لا توجد', 'Good': 'جيد'
