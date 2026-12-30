@@ -68,7 +68,17 @@ const arabic = {
   'What is Nabta?': 'ما هي نبتة؟', 'Logout': 'خروج', 'Save': 'حفظ', 'Saved': 'تم الحفظ', 'Cancel': 'إلغاء',
   'Old password': 'كلمة السر القديمة', 'New password (6 or more)': 'كلمة السر الجديدة (6 على الأقل)', 'New password': 'كلمة السر الجديدة',
   'The old password is wrong.': 'كلمة السر القديمة غير صحيحة.', 'It was not saved. Try again.': 'لم يتم الحفظ. حاول مرة أخرى.',
-  'Dahlia photo: vultilion, Flickr,': 'صورة الداليا: vultilion، Flickr،', ', colors changed': '، مع تغيير الألوان'
+  'Dahlia photo: vultilion, Flickr,': 'صورة الداليا: vultilion، Flickr،', ', colors changed': '، مع تغيير الألوان',
+
+  // the page for computers
+  'This flower is thirsty. Nabta can see it.': 'هذه الوردة عطشانة، ونبتة تراها.',
+  'Nabta is an app on your phone. Take one photo of a plant: it finds the problem and gives you a plan for the week.': 'نبتة تطبيق على هاتفك. التقط صورة واحدة لأي نبتة: يجد المشكل ويعطيك خطة للأسبوع.',
+  'Get your QR code': 'أظهر رمز QR', 'Back to the flower': 'العودة إلى الوردة',
+  'Now point your phone here': 'وجه هاتفك إلى هنا',
+  "Open your phone's camera and look at the code. Nabta opens by itself.": 'افتح كاميرا هاتفك وانظر إلى الرمز، وستفتح نبتة وحدها.',
+  'The phone must be on the same Wi-Fi as this computer.': 'يجب أن يكون الهاتف على نفس شبكة الواي فاي.',
+  'Connect this computer to the Wi-Fi, then reload the page.': 'صل هذا الحاسوب بالواي فاي، ثم أعد تحميل الصفحة.',
+  'Too dry': 'جاف جدا', 'Dry': 'جافة', 'None': 'لا توجد', 'Good': 'جيد'
 };
 
 const lang = localStorage.getItem('lang') === 'ar' ? 'ar' : 'en';

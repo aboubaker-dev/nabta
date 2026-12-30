@@ -7,19 +7,40 @@
   <link rel="icon" href="img/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <script src="js/theme.js"></script>
+  <script src="js/lang.js"></script>
 </head>
 <body class="pc-page">
-  <main class="pc">
-    <div>
-      <div class="logo">nabta</div>
-      <h1>Open Nabta on your phone</h1>
-      <p id="help">Scan this code with your phone's camera. The phone must be on the same Wi-Fi.</p>
-      <p id="address" class="address"></p>
+  <canvas id="flower" aria-hidden="true"></canvas>
+  <span class="logo">nabta</span>
+  <button class="lang" id="lang"></button>
+
+  <main id="main">
+    <div class="words-pc">
+      <div id="first">
+        <h1>This flower is thirsty. Nabta can see it.</h1>
+        <p>Nabta is an app on your phone. Take one photo of a plant: it finds the problem and gives you a plan for the week.</p>
+        <button class="button" id="getCode">Get your QR code</button>
+      </div>
+      <div id="second" class="off">
+        <h1>Now point your phone here</h1>
+        <p id="help" role="status">Open your phone's camera and look at the code. Nabta opens by itself.</p>
+        <p id="address" class="address" dir="ltr"></p>
+        <button class="button see" id="back">Back to the flower</button>
+        <p id="wifi" class="wifi" hidden>The phone must be on the same Wi-Fi as this computer.</p>
+      </div>
     </div>
-    <div id="qr" class="qr" hidden></div>
+
+    <div class="stage" id="stage">
+      <div class="found before bad" style="top: 25%" data-at="0.42"><b>Too dry</b><span>Water</span></div>
+      <div class="found after" style="top: 33%" data-at="0.28"><b>Good</b><span>Light</span></div>
+      <div class="found before" style="top: 58%" data-at="-0.18"><b>None</b><span>Insects</span></div>
+      <div class="found after" style="top: 70%" data-at="-0.42"><b>Dry</b><span>Soil</span></div>
+      <div class="qr" id="qr"></div>
+    </div>
   </main>
 
   <script src="js/qrcode.js"></script>
+  <script src="js/flower.js"></script>
   <script src="js/pc.js"></script>
 </body>
 </html>

@@ -395,14 +395,48 @@ main.welcome { overflow: hidden; touch-action: none; }
 @keyframes shake { 25% { transform: translateX(-6px); } 50% { transform: translateX(5px); } 75% { transform: translateX(-3px); } }
 .button:disabled { opacity: .7; }
 
-/* ---------- Page for computers: open it on the phone ---------- */
-.pc-page { display: grid; place-items: center; padding: 24px; background: var(--night) url(img/dahlia.jpg) center/cover; }
-main.pc { position: static; width: auto; display: flex; align-items: center; gap: 56px; max-width: 860px; margin: 0; padding: 56px; border-radius: 34px; background: var(--page); }
-.pc .logo { margin-bottom: 24px; color: var(--green); }
-.pc p { margin-top: 14px; color: var(--grey); }
-.pc .address { color: var(--green); font-weight: 600; overflow-wrap: anywhere; }
-.qr { width: 260px; flex: none; padding: 18px; border-radius: 28px; background: #fff; }
+/* ---------- Page for computers: a flower of light that becomes the QR code ---------- */
+.pc-page { background: radial-gradient(60% 80% at 68% 45%, #14402a, #0b2417 55%, #07190f); color: #fff; }
+.pc-page[dir="rtl"], [dir="rtl"] .pc-page { background: radial-gradient(60% 80% at 32% 45%, #14402a, #0b2417 55%, #07190f); }
+#flower { position: fixed; inset: 0; width: 100%; height: 100%; }
+.pc-page main { display: grid; grid-template-columns: 5fr 7fr; gap: 24px; align-items: center; max-width: 1440px; padding: 0 64px; overflow: visible; }
+.pc-page .logo { position: fixed; top: 36px; inset-inline-start: max(64px, calc((100vw - 1440px) / 2 + 64px)); z-index: 2; font-size: 32px; }
+.pc-page .lang { position: fixed; top: 32px; inset-inline-end: max(64px, calc((100vw - 1440px) / 2 + 64px)); z-index: 2; background: #ffffff1f; }
+.words-pc { position: relative; z-index: 2; display: grid; }
+.words-pc > div { grid-area: 1 / 1; transition: opacity .5s, transform .7s cubic-bezier(.2, .8, .2, 1), visibility .5s; }
+.words-pc > .off { opacity: 0; transform: translateY(30px); visibility: hidden; }
+.pc-page h1 { font-size: clamp(38px, 4.300vw, 66px); }
+[dir="rtl"] .pc-page h1 { font-size: clamp(36px, 3.600vw, 54px); }
+.pc-page .words-pc p { max-width: 460px; margin: 22px 0 34px; font-size: 20px; color: #d3e6d9; }
+.pc-page .button { width: auto; display: inline-flex; min-height: 66px; padding: 0 38px; border-radius: 33px; font-size: 21px; }
+.pc-page .button:hover { transform: scale(1.04); }
+.pc-page .button.see { background: #ffffff1f; }
+.pc-page .words-pc .wifi { margin: 14px 0 0; font-size: 16px; color: #a5bbad; }
+.pc-page .address { font-size: 18px !important; font-weight: 600; color: var(--lime) !important; overflow-wrap: anywhere; margin-top: -16px !important; }
+
+[dir="rtl"] .pc-page .address { text-align: right; }
+
+.stage { position: relative; height: 100dvh; container-type: size; }
+/* what the light finds: a line goes from the flower to the word */
+.found { position: absolute; z-index: 2; opacity: 0; transition: opacity .5s; }
+.found.on { opacity: 1; }
+.found { white-space: nowrap; }
+.found b { display: block; font: 700 25px/1.2 Gabarito, sans-serif; }
+.found span { font-size: 16px; color: #b9d2c2; }
+.found::before { content: ""; position: absolute; top: 18px; width: 0; height: 2px; background: var(--lime); transition: width .6s .1s; }
+.found.on::before { width: 70px; }
+.found.bad b { color: #ffa46f; }
+.found.bad::before { background: #ffa46f; }
+.found.before::before { left: calc(100% + 14px); }
+.found.after::before { right: calc(100% + 14px); }
+.found.before { right: calc(50% + min(42cqh, 35cqw)); text-align: right; }
+.found.after { left: calc(50% + min(42cqh, 35cqw)); }
+.ready .found { opacity: 0; }
+
+.qr { position: absolute; top: 50%; left: 50%; z-index: 2; width: min(56vh, 30vw); padding: min(4vh, 2.200vw); border-radius: 40px; background: #fff; opacity: 0; transform: translate(-50%, -50%) scale(.96); visibility: hidden; transition: opacity .5s, transform .6s cubic-bezier(.2, 1.4, .4, 1), visibility .5s; }
+.qr.on { opacity: 1; transform: translate(-50%, -50%); visibility: visible; }
 .qr svg { display: block; width: 100%; height: auto; }
+.qr path { fill: #0b2417; }
 
 /* ---------- Arabic: from right to left ---------- */
 [dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3 { line-height: 1.35; letter-spacing: 0; }
