@@ -1,3 +1,4 @@
+const os = require('os');
 const path = require('path');
 const express = require('express');
 const helmet = require('helmet');
@@ -30,6 +31,16 @@ app.use('/api/auth', authRoutes);
 app.use('/api/scans', scanRoutes);
 app.use('/api/plants', plantRoutes);
 app.use('/api/tasks', taskRoutes);
+
+// العنوان ديال هاد الـ PC فالويفي، باش التيليفون يحل التطبيق (QR)
+app.get('/api/address', (req, res) => {
+  const networks = Object.entries(os.networkInterfaces())
+    .filter(([name]) => !/virtual|vethernet|vmware|vbox|wsl|docker/i.test(name))
+    .flatMap(([, addresses]) => addresses)
+    .filter(address => address.family === 'IPv4' && !address.internal);
+  const wifi = networks.find(address => address.address.startsWith('192.168.')) || networks[0];
+  res.json({ address: wifi ? `http://${wifi.address}:${req.socket.localPort}` : null });
+});
 
 // الـ front
 app.use(express.static(path.join(__dirname, '../public')));

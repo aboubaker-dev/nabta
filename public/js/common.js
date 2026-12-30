@@ -43,15 +43,10 @@ function showMenu() {
     ? `<button class="logout">${icon('logout')}<span>Logout</span></button>`
     : `<a href="login.html">${icon('logout')}<span>Login</span></a>`;
 
-  // computer
   document.getElementById('top').innerHTML = `
     <a class="logo" href="index.html"><img src="img/logo.svg" alt="">nabta</a>
-    <div class="links">${home}${plants}${tasks}</div>
-    <div class="account">${account}</div>
-    <button class="theme" aria-label="Dark mode">${icon('moon')}${icon('sun')}</button>
-    <a class="button" href="scan.html">${icon('scan')}Scan a plant</a>`;
+    <button class="theme" aria-label="Dark mode">${icon('moon')}${icon('sun')}</button>`;
 
-  // phone
   document.getElementById('tabs').innerHTML = `
     ${home}${plants}
     <a class="scan-tab" href="scan.html" aria-label="Scan a plant">${icon('scan')}</a>

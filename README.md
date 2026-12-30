@@ -12,11 +12,15 @@ Scan a plant, read the diagnosis and follow the tasks.
 3. Copy `.env.example` to `.env` and write your PostgreSQL password, a JWT secret and a Gemini key (https://aistudio.google.com/apikey)
 4. `npm run db`
 5. `npm run dev`
-6. Open http://localhost:5000
+6. Open http://localhost:5000 on the computer and scan the QR code with your phone (same Wi-Fi)
+
+Nabta is a phone app. To see it on a computer, press F12, choose the phone view (Ctrl+Shift+M) and reload.
 
 ## To do
 
 - `src/services/weather.service.js` returns a fixed answer. It is not used in the front yet.
+
+The QR code is made with qrcode-generator by Kazuhiko Arase (MIT).
 
 ## Team
 

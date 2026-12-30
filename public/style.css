@@ -28,7 +28,9 @@ h3 { font-size: 17px; line-height: 1.3; }
 :focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
 .icon { display: inline-block; width: 24px; height: 24px; flex: none; background: currentColor; -webkit-mask: var(--i) center/contain no-repeat; mask: var(--i) center/contain no-repeat; }
 
-main { max-width: 1400px; margin: auto; padding: 24px 20px 130px; }
+/* the app is made for phones, so it stays narrow on a tablet */
+main, #top, #tabs { max-width: 560px; margin: auto; }
+main { padding: 6px 20px 130px; }
 .card { background: var(--card); border-radius: 22px; }
 .button { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 52px; padding: 10px 26px; border-radius: 26px; background: var(--button); color: #fff; font-weight: 500; }
 .button:hover { background: var(--button-hover); }
@@ -73,8 +75,7 @@ main { max-width: 1400px; margin: auto; padding: 24px 20px 130px; }
 .login .button, .login .link { width: 100%; margin-top: 8px; }
 
 /* ---------- Navigation ---------- */
-#top { display: flex; align-items: center; justify-content: space-between; padding: 14px 20px 0; }
-#top .links, #top .account, #top .button { display: none; }
+#top { display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; }
 .logo { display: flex; align-items: center; gap: 10px; font-size: 24px; font-weight: 700; letter-spacing: -0.5px; color: var(--green); }
 .logo img { width: 40px; height: 40px; }
 .theme { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--card); color: var(--green); }
@@ -135,7 +136,7 @@ main { max-width: 1400px; margin: auto; padding: 24px 20px 130px; }
 
 /* ---------- Scan ---------- */
 .scan-page #tabs, .scan-page #top { display: none; }
-.scan-page main { max-width: none; padding: 0; }
+.scan-page main { padding: 0; }
 .scanner { position: relative; height: 100dvh; min-height: 600px; overflow: hidden; background: var(--dark); color: #fff; }
 .scanner video, #preview { position: absolute; inset: 0; width: 100%; height: 100%; }
 .scanner h1 { position: absolute; top: 28px; left: 80px; right: 80px; text-align: center; font-size: 18px; line-height: 40px; text-shadow: 0 1px 6px #0d3b26; }
@@ -161,7 +162,7 @@ main { max-width: 1400px; margin: auto; padding: 24px 20px 130px; }
 .busy .waiting, .busy .frame i { display: block; }
 
 /* ---------- Diagnosis and plant ---------- */
-.sheet { background: var(--card); margin: -24px -20px 0; }
+.sheet { background: var(--card); margin: -6px -20px 0; }
 .photo { position: relative; }
 .photo img { width: 100%; height: 300px; }
 .photo .round { position: absolute; top: 20px; left: 16px; }
@@ -194,58 +195,13 @@ main { max-width: 1400px; margin: auto; padding: 24px 20px 130px; }
 .history b { font-weight: 500; }
 
 
-/* ---------- Computer ---------- */
-@media (min-width: 900px) {
-  .login { display: grid; grid-template-columns: 1fr 1fr; max-width: 1000px; }
-  .login > img { height: 100%; }
-  .login form { padding: 56px 48px; }
-  #tabs { display: none; }
-  #top { display: flex; align-items: center; gap: 24px; max-width: 1400px; margin: auto; padding: 24px 20px 0; }
-  #top .account, #top .button { display: flex; }
-  .logo { font-size: 28px; }
-  #top .links { display: flex; gap: 6px; margin: auto; }
-  .links a { padding: 10px 22px; border-radius: 22px; color: var(--grey); }
-  .links a:hover { color: var(--green); }
-  .links .icon { display: none; }
-  .links .active { background: var(--card); color: var(--green); font-weight: 700; }
-  .account { font-weight: 500; color: var(--green); }
-  .account button, .account a { padding: 10px; }
-  .account .icon { display: none; }
-  main { padding-bottom: 48px; }
-  .hero { align-items: center; min-height: 460px; }
-  .hero > img { left: auto; width: 55%; }
-  .hero::after { background: linear-gradient(to right, var(--dark) 46%, #0d3b2600 72%); }
-  .hero > div { width: 50%; padding: 48px 56px; }
-  .hero h1 { font-size: 52px; }
-  .home-grid { grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); }
-  .plants { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .plants.all .plant > img { aspect-ratio: 1; }
-  .week { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 12px; }
-  .day, .day.free:not(.now) { display: block; min-height: 480px; padding: 18px 8px 8px; border-radius: 24px; background: var(--card); }
-  .day h2 { display: grid; padding-left: 10px; padding-right: 10px; font-size: 15px; font-weight: 400; color: var(--grey); }
-  .day h2 b { font-size: 30px; font-weight: 700; color: var(--ink); }
-  .day > p { padding: 60px 8px; text-align: center; }
-  .day.now { background: var(--dark); }
-  .day.now h2, .day.now > p { color: #c3ddcb; }
-  .day.now h2 b { color: #fff; }
-  .day .task { flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 8px; background: var(--page); }
-  .day.now .task { background: var(--card); color: var(--ink); }
-  .day .task a { order: -1; flex: 1 0 100%; flex-direction: column; align-items: stretch; }
-  .day .task img { width: 100%; height: 120px; }
-  .day .task span { padding-left: 4px; padding-right: 4px; }
-  .day .task b { font-size: 14px; }
-  .sheet { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 24px; margin: 0; background: none; align-items: start; }
-  .photo { position: sticky; top: 24px; }
-  .photo img { height: calc(100dvh - 150px); min-height: 480px; border-radius: 32px; }
-  .details { margin: 0; padding: 40px; border-radius: 32px; }
-  .ring { width: 124px; }
-}
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation-duration: 6s !important; transition: none !important; } }
 
-/* ---------- Phone ---------- */
-@media (max-width: 899px) {
-  #top { padding-bottom: 14px; }
-  main { padding-top: 6px; }
-  .sheet { margin-top: -6px; }
-  .scan-page main { padding: 0; }
-}
+/* ---------- Page for computers: open it on the phone ---------- */
+.pc-page { display: grid; place-items: center; padding: 24px; }
+main.pc { display: flex; align-items: center; gap: 56px; max-width: 860px; margin: 0; padding: 56px; border-radius: 32px; }
+.pc .logo { margin-bottom: 28px; }
+.pc p { margin-top: 14px; color: var(--grey); }
+.pc .address { color: var(--green); font-weight: 500; overflow-wrap: anywhere; }
+.qr { width: 260px; flex: none; padding: 18px; border-radius: 24px; background: #fff; }
+.qr svg { display: block; width: 100%; height: auto; }

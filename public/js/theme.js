@@ -1,3 +1,9 @@
+// Nabta is a phone app: a computer goes to the page with the QR code
+const isComputer = matchMedia('(min-width: 900px) and (hover: hover) and (pointer: fine)').matches;
+const onPcPage = location.pathname.endsWith('/pc.html');
+if (isComputer && !onPcPage) location.replace('pc.html');
+if (!isComputer && onPcPage) location.replace('index.html');
+
 // Loaded first, so the page never flashes in the wrong color
 const savedTheme = localStorage.getItem('theme');
 const systemIsDark = matchMedia('(prefers-color-scheme: dark)').matches;
