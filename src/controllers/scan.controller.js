@@ -20,6 +20,8 @@ async function scanPlant(req, res) {
     // 1. تحليل الصورة بالذكاء الاصطناعي
     const aiResult = await analyzePlantImage(req.file.buffer, req.file.mimetype, scanTarget, lang);
 
+    const photo = `data:${req.file.mimetype};base64,${req.file.buffer.toString('base64')}`;
+
     // 2. إنشاء أو تحديث النبتة فـ قاعدة البيانات
     let plant;
     if (plantId) {
@@ -28,6 +30,7 @@ async function scanPlant(req, res) {
         data: {
           healthScore: aiResult.healthScore,
           status: aiResult.status,
+          photo,
         },
       });
     } else {
@@ -40,6 +43,7 @@ async function scanPlant(req, res) {
           status: aiResult.status,
           waterNeeds: aiResult.waterNeeds,
           lightNeeds: aiResult.lightNeeds,
+          photo,
         },
       });
     }

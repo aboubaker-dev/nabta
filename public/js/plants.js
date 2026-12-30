@@ -3,7 +3,7 @@ needLogin();
 async function loadPlants() {
   const box = document.getElementById('plants');
   try {
-    const { plants } = await api('/plants');
+    const plants = await getPlants();
     box.innerHTML = plants.length
       ? plants.map(plantCard).join('')
       : '<p class="empty card">No plants yet. Scan your first plant!</p>';

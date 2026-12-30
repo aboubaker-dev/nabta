@@ -5,6 +5,7 @@ const later = document.getElementById('later');
 
 async function loadTasks() {
   try {
+    await getPlants(); // for the photos
     const { tasks } = await api('/tasks/week');
 
     week.innerHTML = '';

@@ -1,6 +1,6 @@
 async function loadHome() {
   try {
-    const { plants } = await api('/plants');
+    const plants = await getPlants();
     const { tasks } = await api('/tasks/week');
     const today = todayTasks(tasks);
     document.getElementById('home').hidden = false;
@@ -15,7 +15,8 @@ async function loadHome() {
     // the plant that needs us the most goes on top
     const sick = plants.filter(p => p.status !== 'healthy').sort((a, b) => a.healthScore - b.healthScore)[0];
     if (sick) {
-      if (localStorage.getItem('photo-' + sick.id)) document.getElementById('heroImage').src = plantPhoto(sick.id);
+      const photo = plantPhoto(sick.id);
+      if (photo !== 'img/leaf.svg') document.getElementById('heroImage').src = photo;
       document.getElementById('heroTitle').textContent = `${sick.name}: ${statusNames[sick.status] || sick.status}`;
       document.getElementById('heroText').textContent = 'This plant needs you today.';
       document.getElementById('heroButton').textContent = 'See the plant';

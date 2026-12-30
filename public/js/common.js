@@ -73,9 +73,18 @@ function clean(text) {
   return div.innerHTML.replace(/"/g, '&quot;');
 }
 
-// The backend does not save the photos, so we keep them in the browser
+// The photos come from the backend with the plants
+const photos = {};
+
+async function getPlants() {
+  const { plants } = await api('/plants');
+  plants.forEach(plant => (photos[plant.id] = plant.photo));
+  return plants;
+}
+
 function plantPhoto(plantId) {
-  return localStorage.getItem('photo-' + plantId) || 'img/leaf.svg';
+  // old scans have their photo only in this browser
+  return photos[plantId] || localStorage.getItem('photo-' + plantId) || 'img/leaf.svg';
 }
 
 const statusNames = { healthy: 'Healthy', thirsty: 'Needs water', pest: 'Insects', soil_issue: 'Soil problem' };

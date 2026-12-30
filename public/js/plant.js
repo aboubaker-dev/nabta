@@ -6,6 +6,7 @@ const box = document.getElementById('plant');
 async function loadPlant() {
   try {
     const { plant } = await api('/plants/' + id);
+    photos[plant.id] = plant.photo;
     const lastScan = plant.scans[0];
     const tasks = plant.tasks.filter(task => !task.isCompleted);
 

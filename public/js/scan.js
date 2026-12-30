@@ -92,7 +92,6 @@ async function scan(source, width, height) {
 
   try {
     const answer = await api('/scans', { method: 'POST', body: data });
-    savePhoto(answer.plant.id, photo);
     showResult(answer, photo);
   } catch (error) {
     scanner.classList.remove('busy');
@@ -102,14 +101,6 @@ async function scan(source, width, height) {
     else if (error.status === 503) message.textContent = 'The AI key is missing or wrong.';
     else if (error.status === 502) message.textContent = 'The AI is busy right now. Try again in a minute.';
     else message.textContent = 'The scan failed. Try again.';
-  }
-}
-
-function savePhoto(id, photo) {
-  try {
-    localStorage.setItem('photo-' + id, photo);
-  } catch (error) {
-    console.warn('No space left for the photo');
   }
 }
 

@@ -32,6 +32,7 @@ model Plant {
   status         String      @default("healthy") // healthy | thirsty | pest | soil_issue
   waterNeeds     String?
   lightNeeds     String?
+  photo          String?     // آخر تصويرة ديال النبتة (base64)
   scans          PlantScan[]
   healthLogs     HealthLog[]
   tasks          Task[]
