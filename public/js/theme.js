@@ -4,6 +4,10 @@ const onPcPage = location.pathname.endsWith('/pc.html');
 if (isComputer && !onPcPage) location.replace('pc.html');
 if (!isComputer && onPcPage) location.replace('index.html');
 
+// The first time, we explain what Nabta does
+const seenWelcome = localStorage.getItem('welcome');
+if (!isComputer && !seenWelcome && !location.pathname.endsWith('/welcome.html')) location.replace('welcome.html');
+
 // Loaded first, so the page never flashes in the wrong color
 const savedTheme = localStorage.getItem('theme');
 const systemIsDark = matchMedia('(prefers-color-scheme: dark)').matches;

@@ -6,7 +6,7 @@ async function loadPlants() {
     const plants = await getPlants();
     box.innerHTML = plants.length
       ? plants.map(plantCard).join('')
-      : '<p class="empty card">No plants yet. Scan your first plant!</p>';
+      : '<p class="empty">No plants yet. Press the green button to scan your first one.</p>';
   } catch (error) {
     box.innerHTML = '<p class="error">The plants could not be loaded.</p>';
   }

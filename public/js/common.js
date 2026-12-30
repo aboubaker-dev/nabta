@@ -28,32 +28,54 @@ function needLogin() {
   if (!token) location.href = 'login.html';
 }
 
-// ---------- Menu ----------
-const links = [
-  { page: 'index.html', name: 'Home', icon: 'home' },
-  { page: 'plants.html', name: 'My plants', icon: 'plants' },
-  { page: 'tasks.html', name: 'Tasks', icon: 'tasks' }
-];
+// ---------- Bottom buttons ----------
+function tab(page, name, picture) {
+  const current = location.pathname.split('/').pop() || 'index.html';
+  return `<a class="tab ${page === current ? 'active' : ''}" href="${page}">${icon(picture)}${name}</a>`;
+}
 
 function showMenu() {
-  const page = location.pathname.split('/').pop() || 'index.html';
-  const [home, plants, tasks] = links.map(link => `
-    <a href="${link.page}" class="${link.page === page ? 'active' : ''}">${icon(link.icon)}<span>${link.name}</span></a>`);
-  const account = token
-    ? `<button class="logout">${icon('logout')}<span>Logout</span></button>`
-    : `<a href="login.html">${icon('logout')}<span>Login</span></a>`;
-
-  document.getElementById('top').innerHTML = `
-    <a class="logo" href="index.html"><img src="img/logo.svg" alt="">nabta</a>
-    <button class="theme" aria-label="Dark mode">${icon('moon')}${icon('sun')}</button>`;
-
+  if (!token) return;
   document.getElementById('tabs').innerHTML = `
-    ${home}${plants}
+    ${tab('index.html', 'Home', 'home')}
+    ${tab('plants.html', 'Plants', 'plants')}
     <a class="scan-tab" href="scan.html" aria-label="Scan a plant">${icon('scan')}</a>
-    ${tasks}${account}`;
+    ${tab('tasks.html', 'Tasks', 'tasks')}
+    <button class="tab" id="me">${icon('user')}Me</button>`;
+  document.getElementById('me').addEventListener('click', showMe);
+}
 
-  document.querySelector('.theme').addEventListener('click', changeTheme);
-  document.querySelectorAll('.logout').forEach(b => b.addEventListener('click', logout));
+// "Me" opens from the bottom: account, dark mode, logout
+async function showMe() {
+  const box = document.createElement('dialog');
+  box.className = 'me';
+  box.innerHTML = `
+    <h2>My account</h2>
+    <p>...</p>
+    <button data-do="theme">${icon('moon')}Light or dark</button>
+    <button data-do="welcome">${icon('info')}What is Nabta?</button>
+    <button data-do="logout">${icon('logout')}Logout</button>
+    <button data-do="close">${icon('back')}Close</button>
+    <small>Dahlia photo: vultilion, Flickr, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, colors changed</small>`;
+  document.body.append(box);
+  box.showModal();
+
+  box.addEventListener('close', () => box.remove());
+  box.addEventListener('click', function (event) {
+    const action = event.target.closest('button')?.dataset.do;
+    if (action === 'theme') changeTheme();
+    if (action === 'welcome') location.href = 'welcome.html';
+    if (action === 'logout') logout();
+    if (action === 'close' || event.target === box) box.close();
+  });
+
+  try {
+    const { user } = await api('/auth/me');
+    box.querySelector('h2').textContent = user.name;
+    box.querySelector('p').textContent = user.email;
+  } catch (error) {
+    box.querySelector('p').textContent = 'No connection';
+  }
 }
 
 // ---------- Small helpers ----------
@@ -100,12 +122,7 @@ function plantPhoto(plantId) {
   return photos[plantId] || localStorage.getItem('photo-' + plantId) || 'img/leaf.svg';
 }
 
-const statusNames = { healthy: 'Healthy', thirsty: 'Needs water', pest: 'Insects', soil_issue: 'Soil problem' };
 const statusTitles = { healthy: "It's healthy", thirsty: "It's thirsty", pest: 'It has insects', soil_issue: 'The soil is bad' };
-
-function statusBadge(status) {
-  return `<span class="status ${status === 'healthy' ? '' : 'care'}">${statusNames[status] || clean(status)}</span>`;
-}
 
 function healthRing(score) {
   return `
@@ -116,54 +133,50 @@ function healthRing(score) {
     </svg>`;
 }
 
-// The 4 squares: water, soil, insects, light
-function checkTiles(plant, checks) {
-  const tiles = [
+// Water, soil, insects, light
+function checkList(plant, checks) {
+  const list = [
     { icon: 'water', name: 'Water', value: plant.waterNeeds, bad: plant.status === 'thirsty' },
     { icon: 'soil', name: 'Soil', value: checks.soilCondition, bad: plant.status === 'soil_issue' },
     { icon: 'insects', name: 'Insects', value: checks.insects, bad: plant.status === 'pest' },
     { icon: 'light', name: 'Light', value: plant.lightNeeds, bad: false }
   ];
-  return `<ul class="checks">${tiles.map(tile => `
-    <li class="${tile.bad ? 'problem' : ''}">
-      <span>${icon(tile.icon)}</span>
-      <div><small>${tile.name}</small><b>${clean(tile.value || '-')}</b></div>
-    </li>`).join('')}</ul>`;
+  return `<ul class="checks">${list.map(one => `
+    <li class="${one.bad ? 'bad' : ''}">${icon(one.icon)}<span>${one.name}</span><b>${clean(one.value || '-')}</b></li>`).join('')}</ul>`;
 }
 
 function plantCard(plant) {
   return `
-    <a class="plant card" href="plant.html?id=${plant.id}">
+    <a class="plant" href="plant.html?id=${plant.id}">
       <img src="${plantPhoto(plant.id)}" alt="">
-      <h3>${clean(plant.name)}</h3>
-      ${statusBadge(plant.status)}
-      <div class="bar ${plant.healthScore < 70 ? 'care' : ''}"><i style="width: ${plant.healthScore}%"></i></div>
-      <small>Health ${plant.healthScore}</small>
+      <div><h3>${clean(plant.name)}</h3>
+      <small class="${plant.status === 'healthy' ? 'good' : ''}">${statusTitles[plant.status] || clean(plant.status)}</small></div>
     </a>`;
 }
 
-function taskRow(task) {
+// text: the small line under the task. Without it we show the name and the photo of the plant
+function taskRow(task, text) {
   const late = !task.isCompleted && isBeforeToday(task.dueDate);
   return `
-    <li class="task card ${task.isCompleted ? 'done' : ''}">
-      <button class="tick" data-id="${task.id}" ${task.isCompleted ? 'disabled' : ''} aria-label="Done: ${clean(task.title)}">${icon('check')}</button>
-      <a href="plant.html?id=${task.plantId}">
-        <img src="${plantPhoto(task.plantId)}" alt="">
-        <span><b>${clean(task.title)}</b><small>${clean(task.plant?.name)} ${late ? '<em>Late</em>' : ''}</small></span>
-      </a>
+    <li class="task ${task.isCompleted ? 'done' : ''}">
+      <button class="tick" data-id="${task.id}" ${task.isCompleted ? 'disabled' : ''} aria-label="Done: ${clean(task.title)}"><span>${icon('check')}</span></button>
+      <a href="plant.html?id=${task.plantId}"><b>${clean(task.title)}</b><small>${late ? '<em>Late</em>' : ''} ${text && late ? '' : clean(text || task.plant?.name)}</small></a>
+      ${text ? '' : `<img src="${plantPhoto(task.plantId)}" alt="">`}
     </li>`;
 }
 
-// Click on the circle of a task, then reload the list
-function listenTasks(box, reload) {
+// Click on the circle of a task: it fills with water
+function listenTasks(box) {
   box.addEventListener('click', async function (event) {
     const button = event.target.closest('.tick');
     if (!button) return;
+    const row = button.closest('.task');
     button.disabled = true;
+    row.classList.add('done', 'filling');
     try {
       await api(`/tasks/${button.dataset.id}/complete`, { method: 'PATCH' });
-      reload();
     } catch (error) {
+      row.classList.remove('done', 'filling');
       button.disabled = false;
       alert('The task was not saved. Try again.');
     }
@@ -180,6 +193,12 @@ function addDays(number) {
 
 function sameDay(a, b) {
   return new Date(a).toDateString() === new Date(b).toDateString();
+}
+
+function dayName(date) {
+  if (sameDay(date, addDays(0))) return 'Today';
+  if (sameDay(date, addDays(1))) return 'Tomorrow';
+  return new Date(date).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric' });
 }
 
 function isBeforeToday(date) {

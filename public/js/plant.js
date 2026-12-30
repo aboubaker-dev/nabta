@@ -11,20 +11,21 @@ async function loadPlant() {
     const tasks = plant.tasks.filter(task => !task.isCompleted);
 
     box.innerHTML = `
-      <div class="photo">
+      <div class="cover">
         <img src="${plantPhoto(plant.id)}" alt="">
         <a class="round" href="plants.html" aria-label="Back">${icon('back')}</a>
       </div>
       <div class="details">
         <div class="title">
-          <div><h1>${clean(plant.name)}</h1><p>${clean(plant.scientificName)}</p>${statusBadge(plant.status)}</div>
+          <div><h1>${clean(plant.name)}</h1><p class="${plant.status === 'healthy' ? '' : 'bad'}">${statusTitles[plant.status] || clean(plant.status)}</p></div>
           ${healthRing(plant.healthScore)}
         </div>
-        ${checkTiles(plant, lastScan ? lastScan.checksJson : {})}
-        ${lastScan ? `<p class="advice">${icon('plants')}<b>${clean(lastScan.diagnosis)}</b></p>` : ''}
+        ${lastScan ? `<p class="diagnosis">${clean(lastScan.diagnosis)}</p>` : ''}
+        ${checkList(plant, lastScan ? lastScan.checksJson : {})}
+        <a class="button" href="scan.html?plant=${plant.id}">${icon('scan')}Scan again</a>
 
         ${tasks.length ? `<h2>Tasks</h2>
-        <ul class="task-list">${tasks.map(task => taskRow({ ...task, plant })).join('')}</ul>` : ''}
+        <ul>${tasks.map(task => taskRow({ ...task, plant }, dayName(task.dueDate))).join('')}</ul>` : ''}
 
         <h2>History</h2>
         <ol class="history">${plant.scans.map(scan => `
@@ -34,7 +35,6 @@ async function loadPlant() {
             <span>${scan.healthScore}</span>
           </li>`).join('')}
         </ol>
-        <a class="button" href="scan.html?plant=${plant.id}">${icon('scan')}Scan again</a>
       </div>`;
   } catch (error) {
     box.innerHTML = '<p class="empty">Plant not found. <a href="plants.html">My plants</a></p>';
@@ -42,4 +42,4 @@ async function loadPlant() {
 }
 
 loadPlant();
-listenTasks(box, loadPlant);
+listenTasks(box);

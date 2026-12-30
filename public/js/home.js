@@ -1,8 +1,47 @@
-async function showAccount() {
-  const { user } = await api('/auth/me');
-  const box = document.getElementById('account');
-  box.textContent = `Hi ${user.name} (${user.email})`;
-  box.hidden = false;
+needLogin();
+
+const slides = document.getElementById('slides');
+const dots = document.getElementById('dots');
+
+function slide(plant, tasks) {
+  const list = tasks.filter(task => task.plantId === plant.id);
+  const more = list.length - 2;
+  return `
+    <section class="slide">
+      <img src="${plantPhoto(plant.id)}" alt="">
+      <div class="slide-text">
+        <a class="slide-name" href="plant.html?id=${plant.id}">
+          <h1 class="${plant.name.length > 9 ? 'long' : ''}">${clean(plant.name)}</h1>
+          <span class="round">${icon('next')}</span>
+        </a>
+        <p class="${plant.status === 'healthy' ? 'good' : ''}">${statusTitles[plant.status] || clean(plant.status)}</p>
+        <ul>${list.length
+          ? list.slice(0, 2).map(task => taskRow(task, 'Today')).join('')
+          : '<li class="task"><small>Nothing to do today</small></li>'}</ul>
+        ${more > 0 ? `<a class="more" href="tasks.html">${more} more today</a>` : ''}
+      </div>
+    </section>`;
+}
+
+const firstSlide = `
+  <section class="slide">
+    <img src="img/dahlia.jpg" alt="">
+    <div class="slide-text">
+      <h1 class="long">Is your plant sick?</h1>
+      <p class="good">Take a photo and Nabta finds the problem.</p>
+      <a class="button white" href="scan.html">Scan my first plant</a>
+    </div>
+  </section>`;
+
+// the visible slide shows its text, and its dot is longer
+function watchSlides() {
+  const all = [...slides.children];
+  dots.innerHTML = all.length > 1 ? all.map(() => '<i></i>').join('') : '';
+  const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+    entry.target.classList.toggle('on', entry.isIntersecting);
+    dots.children[all.indexOf(entry.target)]?.classList.toggle('on', entry.isIntersecting);
+  }), { root: slides, threshold: 0.6 });
+  all.forEach(one => observer.observe(one));
 }
 
 async function loadHome() {
@@ -10,32 +49,17 @@ async function loadHome() {
     const plants = await getPlants();
     const { tasks } = await api('/tasks/week');
     const today = todayTasks(tasks);
-    document.getElementById('home').hidden = false;
-
-    document.getElementById('plants').innerHTML = plants.length
-      ? plants.slice(0, 3).map(plantCard).join('')
-      : '<p class="empty card">Your scanned plants will appear here.</p>';
-    document.getElementById('today').innerHTML = today.length
-      ? today.map(taskRow).join('')
-      : '<li class="empty card">Nothing to do today</li>';
-
-    // the plant that needs us the most goes on top
-    const sick = plants.filter(p => p.status !== 'healthy').sort((a, b) => a.healthScore - b.healthScore)[0];
-    if (sick) {
-      const photo = plantPhoto(sick.id);
-      if (photo !== 'img/leaf.svg') document.getElementById('heroImage').src = photo;
-      document.getElementById('heroTitle').textContent = `${sick.name}: ${statusNames[sick.status] || sick.status}`;
-      document.getElementById('heroText').textContent = 'This plant needs you today.';
-      document.getElementById('heroButton').textContent = 'See the plant';
-      document.getElementById('heroButton').href = 'plant.html?id=' + sick.id;
-    }
+    // the plant that needs us the most comes first
+    plants.sort((a, b) => a.healthScore - b.healthScore);
+    slides.innerHTML = plants.length ? plants.map(plant => slide(plant, today)).join('') : firstSlide;
   } catch (error) {
     console.error(error);
+    slides.innerHTML = `
+      <section class="slide"><div class="slide-text"><h1 class="long">No connection</h1>
+      <p>Check that the server is running, then open the page again.</p></div></section>`;
   }
+  watchSlides();
 }
 
-if (token) {
-  showAccount().catch(console.error);
-  loadHome();
-  listenTasks(document.getElementById('today'), loadHome);
-}
+if (token) loadHome();
+listenTasks(slides);

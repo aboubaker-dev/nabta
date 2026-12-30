@@ -1,34 +1,42 @@
 needLogin();
 
 const week = document.getElementById('week');
-const later = document.getElementById('later');
+const strip = document.getElementById('strip');
 
 async function loadTasks() {
   try {
     await getPlants(); // for the photos
     const { tasks } = await api('/tasks/week');
 
-    week.innerHTML = '';
+    // the 7 days, then everything after
+    const days = [];
     for (let i = 0; i < 7; i++) {
-      const day = addDays(i);
-      const list = i === 0 ? todayTasks(tasks) : tasks.filter(task => sameDay(task.dueDate, day));
-      const name = i === 0 ? 'Today' : day.toLocaleDateString('en-GB', { weekday: 'long' });
-
-      week.innerHTML += `
-        <section class="day ${i === 0 ? 'now' : ''} ${list.length ? '' : 'free'}">
-          <h2><span>${name}</span><b>${day.getDate()}</b></h2>
-          ${list.length ? `<ul class="task-list">${list.map(taskRow).join('')}</ul>` : '<p>Nothing to do</p>'}
-        </section>`;
+      const date = addDays(i);
+      days.push({
+        date,
+        name: i === 0 ? 'Today' : date.toLocaleDateString('en-GB', { weekday: 'long' }),
+        list: i === 0 ? todayTasks(tasks) : tasks.filter(task => sameDay(task.dueDate, date))
+      });
     }
 
-    const others = tasks.filter(task => new Date(task.dueDate) >= addDays(7));
-    document.getElementById('laterTitle').hidden = others.length === 0;
-    later.innerHTML = others.map(taskRow).join('');
+    strip.innerHTML = days.map((day, i) => `
+      <a href="#day${day.list.length ? i : 0}" class="${i === 0 ? 'now' : ''} ${day.list.length ? 'busy-day' : ''}">
+        ${day.date.toLocaleDateString('en-GB', { weekday: 'short' })}<b>${day.date.getDate()}</b>
+      </a>`).join('');
+
+    const after = tasks.filter(task => new Date(task.dueDate) >= addDays(7));
+    week.innerHTML = [...days, { name: 'After this week', list: after }].map((day, i) =>
+      day.list.length || i === 0 ? `
+        <section class="day" id="day${i}">
+          <h2>${day.name}</h2>
+          ${day.list.length ? `<ul>${day.list.map(task => taskRow(task)).join('')}</ul>` : '<p>Nothing to do today</p>'}
+        </section>` : '').join('');
   } catch (error) {
-    document.getElementById('message').textContent = 'The tasks could not be loaded.';
+    const message = document.getElementById('message');
+    message.textContent = 'The tasks could not be loaded.';
+    message.hidden = false;
   }
 }
 
 loadTasks();
-listenTasks(week, loadTasks);
-listenTasks(later, loadTasks);
+listenTasks(week);

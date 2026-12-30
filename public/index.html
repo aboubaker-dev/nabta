@@ -9,31 +9,13 @@
   <script src="js/theme.js"></script>
 </head>
 <body class="home-page">
-  <header id="top"></header>
+  <header class="home-top">
+    <span class="logo">nabta</span>
+    <div class="dots" id="dots"></div>
+  </header>
 
-  <main>
-    <p id="account" class="grey account-name" hidden></p>
-    <section class="hero">
-      <img id="heroImage" src="img/dahlia.jpg" alt="">
-      <div>
-        <h1 id="heroTitle">Is your plant sick?</h1>
-        <p id="heroText">Take a photo. We find the problem and plan this week's care.</p>
-        <a class="button light" href="scan.html" id="heroButton">Scan a plant</a>
-      </div>
-    </section>
-
-    <div class="home-grid" id="home" hidden>
-      <section>
-        <div class="heading"><h2>My plants</h2><a href="plants.html">See all</a></div>
-        <div id="plants" class="plants"></div>
-      </section>
-      <section>
-        <div class="heading"><h2>Today</h2><a href="tasks.html">See the week</a></div>
-        <ul id="today" class="task-list"></ul>
-      </section>
-    </div>
-    <p class="credit">Dahlia photo: vultilion, Flickr, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, colors changed</p>
-  </main>
+  <!-- one slide for each plant -->
+  <main class="slides" id="slides"></main>
 
   <nav id="tabs"></nav>
 

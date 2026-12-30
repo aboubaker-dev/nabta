@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Welcome to Nabta</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="js/theme.js"></script>
+</head>
+<body class="welcome-page">
+  <main class="welcome" id="welcome" data-step="0">
+    <img src="img/dahlia.jpg" alt="">
+
+    <div class="welcome-top">
+      <span class="logo">nabta</span>
+      <button class="skip" id="skip">Skip</button>
+    </div>
+
+    <!-- small demos: the scan, then the tasks -->
+    <div class="frame" aria-hidden="true"><i></i></div>
+    <ul class="demo" aria-hidden="true">
+      <li style="--n: 0"><span><i class="icon check"></i></span>Water it slowly</li>
+      <li style="--n: 1"><span><i class="icon check"></i></span>Move it to the shade</li>
+      <li style="--n: 2"><span><i class="icon check"></i></span>Check the leaves</li>
+    </ul>
+
+    <div class="welcome-text">
+      <div class="words" id="words" aria-live="polite">
+        <div class="on">
+          <h1>Nabta takes care of your plants</h1>
+          <p>It scans a sick plant, tells you what is wrong and helps you treat it.</p>
+        </div>
+        <div>
+          <h1>Take one photo</h1>
+          <p>Nabta looks at the water, the soil, the insects and the light.</p>
+        </div>
+        <div>
+          <h1>Treat it day by day</h1>
+          <p>You get small tasks for the week. Tick them until your plant is healthy again.</p>
+        </div>
+      </div>
+      <div class="dots" id="dots"><i class="on"></i><i></i><i></i></div>
+      <button class="button" id="next">Next</button>
+    </div>
+  </main>
+
+  <script src="js/welcome.js"></script>
+</body>
+</html>

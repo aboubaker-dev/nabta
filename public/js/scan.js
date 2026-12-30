@@ -8,6 +8,7 @@ const file = document.getElementById('file');
 const phoneCamera = document.getElementById('phoneCamera');
 const parts = document.getElementById('parts');
 const result = document.getElementById('result');
+const steps = [...document.getElementById('steps').children];
 
 // scan.html?plant=ID scans the same plant again
 const plantId = new URLSearchParams(location.search).get('plant');
@@ -74,6 +75,14 @@ function resize(source, width, height, max) {
   return canvas;
 }
 
+// Water, soil, insects, light: one after the other while the AI works
+function showSteps() {
+  let number = 0;
+  const light = () => steps.forEach((step, i) => step.classList.toggle('on', i === number % steps.length));
+  light();
+  return setInterval(() => { number++; light(); }, 900);
+}
+
 async function scan(source, width, height) {
   const big = resize(source, width, height, 800);
   const photo = resize(source, width, height, 600).toDataURL('image/jpeg', 0.8);
@@ -83,6 +92,7 @@ async function scan(source, width, height) {
   preview.hidden = false;
   message.textContent = '';
   scanner.classList.add('busy');
+  const timer = showSteps();
 
   const data = new FormData();
   data.append('image', blob, 'plant.jpg');
@@ -92,8 +102,10 @@ async function scan(source, width, height) {
 
   try {
     const answer = await api('/scans', { method: 'POST', body: data });
+    clearInterval(timer);
     showResult(answer, photo);
   } catch (error) {
+    clearInterval(timer);
     scanner.classList.remove('busy');
     preview.hidden = true;
     if (error.status === 422) message.textContent = 'No plant found in this photo. Move closer and try again.';
@@ -110,17 +122,17 @@ function showResult({ plant, aiDetails }, photo) {
   document.body.classList.remove('scan-page');
 
   result.innerHTML = `
-    <div class="photo"><img src="${photo}" alt=""></div>
+    <div class="cover"><img src="${photo}" alt=""></div>
     <div class="details">
       <div class="title">
-        <div><p>${clean(plant.name)}</p><h1>${statusTitles[plant.status] || clean(plant.status)}</h1></div>
+        <div><h1>${statusTitles[plant.status] || clean(plant.status)}</h1><p>${clean(plant.name)}</p></div>
         ${healthRing(plant.healthScore)}
       </div>
-      ${checkTiles(plant, aiDetails.checks)}
-      <p class="advice">${icon('plants')}<b>${clean(aiDetails.diagnosis)}</b></p>
+      <p class="diagnosis">${clean(aiDetails.diagnosis)}</p>
+      ${checkList(plant, aiDetails.checks)}
       <h2>Your new tasks</h2>
       <ul class="plan">${aiDetails.suggestedTasks.map(task => `
-        <li><b>${clean(task.title)}</b><small>${addDays(task.daysFromNow || 0).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric' })}</small></li>`).join('')}
+        <li><b>${clean(task.title)}</b><small>${dayName(addDays(task.daysFromNow || 0))}</small></li>`).join('')}
       </ul>
       <a class="button" href="tasks.html">See my week</a>
     </div>`;

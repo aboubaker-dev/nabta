@@ -9,8 +9,6 @@
   <script src="js/theme.js"></script>
 </head>
 <body class="scan-page">
-  <header id="top"></header>
-
   <main>
     <div class="scanner" id="scanner">
       <video id="video" autoplay playsinline muted></video>
@@ -21,8 +19,7 @@
       <p id="message" role="alert"></p>
 
       <div class="controls">
-        <p>What should we check?</p>
-        <div class="parts" id="parts">
+        <div class="parts" id="parts" aria-label="What should we check?">
           <button data-part="flower" class="selected">Flower</button>
           <button data-part="leaf">Leaf</button>
           <button data-part="soil">Soil</button>
@@ -37,8 +34,12 @@
 
       <div class="waiting">
         <h2>Looking at your plant</h2>
-        <p>Water, soil, insects and light</p>
-        <div class="loader"><i></i></div>
+        <ul class="steps" id="steps">
+          <li><i class="icon water"></i>Water</li>
+          <li><i class="icon soil"></i>Soil</li>
+          <li><i class="icon insects"></i>Insects</li>
+          <li><i class="icon light"></i>Light</li>
+        </ul>
       </div>
     </div>
 

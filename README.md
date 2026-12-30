@@ -20,6 +20,7 @@ Nabta is a phone app. To see it on a computer, press F12, choose the phone view 
 
 - `src/services/weather.service.js` returns a fixed answer. It is not used in the front yet.
 
+Dahlia photo: vultilion, Flickr, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), colors changed. Fonts: Gabarito and Figtree (OFL).
 The QR code is made with qrcode-generator by Kazuhiko Arase (MIT).
 
 ## Team
