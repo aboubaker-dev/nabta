@@ -2,6 +2,10 @@ const scanner = document.getElementById('scanner');
 const video = document.getElementById('video');
 const preview = document.getElementById('preview');
 const message = document.getElementById('message');
+<<<<<<< HEAD
+=======
+const cameraHelp = document.getElementById('cameraHelp');
+>>>>>>> 8e10619ceaf24525ee2e237fcb6fdae2360289d7
 const file = document.getElementById('file');
 const phoneCamera = document.getElementById('phoneCamera');
 const parts = document.getElementById('parts');
@@ -14,6 +18,7 @@ let part = 'flower';
 let stream = null;
 
 // ---------- Camera ----------
+<<<<<<< HEAD
 async function startCamera() {
   try {
     stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
@@ -25,6 +30,55 @@ async function startCamera() {
   }
 }
 
+=======
+const wait = time => new Promise(resolve => setTimeout(resolve, time));
+
+function openCamera() {
+  return navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+}
+
+async function startCamera() {
+  cameraHelp.hidden = true;
+  message.textContent = '';
+
+  // phones give the live camera only to https pages
+  if (!navigator.mediaDevices) {
+    showCameraHelp('The live camera needs the https link',
+      'This page was opened with http. Open the https link of the app, or take a photo here.', 'Take a photo');
+    return;
+  }
+
+  try {
+    // sometimes the camera is still busy: we wait a little and try once more
+    stream = await openCamera().catch(async error => {
+      if (error.name === 'NotAllowedError') throw error;
+      await wait(700);
+      return openCamera();
+    });
+    video.srcObject = stream;
+    await video.play().catch(() => {});
+  } catch (error) {
+    console.error(error);
+    if (error.name === 'NotAllowedError') {
+      showCameraHelp('The camera is blocked',
+        'Press Try again, then Allow. On iPhone you can also open the page menu next to the address, then Website Settings, Camera, Allow.', 'Try again');
+    } else {
+      showCameraHelp('The camera did not open', `Close the other apps that use it, then try again. (${error.name})`, 'Try again');
+    }
+  }
+}
+
+function showCameraHelp(title, text, button) {
+  cameraHelp.querySelector('h2').textContent = title;
+  cameraHelp.querySelector('p').textContent = text;
+  cameraHelp.querySelector('button').textContent = button;
+  cameraHelp.hidden = false;
+}
+
+cameraHelp.querySelector('button').addEventListener('click', () =>
+  navigator.mediaDevices ? startCamera() : phoneCamera.click());
+
+>>>>>>> 8e10619ceaf24525ee2e237fcb6fdae2360289d7
 function stopCamera() {
   if (stream) stream.getTracks().forEach(track => track.stop());
 }
@@ -89,6 +143,10 @@ async function scan(source, width, height) {
   preview.src = photo;
   preview.hidden = false;
   message.textContent = '';
+<<<<<<< HEAD
+=======
+  cameraHelp.hidden = true;
+>>>>>>> 8e10619ceaf24525ee2e237fcb6fdae2360289d7
   scanner.classList.add('busy');
   const timer = showSteps();
 
