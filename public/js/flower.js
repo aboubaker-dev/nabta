@@ -181,6 +181,8 @@ function startFlower(code, words) {
   }
 
   function draw(now) {
+    const page = canvas.getBoundingClientRect(); // changes when the page scrolls
+    if (page.bottom < 0 && change === goal) return requestAnimationFrame(draw); // not visible: it sleeps
     const dpr = Math.min(devicePixelRatio || 1, 2);
     const w = Math.round(canvas.clientWidth * dpr), h = Math.round(canvas.clientHeight * dpr);
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
@@ -201,8 +203,8 @@ function startFlower(code, words) {
     // where the flower is: in the middle of the empty side of the page
     const box = document.getElementById('stage').getBoundingClientRect();
     const size = Math.min(box.height * 0.43, box.width * 0.37); // half of the flower, in pixels
-    const cx = (box.left + box.width / 2) / innerWidth * 2 - 1, cy = 1 - (box.top + box.height / 2) / innerHeight * 2 + 0.06 * (1 - change);
-    const ux = size / innerWidth * 2, uy = size / innerHeight * 2;
+    const cx = (box.left - page.left + box.width / 2) / page.width * 2 - 1, cy = 1 - (box.top - page.top + box.height / 2) / page.height * 2 + 0.06 * (1 - change);
+    const ux = size / page.width * 2, uy = size / page.height * 2;
     const qrBox = document.querySelector('#qr svg') ? document.querySelector('#qr svg').clientWidth / 2 : size * 0.6;
 
     mouse.softX += (mouse.x - mouse.softX) * 0.05;
@@ -242,7 +244,7 @@ function startFlower(code, words) {
     gl.uniform1f(set.time, time); gl.uniform1f(set.grow, grow); gl.uniform1f(set.change, change);
     gl.uniform1f(set.ray, ray); gl.uniform1f(set.pixel, dpr * size / 330);
     gl.uniform2f(set.center, cx, cy); gl.uniform2f(set.unit, ux, uy);
-    gl.uniform2f(set.codeUnit, qrBox / innerWidth * 2, qrBox / innerHeight * 2);
+    gl.uniform2f(set.codeUnit, qrBox / page.width * 2, qrBox / page.height * 2);
     gl.uniformMatrix3fv(set.turn, false, [0, 1, 2].flatMap(c => [0, 1, 2].map(r => m[r][c])));
     gl.drawArrays(gl.POINTS, 0, COUNT);
 

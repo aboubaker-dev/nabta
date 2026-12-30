@@ -78,6 +78,16 @@ const arabic = {
   "Open your phone's camera and look at the code. Nabta opens by itself.": 'افتح كاميرا هاتفك وانظر إلى الرمز، وستفتح نبتة وحدها.',
   'The phone must be on the same Wi-Fi as this computer.': 'يجب أن يكون الهاتف على نفس شبكة الواي فاي.',
   'Connect this computer to the Wi-Fi, then reload the page.': 'صل هذا الحاسوب بالواي فاي، ثم أعد تحميل الصفحة.',
+  'How it works': 'كيف يعمل؟', 'From one photo to a healthy plant': 'من صورة واحدة إلى نبتة بصحة جيدة',
+  'Of a flower, a leaf or the soil. Nabta decides by itself what it sees.': 'لوردة أو ورقة أو تربة. نبتة تعرف وحدها ما تراه.',
+  'See what is wrong': 'اعرف المشكل',
+  'Water, soil, insects and light, in simple words, with a health score out of 100.': 'الماء والتربة والحشرات والضوء، بكلمات بسيطة، مع نقطة للصحة من 100.',
+  'Do one small thing at a time': 'خطوة صغيرة كل مرة',
+  'Nabta puts the care in your week. Press Done, and the task fills with water.': 'نبتة ترتب العناية في أسبوعك. اضغط على "تم" فتمتلئ المهمة بالماء.',
+  'Watch it heal': 'شاهدها تتعافى', 'Scan it again after a few days. The history keeps every score, so you see the change.': 'أعد الفحص بعد أيام. السجل يحفظ كل نقطة، فترى الفرق.',
+  'Made by two students': 'من إنجاز طالبين', 'Front end': 'الواجهة', 'Back end': 'الخادم وقاعدة البيانات',
+  'With HTML, CSS and JavaScript, Node.js, Express, PostgreSQL and Gemini.': 'باستعمال HTML وCSS وJavaScript وNode.js وExpress وPostgreSQL وGemini.',
+  'Try it on your phone': 'جربها على هاتفك',
   'Too dry': 'جاف جدا', 'Dry': 'جافة', 'None': 'لا توجد', 'Good': 'جيد'
 };
 

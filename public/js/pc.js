@@ -46,4 +46,27 @@ async function showCode(show) {
 document.getElementById('getCode').addEventListener('click', () => showCode(true));
 document.getElementById('back').addEventListener('click', () => showCode(false));
 
+// ---------- How it works ----------
+const phone = document.getElementById('phone');
+const steps = [...document.getElementById('steps').children];
+const pictures = ['photo', 'result', 'tasks', 'healed'];
+phone.innerHTML = pictures.map(name => `<img src="img/pc/${name}-${lang}.jpg" alt="">`).join('');
+
+// the step in the middle of the window gives its picture to the phone
+const watcher = new IntersectionObserver(entries => entries.forEach(entry => {
+  if (!entry.isIntersecting) return;
+  const number = steps.indexOf(entry.target);
+  steps.forEach((step, i) => step.classList.toggle('on', i === number));
+  [...phone.children].forEach((picture, i) => picture.classList.toggle('on', i === number));
+  phone.dataset.step = number;
+}), { rootMargin: '-50% 0px -50% 0px' });
+steps.forEach(step => watcher.observe(step));
+steps[0].classList.add('on');
+phone.children[0].classList.add('on');
+
+document.getElementById('tryIt').addEventListener('click', () => {
+  scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
+  setTimeout(() => showCode(true), calm ? 0 : 900);
+});
+
 start();

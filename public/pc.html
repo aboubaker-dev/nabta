@@ -10,16 +10,18 @@
   <script src="js/lang.js"></script>
 </head>
 <body class="pc-page">
-  <canvas id="flower" aria-hidden="true"></canvas>
-  <span class="logo">nabta</span>
-  <button class="lang" id="lang"></button>
+  <main>
+  <section class="top" id="main">
+    <canvas id="flower" aria-hidden="true"></canvas>
+    <span class="logo">nabta</span>
+    <button class="lang" id="lang"></button>
 
-  <main id="main">
     <div class="words-pc">
       <div id="first">
         <h1>This flower is thirsty. Nabta can see it.</h1>
         <p>Nabta is an app on your phone. Take one photo of a plant: it finds the problem and gives you a plan for the week.</p>
         <button class="button" id="getCode">Get your QR code</button>
+        <a class="how" href="#how">How it works</a>
       </div>
       <div id="second" class="off">
         <h1>Now point your phone here</h1>
@@ -37,6 +39,32 @@
       <div class="found after" style="top: 70%" data-at="-0.42"><b>Dry</b><span>Soil</span></div>
       <div class="qr" id="qr"></div>
     </div>
+  </section>
+
+  <!-- the phone stays, its screen changes with the text -->
+  <section class="story" id="how">
+    <h2>From one photo to a healthy plant</h2>
+    <div class="story-grid">
+      <ol id="steps">
+        <li><h3>Take one photo</h3><p>Of a flower, a leaf or the soil. Nabta decides by itself what it sees.</p></li>
+        <li><h3>See what is wrong</h3><p>Water, soil, insects and light, in simple words, with a health score out of 100.</p></li>
+        <li><h3>Do one small thing at a time</h3><p>Nabta puts the care in your week. Press Done, and the task fills with water.</p></li>
+        <li><h3>Watch it heal</h3><p>Scan it again after a few days. The history keeps every score, so you see the change.</p></li>
+      </ol>
+      <div class="phone-place"><div class="phone" id="phone" aria-hidden="true"></div></div>
+    </div>
+  </section>
+
+  <section class="team">
+    <h2>Made by two students</h2>
+    <ul>
+      <li><b dir="ltr">Aboubaker Elboubkry</b><span>Front end</span></li>
+      <li><b dir="ltr">Mehdi</b><span>Back end</span></li>
+    </ul>
+    <p>With HTML, CSS and JavaScript, Node.js, Express, PostgreSQL and Gemini.</p>
+    <button class="button" id="tryIt">Try it on your phone</button>
+    <small><span>Dahlia photo: vultilion, Flickr,</span> <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a><span>, colors changed</span></small>
+  </section>
   </main>
 
   <script src="js/qrcode.js"></script>
