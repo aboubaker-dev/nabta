@@ -7,15 +7,10 @@ const dots = document.getElementById('dots').children;
 const next = document.getElementById('next');
 let step = 0;
 
-// the same flower tells the story: it is sick, Nabta looks inside, then it comes back
-const story = ['thirsty', 'xray', 'healthy'];
-const flower = startFlower(document.getElementById('flower'));
-flower.show(story[0], 0);
 
 function show(number) {
   step = Math.max(0, Math.min(number, words.length - 1));
   welcome.dataset.step = step;
-  flower.show(story[step], 0);
   for (let i = 0; i < words.length; i++) {
     words[i].classList.toggle('on', i === step);
     dots[i].classList.toggle('on', i === step);

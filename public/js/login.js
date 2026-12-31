@@ -7,7 +7,6 @@ const loginTab = document.getElementById('loginTab');
 const registerTab = document.getElementById('registerTab');
 const eye = document.getElementById('eye');
 let isRegister = false;
-startFlower(document.getElementById('flower')).show('healthy', 1);
 
 function choose(register) {
   isRegister = register;

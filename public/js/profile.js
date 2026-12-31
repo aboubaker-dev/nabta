@@ -1,8 +1,5 @@
 const get = id => document.getElementById(id);
 
-// the flower shows the health of the whole garden
-const flower = startFlower(get('flower'));
-
 const allBadges = [
   { code: 'FIRST_SCAN', icon: 'scan', name: t('First scan'), how: t('Scan a plant now') },
   { code: 'PLANT_SAVED', icon: 'plants', name: t('Plant doctor'), how: t('Heal a sick plant') },
@@ -47,7 +44,6 @@ async function loadProfile() {
     get('health').textContent = !plants.length ? t('Scan your first plant to start.')
       : sick === 0 ? t('All your plants are healthy.')
       : t('{0} of {1} need your help.', sick, plants.length);
-    flower.show(plants.length && score < 70 ? 'thirsty' : 'healthy', score / 100);
   } catch (error) {
     get('name').textContent = t('No connection');
   }

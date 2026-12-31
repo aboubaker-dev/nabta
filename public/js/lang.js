@@ -90,6 +90,7 @@ const arabic = {
   'Try it on your phone': 'جربها على هاتفك',
   'Too dry': 'جاف جدا', 'Dry': 'جافة', 'None': 'لا توجد', 'Good': 'جيد',
   'Sound': 'الصوت',
+  'Hello {0}': 'مرحبا {0}', 'Your garden starts here': 'هنا تبدأ حديقتك', '1 plant needs you': 'نبتة واحدة تحتاجك', '{0} plants need you': 'نباتات تحتاجك: {0}',
   'Your flower is sick': 'زهرتك مريضة',
   'Is it the water, the soil or the insects? Scroll down to find out.': 'هل السبب الماء أم التربة أم الحشرات؟ انزل لتعرف.',
   "Nabta sees what you can't": 'نبتة ترى ما لا تراه',

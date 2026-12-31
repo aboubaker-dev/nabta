@@ -12,9 +12,6 @@ const steps = [...document.getElementById('steps').children];
 const plantId = new URLSearchParams(location.search).get('plant');
 let stream = null;
 
-// behind the two buttons: a flower seen with x-rays
-startFlower(document.getElementById('flower')).show('xray');
-
 // ---------- Camera ----------
 const wait = time => new Promise(resolve => setTimeout(resolve, time));
 

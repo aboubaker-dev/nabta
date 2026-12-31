@@ -19,8 +19,7 @@ const isLeaving = goodPage !== thisPage;
 if (isLeaving) location.replace(goodPage);
 
 const savedTheme = localStorage.getItem('theme');
-const systemIsDark = matchMedia('(prefers-color-scheme: dark)').matches;
-document.documentElement.dataset.theme = savedTheme || (systemIsDark ? 'dark' : 'light');
+document.documentElement.dataset.theme = savedTheme || 'light'; // the dark mode is a choice, in the profile
 
 function changeTheme() {
   const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
