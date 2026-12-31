@@ -54,19 +54,23 @@ function findBox() {
   return boxNow = box;
 }
 
-// a soft scroll through the whole story
+// a soft scroll to another part of the story
+let trip = 0;
 function goTo(place, seconds) {
   if (calm) return scrollTo(0, place);
-  const from = scrollY, start = performance.now();
-  let stop = false;
-  addEventListener('wheel', () => { stop = true; }, { once: true });
+  const from = scrollY, start = performance.now(), mine = ++trip;
+  // a small move of the touchpad must not stop the trip
+  const block = event => event.preventDefault();
+  addEventListener('wheel', block, { passive: false });
+  const arrive = () => { removeEventListener('wheel', block); if (mine === trip) { trip++; scrollTo(0, place); } };
+  setTimeout(arrive, seconds * 1000);
   requestAnimationFrame(function step(now) {
-    const t = Math.min(1, Math.max(0, now - start) / (seconds * 1000));
-    scrollTo(0, from + (place - from) * (t + ease(t)) / 2);
-    if (t < 1 && !stop) requestAnimationFrame(step);
+    if (mine !== trip) return;
+    scrollTo(0, from + (place - from) * ease((now - start) / (seconds * 1000)));
+    requestAnimationFrame(step);
   });
 }
-document.getElementById('getCode').addEventListener('click', () => goTo(pageEnd() * 0.8, 13 * Math.abs(4 - whereAreWe()) / 4 + 0.5));
+document.getElementById('getCode').addEventListener('click', () => goTo(pageEnd() * 0.8, 2.5));
 document.getElementById('again').addEventListener('click', () => goTo(0, 3));
 
 let shown = '';
