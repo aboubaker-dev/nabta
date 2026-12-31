@@ -78,8 +78,6 @@ document.querySelector('main').addEventListener('click', function (event) {
 listenTasks(list, function (id) {
   tasks.find(task => task.id === id).isCompleted = true;
   showStrip();
-  // the last task: we go up to see that all is done
-  if (!tasksOf(chosen).some(isOpen)) document.querySelector('main').scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
   showTitle();
 });
 

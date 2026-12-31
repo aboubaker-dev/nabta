@@ -44,6 +44,8 @@ async function loadProfile() {
     get('health').textContent = !plants.length ? t('Scan your first plant to start.')
       : sick === 0 ? t('All your plants are healthy.')
       : t('{0} of {1} need your help.', sick, plants.length);
+    const best = plants.filter(plant => plant.photo).sort((a, b) => b.healthScore - a.healthScore)[0];
+    if (best) get('photo').src = best.photo;
   } catch (error) {
     get('name').textContent = t('No connection');
   }

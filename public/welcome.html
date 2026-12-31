@@ -15,22 +15,21 @@
 <body class="welcome-page">
   <script src="js/hello.js"></script>
   <main class="welcome" id="welcome" data-step="0">
+    <img src="img/dahlia.jpg" alt="">
+
     <div class="welcome-top">
       <span class="logo">nabta</span>
       <button class="lang" id="lang"></button>
       <button class="skip" id="skip">Skip</button>
     </div>
 
-    <!-- the photo, with small demos: the scan, then the tasks -->
-    <div class="welcome-photo" aria-hidden="true">
-    <img src="img/dahlia.jpg" alt="">
-    <div class="frame"><i></i></div>
-    <ul class="demo">
+    <!-- small demos: the scan, then the tasks -->
+    <div class="frame" aria-hidden="true"><i></i></div>
+    <ul class="demo" aria-hidden="true">
       <li style="--n: 0"><span><i class="icon check"></i></span>Water it slowly</li>
       <li style="--n: 1"><span><i class="icon check"></i></span>Move it to the shade</li>
       <li style="--n: 2"><span><i class="icon check"></i></span>Check the leaves</li>
     </ul>
-    </div>
 
     <div class="welcome-text">
       <div class="words" id="words" aria-live="polite">

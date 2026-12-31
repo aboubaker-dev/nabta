@@ -7,7 +7,6 @@ const dots = document.getElementById('dots').children;
 const next = document.getElementById('next');
 let step = 0;
 
-
 function show(number) {
   step = Math.max(0, Math.min(number, words.length - 1));
   welcome.dataset.step = step;

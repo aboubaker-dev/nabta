@@ -124,11 +124,6 @@ function plantPhoto(plantId) {
 
 const statusTitles = { healthy: t("It's healthy"), thirsty: t("It's thirsty"), pest: t('It has insects'), soil_issue: t('The soil is bad') };
 
-// the color of the card (style.css)
-function mood(plant) {
-  return statusTitles[plant.status] ? plant.status : 'healthy';
-}
-
 function healthRing(score) {
   return `
     <svg class="ring ${score < 70 ? 'care' : ''}" viewBox="0 0 100 100" role="img" aria-label="${t('Health {0} out of 100', score)}">
@@ -152,12 +147,11 @@ function checkList(plant, checks) {
 
 function plantCard(plant) {
   return `
-    <div class="plant ${mood(plant)}">
+    <div class="plant">
       <a href="plant.html?id=${plant.id}">
         <img src="${plantPhoto(plant.id)}" alt="">
         <span><h3>${clean(plant.name)}</h3>
-        <small>${statusTitles[plant.status] || clean(plant.status)}</small></span>
-        <b class="score">${plant.healthScore}</b>
+        <small class="${plant.status === 'healthy' ? 'good' : ''}">${statusTitles[plant.status] || clean(plant.status)}</small></span>
       </a>
       <button class="remove" data-id="${plant.id}" data-name="${clean(plant.name)}" aria-label="${clean(t('Delete {0}', plant.name))}">${icon('trash')}</button>
     </div>`;
@@ -176,19 +170,19 @@ function taskRow(task, text) {
     </li>`;
 }
 
-// Click on "Done": the server saves it, then onDone runs
+// Click on "Done": the task fills with water, then onDone runs
 function listenTasks(box, onDone) {
   box.addEventListener('click', async function (event) {
     const button = event.target.closest('.tick');
     if (!button) return;
     const row = button.closest('.task');
     button.disabled = true;
-    row.classList.add('done');
+    row.classList.add('done', 'filling');
     try {
       await api(`/tasks/${button.dataset.id}/complete`, { method: 'PATCH' });
       if (onDone) onDone(button.dataset.id);
     } catch (error) {
-      row.classList.remove('done');
+      row.classList.remove('done', 'filling');
       button.disabled = false;
       alert(t('The task was not saved. Try again.'));
     }
