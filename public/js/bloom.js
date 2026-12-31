@@ -146,7 +146,7 @@ function startBloom(canvas, code) {
       vec3 base = mix(old, fresh, mask);
       n = normalize(n + (lines - 0.5) * 0.35 * normalize(cross(n, uKeyDir)));
       float ao = mix(0.07, 1.0, smoothstep(0.08, 0.86, vAt.y + (1.0 - vR) * 0.1)) * mix(0.8, 1.0, vR);
-      vec3 color = shine(base, n, eye, ao, mix(0.45, 1.0, mask));
+      vec3 color = shine(base, n, eye, ao, mix(0.12, 1.0, mask));
       color += tip * smoothstep(0.35, 0.0, abs(mask - 0.5)) * step(0.02, mask) * step(mask, 0.98) * 0.35;
       float d = length(vWorld - uTouch); color += (base + 0.06) * vec3(1.0, 0.95, 0.7) * uTouchPower * 0.42 / (0.14 + d * d * 5.0);
       gl_FragColor = vec4(color, 1.0);
@@ -207,12 +207,12 @@ function startBloom(canvas, code) {
       vec3 color = behind * mix(1.35, 0.4, clamp(dot(n, uKeyDir) * 0.5 + 0.5, 0.0, 1.0)); // the light goes through and comes out on the other side
       return color + uKey * pow(max(0.0, dot(n, h)), 160.0) * 5.0 + uBack * pow(max(0.0, dot(-reflect(eye, n), -uBackDir)), 8.0) * 0.35 + (uKey * 0.4 + uSky) * f * 0.55;
     }`;
-  const dew = add(dewShape, paint(`attribute vec3 info; attribute vec4 spot; attribute vec2 state; varying vec3 vN, vWorld; varying float vR; void main() {
+  const dew = add(dewShape, paint(`attribute vec3 info; attribute vec4 spot; attribute vec2 state; varying vec3 vN, vWorld; varying float vR, vLife; void main() { vLife = state.x;
       float e = 0.03; vec3 a = petal(spot.x, spot.y, info.x, info.y, info.z, uOpen, state.x, state.y), b = petal(spot.x + e, spot.y, info.x, info.y, info.z, uOpen, state.x, state.y), c = petal(spot.x, spot.y + e, info.x, info.y, info.z, uOpen, state.x, state.y);
       vec3 n = normalize(cross(b - a, c - a)); if (n.z < 0.0) n = -n;
       float s = mix(0.007, 0.034, spot.z) * smoothstep(spot.w * 0.7, spot.w * 0.7 + 0.3, uWet) * (1.0 - uBare);
       vec3 p = position; p -= n * dot(p, n) * 0.35; vR = info.y; vN = uTurn * normalize(position); vWorld = uTurn * (a + n * s * 0.35 + p * s); gl_Position = projectionMatrix * viewMatrix * vec4(vWorld, 1.0); }`,
-    glass + 'varying vec3 vN, vWorld; varying float vR; void main() { vec3 eye = normalize(vWorld - cameraPosition); gl_FragColor = vec4(drop(normalize(vN), eye, mix(uDeep, uTip, 0.25 + vR * 0.4) * 0.8), 1.0); }'), 1);
+    glass + 'varying vec3 vN, vWorld; varying float vR, vLife; void main() { vec3 eye = normalize(vWorld - cameraPosition); gl_FragColor = vec4(drop(normalize(vN), eye, mix(vec3(0.3, 0.2, 0.11), mix(uDeep, uTip, 0.25 + vR * 0.4) * 0.8, vLife)), 1.0); }'), 1);
 
   // ---------- Water that falls ----------
   const RAIN = 46, rainShape = new THREE.InstancedBufferGeometry();
@@ -331,7 +331,7 @@ function startBloom(canvas, code) {
     { uniforms: { uStorm: { value: 0 }, uCode: { value: 0 }, uCell: { value: 0 }, uCorner: { value: new Vector3() }, uRight: { value: new Vector3(1, 0, 0) }, uDown: { value: new Vector3(0, -1, 0) } } });
   const flying = add(fly, flyPaint, 3);
 
-  // ---------- The light of the mouse, and pollen ----------
+  // ---------- The light of a new flower, and pollen ----------
   const spark = paint('varying vec2 v; uniform float uSize; void main() { v = position.xy * 2.0; vec4 at = viewMatrix * vec4(uTouch, 1.0); at.xy += position.xy * uSize; gl_Position = projectionMatrix * at; }', 'varying vec2 v; void main() { float d = length(v); gl_FragColor = vec4(vec3(1.0, 0.92, 0.6) * (smoothstep(0.07, 0.02, d) * 5.0 + pow(max(0.0, 1.0 - d), 2.6) * 0.5) * uTouchPower, 1.0); }', { transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending, uniforms: { uSize: { value: 1.15 } } });
   add(new THREE.PlaneGeometry(1, 1), spark, 6);
   const dust = new THREE.BufferGeometry(); dust.setAttribute('position', new THREE.BufferAttribute(new Float32Array(140 * 3).map(random), 3));
@@ -355,60 +355,45 @@ function startBloom(canvas, code) {
     times.push(pause);
     if (times.length < 30) return;
     const usual = times.sort((a, b) => a - b)[17]; times = [];
-    if (usual > 0.0205 && quality > 0.5) { best = quality * 0.99; setQuality(Math.max(0.5, quality * clamp(Math.sqrt(0.0155 / usual), 0.6, 0.88))); }
+    if (usual > 0.0205 && quality > 0.65) { best = quality * 0.99; setQuality(Math.max(0.65, quality * clamp(Math.sqrt(0.0155 / usual), 0.6, 0.88))); }
     else if (usual < 0.0175 && quality < best && quality >= 1) setQuality(best);
   }
 
-  // ---------- The mouse: the petals feel it, and come back to life ----------
-  const mouse = { x: 0, y: 0, last: -99 }, touch = new Vector3(0.4, 0.3, 0.8), wish = new Vector3(), ray = new Vector3(), local = new Vector3(), turnBack = new Matrix3(), front = new Vector3(), before2 = new Vector2();
-  addEventListener('pointermove', event => { mouse.x = event.clientX / innerWidth * 2 - 1; mouse.y = 1 - event.clientY / innerHeight * 2; mouse.last = performance.now() / 1000; });
-  let won = 0, hit = 0;
-  function feel(p, now, pause) {
-    front.set(0, 0, 1).applyMatrix3(u.uTurn.value);
-    if (now - mouse.last < 3.5) {
-      ray.set(mouse.x, mouse.y, 0.5).unproject(camera).sub(camera.position).normalize();
-      const garden1 = p > 4.4, d = garden1 ? (0.5 - camera.position.z) / ray.z : (0.34 - camera.position.dot(front)) / (ray.dot(front) || -1);
-      wish.copy(camera.position).addScaledVector(ray, clamp(d, 0.5, 12));
-    } else { const t = now * 0.55; wish.set(Math.cos(t) * (0.55 + 0.4 * Math.sin(t * 0.7)), Math.sin(t * 1.25) * 0.75, 0.42).applyMatrix3(u.uTurn.value); }
-    if (newest && newest.born > 0 && p > 4.5) { newest.lit = newest.lit || now; const h = heads[garden.indexOf(newest)]; if (now - newest.lit < 4.5) wish.set(h.x + Math.sin(now * 3) * 0.3, h.y + Math.cos(now * 3) * 0.3, h.z + 0.6); }
-    touch.lerp(wish, 1 - Math.exp(-pause * 16)); u.uTouch.value.copy(touch).addScaledVector(front, 0.12);
-    u.uTouchPower.value = (1 - smooth(1.35, 1.7, p) * 0.75) * (1 - smooth(3.2, 3.5, p)) + smooth(4.5, 4.9, p) * 0.7;
-    local.copy(touch).applyMatrix3(turnBack.copy(u.uTurn.value).transpose());
-    const speed = Math.min(1, Math.hypot(local.x - before2.x, local.y - before2.y) / Math.max(0.001, pause) * 0.35); before2.set(local.x, local.y);
-    // in the rain, the drops touch the petals too
+  // ---------- The life of the petals: the flower is sick until the water comes ----------
+  const touch = new Vector3(0, 0, 9), wish = new Vector3();
+  let hit = 0;
+  function live(p, now, pause) {
+    // a small light shows the newest flower of the garden
+    const isNew = newest && newest.born > 0 && p > 4.5;
+    if (isNew) { newest.lit = newest.lit || now; const h = heads[garden.indexOf(newest)]; wish.set(h.x + Math.sin(now * 3) * 0.3, h.y + Math.cos(now * 3) * 0.3, h.z + 0.6); touch.lerp(wish, 1 - Math.exp(-pause * 6)); }
+    u.uTouch.value.copy(touch); u.uTouchPower.value = isNew ? 0.8 * (1 - smooth(4, 5, now - newest.lit)) : 0;
+    // the drops touch the petals
     const rainy = rainPaint.uniforms.uRain.value; hit -= pause;
     if (rainy > 0.4 && hit < 0) { hit = 0.12; petals[Math.floor(random() * PETALS)].speed += 5 + random() * 4; }
-    const all = Math.max(smooth(1.75, 2.75, p), won ? smooth(0, 4, now - won) : 0);
-    let sum = 0;
+    const all = smooth(1.7, 2.6, p);
     petals.forEach((one, i) => {
-      const dx = one.x - local.x, dy = one.y - local.y, d = Math.hypot(dx, dy), near = Math.max(0, 1 - d / 0.55);
-      if (p < 1.6 && near > 0) one.life = Math.min(1, one.life + near * pause * (now - mouse.last < 3.5 ? 2.4 : 0.6));
-      const full = clamp(all * 1.7 - one.r * 0.7); // the life starts in the heart and goes to the outside
-      one.speed += (near * near * (0.5 + speed * 1.6) * (p < 3.4 ? 1 : 0) - one.push) * 60 * pause; one.speed *= Math.exp(-pause * 5); one.push = clamp(one.push + one.speed * pause, -0.8, 1.6);
-      const life = Math.max(one.life, full); state.setXY(i, life, one.push); if (life > 0.5) sum++;
+      one.speed += -one.push * 60 * pause; one.speed *= Math.exp(-pause * 5); one.push = clamp(one.push + one.speed * pause, -0.8, 1.6);
+      state.setXY(i, clamp(all * 1.7 - one.r * 0.7), one.push); // the life starts in the heart and goes to the outside
     });
     state.needsUpdate = true;
     dewPetal.forEach((k, i) => dewState.setXY(i, state.getX(k), state.getY(k))); dewState.needsUpdate = true;
-    const part = Math.round(sum / PETALS * 100); if (part >= 65 && !won && p < 1) won = now;
-    plantPaint.uniforms.uAlive.value = Math.max(all, part / 100);
-    return part;
+    plantPaint.uniforms.uAlive.value = all;
   }
 
   const turnQ = new Quaternion(), turnE = new Euler(), corner = new Vector3(), right = new Vector3(), downWay = new Vector3(), look = new Vector3(), m4 = new THREE.Matrix4();
-  let before = 0, began = 0, leanX = 0, leanY = 0;
+  let before = 0, began = 0;
   return {
     setFlowers,
     // phone: the screen of the phone. box: the place of the code. Both in pixels
     draw(p, time, phone, box) {
       const pause = Math.min(0.1, Math.max(0, time - before)), now = performance.now() / 1000; before = time; began += pause; watchSpeed(pause); if (calm) time = 20;
       const narrow = width < 900, come = 1 - Math.pow(1 - clamp(began / 2.8), 3);
-      leanX += (mouse.x - leanX) * 0.04; leanY += (mouse.y - leanY) * 0.04;
       u.uTime.value = time;
       const inGarden = smooth(4.15, 4.6, p), far = mix(value('far', p) * (narrow ? 1.5 : Math.max(1, 1.5 / (width / height))) + (1 - come) * 2.5, narrow ? 8.4 : 6.1 * Math.max(1, 1.65 / (width / height)), inGarden);
-      camera.position.set(leanX * 0.18, leanY * 0.12, far); camera.lookAt(0, 0, 0); camera.aspect = width / height;
+      camera.position.set(0, 0, far); camera.lookAt(0, 0, 0); camera.aspect = width / height;
       const shiftX = narrow ? 0 : value('right', p) * side * (1 - inGarden), shiftY = mix(value('low', p) + (narrow ? -0.12 : 0), narrow ? -0.05 : 0.0, inGarden);
       camera.setViewOffset(width, height, -shiftX * width, -shiftY * height, width, height); camera.updateProjectionMatrix(); camera.updateMatrixWorld();
-      turnE.set(-value('turnX', p) + leanY * 0.12 + (calm ? 0 : Math.sin(time * 0.5) * 0.03), (value('turnY', p) + (calm ? 0 : Math.sin(time * 0.33) * 0.06)) * side + leanX * 0.16, time * 0.03 * (calm ? 0 : 1), 'YXZ');
+      turnE.set(-value('turnX', p) + (calm ? 0 : Math.sin(time * 0.5) * 0.03), (value('turnY', p) + (calm ? 0 : Math.sin(time * 0.33) * 0.06)) * side, time * 0.03 * (calm ? 0 : 1), 'YXZ');
       u.uTurn.value.setFromMatrix4(m4.makeRotationFromQuaternion(turnQ.setFromEuler(turnE)));
 
       const alive1 = u.uOpen; alive1.value = value('open', p) + (calm ? 0 : Math.sin(time * 0.8) * 0.012);
@@ -423,7 +408,7 @@ function startBloom(canvas, code) {
       flyers.material.uniforms.uFly.value = smooth(2.6, 3, p) * (1 - smooth(3.4, 3.7, p)) + smooth(4.6, 5, p) * 1.25; flyers.visible = flyers.material.uniforms.uFly.value > 0.01;
       if (phone) u.uPhone.value.set((phone.x + phone.w / 2) / width, 1 - (phone.y + phone.h / 2) / height, phone.w / 2 / width, phone.h / 2 / height); else u.uPhone.value.set(-9, -9, 0, 0);
       u.uLine.value = Math.sin(time * 1.3) * 1.5;
-      const part = feel(p, now, pause), labels = growGarden(p, time);
+      live(p, now, pause); const labels = growGarden(p, time);
 
       const code5 = smooth(3.52, 3.97, p) * (1 - smooth(4.04, 4.5, p)); flyPaint.uniforms.uStorm.value = smooth(3.15, 3.7, p) * (1 - smooth(4.3, 4.9, p)); flyPaint.uniforms.uCode.value = code5; flying.visible = p > 3.15 && p < 4.9;
       if (flying.visible) {
@@ -440,7 +425,7 @@ function startBloom(canvas, code) {
         xray.visible = true; u.uPhoneOn.value = 1; renderer.setScissor(phone.x, height - phone.y - phone.h, phone.w, phone.h); renderer.setScissorTest(true); renderer.clear(); renderer.render(scene, camera);
         renderer.setScissorTest(false); hidden.forEach(one => { one.visible = true; });
       }
-      return { code: code5, light: smooth(3.35, 3.7, p) * (1 - smooth(4.2, 4.5, p)), life: part, names: labels };
+      return { code: code5, light: smooth(3.35, 3.7, p) * (1 - smooth(4.2, 4.5, p)), names: labels };
     }
   };
 }

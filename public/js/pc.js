@@ -6,7 +6,6 @@ const sections = [...document.querySelectorAll('section')];
 const phone = document.getElementById('phone');
 const codeBox = document.getElementById('code');
 const score = document.getElementById('score');
-const alive = document.getElementById('alive');
 const side = document.documentElement.dir === 'rtl' ? -1 : 1;
 
 // each word of a title comes alone
@@ -153,7 +152,6 @@ async function start() {
     showText(now);
     const look = bloom.draw(now, time / 1000, movePhone(now), findBox());
     playSound(now, time / 1000);
-    if (alive.textContent !== String(look.life)) alive.textContent = look.life;
     showNames(look.names);
     document.body.classList.toggle('light', look.light > 0.5);
     const seen = String(ease((look.code - 0.97) / 0.03));
