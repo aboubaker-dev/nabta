@@ -7,9 +7,19 @@ const dots = document.getElementById('dots').children;
 const next = document.getElementById('next');
 let step = 0;
 
+// the same flower tells the story: it is sick, Nabta looks inside, then it comes back
+const story = [
+  { mood: 'thirsty', life: 0.22, size: 1.08, y: -0.19, turnX: 0.3, turnY: -0.4, frame: null },
+  { mood: 'xray', life: 0.3, size: 0.98, y: -0.2, turnX: 0.55, turnY: 0.55, frame: document.querySelector('.frame') },
+  { mood: 'healthy', life: 1, size: 1.12, y: -0.25, turnX: 0.15, turnY: 0.1, frame: null }
+];
+const flower = startFlower(document.getElementById('flower'), story[0]);
+
 function show(number) {
   step = Math.max(0, Math.min(number, words.length - 1));
   welcome.dataset.step = step;
+  if (step === 2) flower.water();
+  flower.set(story[step]);
   for (let i = 0; i < words.length; i++) {
     words[i].classList.toggle('on', i === step);
     dots[i].classList.toggle('on', i === step);

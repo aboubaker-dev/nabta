@@ -3,6 +3,7 @@ const list = document.getElementById('list');
 const message = document.getElementById('message');
 let plants = [];
 let tasks = [];
+const flower = startFlower(document.getElementById('flower'), { mood: 'thirsty', life: 0.2, size: 1.2, x: lang === 'ar' ? -0.24 : 0.24, y: -0.06 });
 let chosen = 0; // 0 is today, 7 is "after this week"
 
 function tasksOf(number) {
@@ -34,6 +35,8 @@ function showTitle() {
   if (!day.length) message.textContent = t('Nothing to do');
   else if (done === day.length) message.textContent = t('All done. Your plants thank you!');
   else message.textContent = t('{0} of {1} done', done, day.length);
+  const part = day.length ? done / day.length : 1;
+  flower.set({ mood: part === 1 ? 'healthy' : 'thirsty', life: 0.2 + part * 0.8 });
   document.getElementById('progress').style.width = day.length ? `${100 * done / day.length}%` : '0';
 }
 
@@ -78,7 +81,10 @@ document.querySelector('main').addEventListener('click', function (event) {
 listenTasks(list, function (id) {
   tasks.find(task => task.id === id).isCompleted = true;
   showStrip();
-  showTitle();
+  flower.water();
+  // the last task: we go up to see the flower open
+  if (!tasksOf(chosen).some(isOpen)) document.querySelector('main').scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
+  setTimeout(showTitle, 600);
 });
 
 async function loadTasks() {

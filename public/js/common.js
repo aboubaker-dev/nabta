@@ -152,6 +152,7 @@ function plantCard(plant) {
         <img src="${plantPhoto(plant.id)}" alt="">
         <span><h3>${clean(plant.name)}</h3>
         <small class="${plant.status === 'healthy' ? 'good' : ''}">${statusTitles[plant.status] || clean(plant.status)}</small></span>
+        <b class="score ${plant.healthScore < 70 ? 'care' : ''}">${plant.healthScore}</b>
       </a>
       <button class="remove" data-id="${plant.id}" data-name="${clean(plant.name)}" aria-label="${clean(t('Delete {0}', plant.name))}">${icon('trash')}</button>
     </div>`;

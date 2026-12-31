@@ -7,9 +7,11 @@ const loginTab = document.getElementById('loginTab');
 const registerTab = document.getElementById('registerTab');
 const eye = document.getElementById('eye');
 let isRegister = false;
+const flower = startFlower(document.getElementById('flower'), { mood: 'healthy', size: 1.15, y: -0.04 });
 
 function choose(register) {
   isRegister = register;
+  flower.set({ mood: register ? 'soil_issue' : 'healthy', turnY: register ? 0.5 : -0.35 });
   form.classList.toggle('register', register);
   loginTab.setAttribute('aria-pressed', !register);
   registerTab.setAttribute('aria-pressed', register);
