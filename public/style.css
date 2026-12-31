@@ -88,8 +88,6 @@ main::-webkit-scrollbar { display: none; }
 .scan-tab { position: relative; display: grid; place-items: center; width: 74px; height: 74px; margin: -34px auto 0; border-radius: 50%; background: var(--button); color: #fff; box-shadow: 0 0 0 6px var(--card); transition: transform .15s; }
 .scan-tab:active { transform: scale(.94); }
 .scan-tab .icon { width: 32px; height: 32px; }
-.scan-tab::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 50%; background: var(--button); animation: pulse 2.6s ease-out infinite; }
-@keyframes pulse { 0%, 30% { transform: scale(1); opacity: .55; } 100% { transform: scale(1.6); opacity: 0; } }
 
 body:not(.home-page, .scan-page, .login-page, .welcome-page)::after { content: ""; position: fixed; inset: auto 0 0; z-index: 4; height: 110px; background: linear-gradient(transparent, var(--page) 70%); pointer-events: none; }
 
@@ -100,8 +98,12 @@ body:not(.home-page, .scan-page, .login-page, .welcome-page)::after { content: "
 .bottom-sheet h2 { margin-bottom: 14px; }
 @keyframes rise { from { transform: translateY(100%); } }
 
-/* ---------- The living flower (js/flower.js) ---------- */
-.sky { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* ---------- The flower behind the pages (js/flower.js) ---------- */
+.sky { position: absolute; inset: 0; overflow: hidden; }
+.sky img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; opacity: 0; transition: opacity .5s; }
+.sky img.on { opacity: 1; }
+/* in Arabic the text is on the other side */
+[dir="rtl"] .day-top .sky, [dir="rtl"] .profile-top .sky { transform: scaleX(-1); }
 
 /* ---------- Home: one plant on the whole screen ---------- */
 .home-page, .welcome-page { background: var(--night); }
@@ -114,7 +116,6 @@ body:not(.home-page, .scan-page, .login-page, .welcome-page)::after { content: "
 .slides { display: flex; overflow: auto hidden; touch-action: pan-x; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .slides::-webkit-scrollbar { display: none; }
 .slide { position: relative; flex: 0 0 100%; overflow: hidden; scroll-snap-align: start; scroll-snap-stop: always; }
-@keyframes breathe { to { transform: scale(1.12); } }
 .slide::after { content: ""; position: absolute; inset: 38% 0 0; background: linear-gradient(#04080600, #040806b3 34%, #040806e6 75%); }
 .slide-text { position: absolute; inset: auto 0 120px; z-index: 1; max-width: 560px; margin: auto; padding: 0 24px; opacity: 0; transform: translateY(24px); transition: opacity .5s, transform .5s cubic-bezier(.2, .8, .2, 1); }
 .slide.on .slide-text { opacity: 1; transform: none; }
@@ -164,7 +165,7 @@ body:not(.home-page, .scan-page, .login-page, .welcome-page)::after { content: "
 /* the flower of the day */
 .day-top { position: relative; height: 250px; margin: -36px -20px 26px; overflow: hidden; border-radius: 0 0 34px 34px; background: var(--night); color: #fff; }
 .day-top::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, #04080699, #04080600 60%); }
-.day-top > div { position: absolute; inset: auto 24px 26px; z-index: 1; }
+.day-top > div:not(.sky) { position: absolute; inset: auto 24px 26px; z-index: 1; }
 .day-top h1 { max-width: 62%; }
 .day-top p { margin-top: 6px; font-weight: 500; }
 .progress { height: 10px; margin-top: 16px; border-radius: 5px; background: #ffffff3d; overflow: hidden; }
@@ -277,7 +278,7 @@ body:not(.home-page, .scan-page, .login-page, .welcome-page)::after { content: "
 /* ---------- My profile ---------- */
 .profile-top { position: relative; height: 330px; overflow: hidden; background: var(--night); color: #fff; }
 .profile-top::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, #040806b3, #04080600 65%); }
-.profile-top div { position: absolute; inset: auto 24px 62px; z-index: 1; }
+.profile-top div:not(.sky) { position: absolute; inset: auto 24px 62px; z-index: 1; }
 .profile-top p { margin-top: 4px; color: #d3e6d9; overflow-wrap: anywhere; }
 .letter { display: grid; place-items: center; width: 72px; height: 72px; margin-bottom: 12px; border: 4px solid #fff; border-radius: 50%; background: var(--button); font: 700 34px Gabarito, sans-serif; }
 .letter:empty { visibility: hidden; }

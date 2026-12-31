@@ -108,7 +108,7 @@ async function watchGarden(bloom) {
         const { flowers, total } = await res.json();
         const isNew = bloom.setFlowers(flowers, first);
         first = false;
-        if (total) document.getElementById('gardenText').textContent = t(total === 1 ? '1 flower planted. Scan the code and add yours.' : '{0} flowers planted. Scan the code and add yours.', total);
+        if (total) document.getElementById('gardenText').textContent = t(total === 1 ? '1 flower planted. Scan the small code and add yours.' : '{0} flowers planted. Scan the small code and add yours.', total);
         if (isNew && whereAreWe() > 3.4 && whereAreWe() < 4.95) goTo(pageEnd(), 3); // go and see it
       }
     } catch (error) { /* the server is off for a moment, we ask again */ }
@@ -118,14 +118,18 @@ async function watchGarden(bloom) {
 
 async function start() {
   const home = await findAddress().catch(() => null);
-  const address = home && home + '/garden.html'; // the page where you plant a flower
+  const address = home; // the big code opens the app
   let code = null;
   if (address) {
     code = qrcode(0, 'M');
     code.addData(address);
     code.make();
     codeBox.innerHTML = code.createSvgTag({ scalable: true, margin: 0 });
-    document.getElementById('smallCode').innerHTML = codeBox.innerHTML;
+    // the small code of the garden opens the page where you plant a flower
+    const garden = qrcode(0, 'M');
+    garden.addData(home + '/garden.html');
+    garden.make();
+    document.getElementById('smallCode').innerHTML = garden.createSvgTag({ scalable: true, margin: 0 });
     codeBox.querySelector('rect')?.remove(); // no white square, the petals are under it
     document.getElementById('address').textContent = address;
     document.getElementById('wifi').hidden = address.startsWith('https:');

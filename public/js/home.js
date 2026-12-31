@@ -1,8 +1,6 @@
 const slides = document.getElementById('slides');
 const dots = document.getElementById('dots');
-const place = { y: -0.2, size: 1.02 };
-const flower = startFlower(document.getElementById('flower'), { ...place, mood: 'healthy', life: 1 });
-let looks = []; // how the flower looks for each plant
+const flower = startFlower(document.getElementById('flower'));
 
 function slide(plant, tasks) {
   const list = tasks.filter(task => task.plantId === plant.id);
@@ -34,20 +32,14 @@ const firstSlide = `
   </section>`;
 
 // a sick plant is a dry flower. Each task of today gives it some life
-function lookOf(plant, tasks, i) {
-  const list = tasks.filter(task => task.plantId === plant.id), done = list.filter(task => task.isCompleted).length;
+let shown = 0; // the number of the visible plant
+function showFlower() {
+  const plant = plants[shown];
+  if (!plant) return flower.show('thirsty', 0.3);
+  const list = today.filter(task => task.plantId === plant.id), done = list.filter(task => task.isCompleted).length;
   const score = plant.healthScore / 100;
-  return { mood: moods[plant.status] ? plant.status : 'healthy', life: score + (1 - score) * 0.8 * (list.length ? done / list.length : 0), turnY: i % 2 ? 0.5 : -0.4, size: place.size };
+  flower.show(plant.status, score + (1 - score) * 0.8 * (list.length ? done / list.length : 0));
 }
-
-// between two plants, the flower changes under the finger
-function followFinger() {
-  if (!looks.length) return;
-  const at = Math.min(looks.length - 1, Math.abs(slides.scrollLeft) / slides.clientWidth), i = Math.floor(at), part = at - i;
-  const a = looks[i], b = looks[i + 1] || a, less = 1 - Math.sin(part * Math.PI) * 0.3;
-  flower.jump({ ...a, size: a.size * less }, { ...b, size: b.size * less }, part);
-}
-slides.addEventListener('scroll', followFinger, { passive: true });
 
 // the visible slide shows its text, and its dot is longer
 function watchSlides() {
@@ -56,6 +48,7 @@ function watchSlides() {
   const observer = new IntersectionObserver(entries => entries.forEach(entry => {
     entry.target.classList.toggle('on', entry.isIntersecting);
     dots.children[all.indexOf(entry.target)]?.classList.toggle('on', entry.isIntersecting);
+    if (entry.isIntersecting && plants.length) { shown = all.indexOf(entry.target); showFlower(); }
   }), { root: slides, threshold: 0.6 });
   all.forEach(one => observer.observe(one));
 }
@@ -69,9 +62,7 @@ async function loadHome() {
     // the plant that needs us the most comes first
     plants.sort((a, b) => a.healthScore - b.healthScore);
     slides.innerHTML = plants.length ? plants.map(plant => slide(plant, today)).join('') : firstSlide;
-    looks = plants.map((plant, i) => lookOf(plant, today, i));
-    if (looks.length) flower.set(looks[0]);
-    else flower.set({ mood: 'thirsty', life: 0.3 });
+    showFlower();
   } catch (error) {
     console.error(error);
     slides.innerHTML = `
@@ -83,12 +74,8 @@ async function loadHome() {
 
 loadHome();
 
-// "Done": the flower drinks
+// "Done": the flower looks better
 listenTasks(slides, function (id) {
-  const task = today.find(one => one.id === id);
-  task.isCompleted = true;
-  const i = plants.findIndex(plant => plant.id === task.plantId);
-  looks[i] = lookOf(plants[i], today, i);
-  flower.water();
-  setTimeout(() => flower.set(looks[i]), 700);
+  today.find(one => one.id === id).isCompleted = true;
+  showFlower();
 });

@@ -98,11 +98,10 @@ const arabic = {
   'Small tasks, on the right day. Today: water it slowly.': 'مهام صغيرة في اليوم المناسب. اليوم: اسقها ببطء.',
   'And everything comes back': 'ويعود كل شيء إلى الحياة',
   'Start again': 'من البداية',
-  "Open your phone's camera and look at the code. Plant a flower: it grows here.": 'افتح كاميرا هاتفك وانظر إلى الرمز. ازرع وردة، وستنبت هنا.',
   'This garden is yours': 'هذه الحديقة لكم',
-  'Scan the code and plant the first flower.': 'افحص الرمز وازرع أول وردة.',
-  '1 flower planted. Scan the code and add yours.': 'زرعت وردة واحدة. افحص الرمز وأضف وردتك.',
-  '{0} flowers planted. Scan the code and add yours.': 'عدد الورود المزروعة: {0}. افحص الرمز وأضف وردتك.',
+  'Scan the small code and plant the first flower.': 'افحص الرمز الصغير وازرع أول وردة.',
+  '1 flower planted. Scan the small code and add yours.': 'زرعت وردة واحدة. افحص الرمز الصغير وأضف وردتك.',
+  '{0} flowers planted. Scan the small code and add yours.': 'عدد الورود المزروعة: {0}. افحص الرمز الصغير وأضف وردتك.',
 
   // the phone page where you plant a flower
   'Plant your flower': 'ازرع وردتك', 'Color': 'اللون', 'Your name': 'اسمك', 'Plant it': 'ازرعها',
