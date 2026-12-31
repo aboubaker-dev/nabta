@@ -1,4 +1,3 @@
-// A small plant jumps in, bends left and right, says "nabta" and jumps out
 if (sayHello && !isLeaving) {
   const petals = [0, 45, 90, 135, 180, 225, 270, 315]
     .map(turn => `<ellipse cx="100" cy="40" rx="9" ry="15" transform="rotate(${turn} 100 56)"/>`).join('');
@@ -40,5 +39,13 @@ if (sayHello && !isLeaving) {
   document.documentElement.classList.add('hello-on');
   hello.addEventListener('animationend', event => { if (event.target === hello) close(); });
   hello.addEventListener('click', close); // a touch skips it
-  setTimeout(close, 4000);
+
+  // make the whole animation last 3 seconds
+  const main = hello.getAnimations()[0];
+  if (main) {
+    const speed = main.effect.getComputedTiming().endTime / 3000;
+    hello.getAnimations({ subtree: true }).forEach(a => a.playbackRate = speed);
+  }
+
+  setTimeout(close, 4000); // backup
 }
