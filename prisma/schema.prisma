@@ -73,6 +73,14 @@ model HealthLog {
   recordedAt DateTime @default(now())
 }
 
+// وردة زرعها شي واحد من تيليفونو فالحقل ديال الـ PC
+model Flower {
+  id        String   @id @default(uuid())
+  name      String
+  color     String   // pink | red | orange | yellow | white | purple
+  createdAt DateTime @default(now())
+}
+
 model Badge {
   id         String   @id @default(uuid())
   userId     String

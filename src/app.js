@@ -9,6 +9,7 @@ const authRoutes = require('./routes/auth.routes');
 const scanRoutes = require('./routes/scan.routes');
 const plantRoutes = require('./routes/plant.routes');
 const taskRoutes = require('./routes/task.routes');
+const flowerRoutes = require('./routes/flower.routes');
 
 const app = express();
 app.set('trust proxy', 'loopback'); // باش يخدم مع رابط https ديال VS Code
@@ -18,6 +19,9 @@ app.set('trust proxy', 'loopback'); // باش يخدم مع رابط https دي�
 app.use(helmet({ contentSecurityPolicy: { directives: { upgradeInsecureRequests: null } } }));
 app.use(cors());
 app.use(express.json({ limit: '10kb' })); // حماية من إرسال بيانات JSON ضخمة
+
+// قبل الحد ديال الطلبات: الـ PC كيسول على الورود كل جوج ثواني
+app.use('/api/flowers', flowerRoutes);
 
 const limiter = rateLimit({
   windowMs: 15 * 60 * 1000,

@@ -1,0 +1,45 @@
+/* The phone page where you plant a flower. The color comes from js/garden.js */
+@font-face { font-family: Gabarito; font-weight: 400 900; font-display: swap; src: url(fonts/gabarito.woff2); }
+@font-face { font-family: Figtree; font-weight: 300 900; font-display: swap; src: url(fonts/figtree.woff2); }
+@font-face { font-family: Gabarito; font-weight: 400 900; font-display: swap; src: url(fonts/readex-arabic.woff2); unicode-range: U+0600-06FF, U+FD3E-FD3F; }
+@font-face { font-family: Figtree; font-weight: 300 900; font-display: swap; src: url(fonts/readex-arabic.woff2); unicode-range: U+0600-06FF, U+FD3E-FD3F; }
+
+:root { --back: #ffc3d6; --ink: #3d0a22; }
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+html, body { height: 100%; overflow: hidden; }
+body { display: flex; flex-direction: column; font: 500 17px/1.45 Figtree, system-ui, sans-serif; color: var(--ink); background: var(--back); transition: background .5s; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+header { display: flex; justify-content: space-between; align-items: center; padding: max(18px, env(safe-area-inset-top)) 22px 0; }
+.logo { font: 800 28px/1 Gabarito, sans-serif; letter-spacing: -.5px; }
+header button { min-height: 44px; font-weight: 600; }
+
+.flower { position: relative; flex: 1; min-height: 0; }
+.flower svg { position: absolute; inset: 0; margin: auto; width: 78%; height: 86%; max-height: 380px; animation: sway 6s ease-in-out infinite alternate; }
+.flower path { transition: fill .4s; }
+@keyframes sway { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+/* the flower leaves the phone and goes to the big screen */
+.flower.gone { animation: fly 1.1s cubic-bezier(.6, -.2, .7, .4) forwards; }
+@keyframes fly { 20% { transform: translateY(26px) scale(.94); } to { transform: translateY(-120vh) rotate(50deg) scale(.6); } }
+.flower.back { animation: open .7s cubic-bezier(.2, 1.2, .4, 1); }
+@keyframes open { from { transform: scale(0); } }
+
+form, section { width: 100%; max-width: 480px; margin: 0 auto; padding: 10px 22px max(24px, env(safe-area-inset-bottom)); text-align: center; }
+h1 { font: 700 38px/1.05 Gabarito, Figtree, sans-serif; letter-spacing: -.02em; text-wrap: balance; }
+[dir="rtl"] h1 { letter-spacing: 0; line-height: 1.3; font-size: 34px; }
+.colors { display: flex; justify-content: center; gap: 8px; margin: 18px 0; }
+.colors button { flex: none; width: min(46px, 12vw); aspect-ratio: 1; border-radius: 50%; background: var(--c); border: 4px solid var(--back); box-shadow: 0 0 0 0 var(--ink); transition: box-shadow .2s, transform .2s, border-color .5s; }
+.colors [aria-pressed="true"] { box-shadow: 0 0 0 3px var(--ink); transform: scale(1.08); }
+input { width: 100%; height: 60px; padding: 0 20px; border: 0; border-radius: 30px; background: #ffffffb8; color: var(--ink); font: 600 19px Figtree, sans-serif; text-align: center; }
+input::placeholder { color: inherit; opacity: .68; }
+.error { min-height: 26px; padding: 3px 0; font-size: 15px; font-weight: 600; }
+.button { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 60px; border-radius: 30px; background: var(--ink); color: var(--back); font: 700 20px Gabarito, Figtree, sans-serif; text-decoration: none; transition: transform .15s, background .5s, color .5s; }
+.button:active { transform: scale(.96); }
+.button:disabled { opacity: .6; }
+section { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+section p { margin: 14px 0 34px; font-size: 19px; }
+#more { min-height: 54px; margin-top: 6px; font-weight: 600; }
+@media (max-height: 560px) { .flower { display: none; } }
+@media (prefers-reduced-motion: reduce) { .flower svg { animation: none; } .flower.gone { animation-duration: .01s; } }

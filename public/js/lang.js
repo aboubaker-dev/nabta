@@ -88,7 +88,29 @@ const arabic = {
   'Your plant is waiting': 'نبتتك في انتظارك',
   'With HTML, CSS and JavaScript, Node.js, Express, PostgreSQL and Gemini.': 'باستعمال HTML وCSS وJavaScript وNode.js وExpress وPostgreSQL وGemini.',
   'Try it on your phone': 'جربها على هاتفك',
-  'Too dry': 'جاف جدا', 'Dry': 'جافة', 'None': 'لا توجد', 'Good': 'جيد'
+  'Too dry': 'جاف جدا', 'Dry': 'جافة', 'None': 'لا توجد', 'Good': 'جيد',
+  'Sound': 'الصوت',
+  'This field is thirsty': 'هذا الحقل عطشان',
+  'Move your mouse over it, and give it life. Then scroll.': 'حرك الفأرة فوقه وأعد إليه الحياة، ثم انزل في الصفحة.',
+  'out of 100 is alive': 'من 100 عاد إلى الحياة',
+  "Nabta sees what you can't": 'نبتة ترى ما لا تراه',
+  'Take one photo. It looks at the plant and tells you what is wrong, in simple words.': 'التقط صورة واحدة. تنظر إلى النبتة وتخبرك بالمشكل بكلمات بسيطة.',
+  'It tells you what to do': 'وتخبرك بما تفعله',
+  'Small tasks, on the right day. Today: water it slowly.': 'مهام صغيرة في اليوم المناسب. اليوم: اسقها ببطء.',
+  'And everything comes back': 'ويعود كل شيء إلى الحياة',
+  'Start again': 'من البداية',
+  "Open your phone's camera and look at the code. Plant a flower: it grows here.": 'افتح كاميرا هاتفك وانظر إلى الرمز. ازرع وردة، وستنبت هنا.',
+  'This garden is yours': 'هذه الحديقة لكم',
+  'Scan the code and plant the first flower.': 'افحص الرمز وازرع أول وردة.',
+  '1 flower planted. Scan the code and add yours.': 'زرعت وردة واحدة. افحص الرمز وأضف وردتك.',
+  '{0} flowers planted. Scan the code and add yours.': 'عدد الورود المزروعة: {0}. افحص الرمز وأضف وردتك.',
+
+  // the phone page where you plant a flower
+  'Plant your flower': 'ازرع وردتك', 'Color': 'اللون', 'Your name': 'اسمك', 'Plant it': 'ازرعها',
+  'pink': 'وردي', 'red': 'أحمر', 'orange': 'برتقالي', 'yellow': 'أصفر', 'white': 'أبيض', 'purple': 'بنفسجي',
+  'Look at the big screen': 'انظر إلى الشاشة الكبيرة', 'Your flower is growing in the field.': 'وردتك تنبت الآن في الحقل.',
+  'Discover Nabta': 'اكتشف نبتة', 'Plant another one': 'ازرع وردة أخرى',
+  'It did not work. Check your connection and try again.': 'لم تنجح العملية. تحقق من الاتصال وحاول مرة أخرى.'
 };
 
 const lang = localStorage.getItem('lang') === 'ar' ? 'ar' : 'en';

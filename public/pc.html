@@ -5,66 +5,72 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Nabta is on your phone</title>
   <link rel="icon" href="img/logo.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="pc.css">
   <script src="js/theme.js"></script>
   <script src="js/lang.js"></script>
 </head>
-<body class="pc-page">
-  <main>
-  <section class="top" id="main">
-    <canvas id="flower" aria-hidden="true"></canvas>
+<body>
+  <canvas id="field" aria-hidden="true"></canvas>
+
+  <!-- the phone that scans: only a frame, the field changes inside -->
+  <div class="phone" id="phone" aria-hidden="true">
+    <i></i><i></i><i></i><i></i>
+    <b id="score">48</b>
+  </div>
+
+  <header>
     <span class="logo">nabta</span>
-    <button class="lang" id="lang"></button>
+    <button id="sound" aria-pressed="false">Sound</button>
+    <button id="lang"></button>
+    <button class="full" id="getCode">Get your QR code</button>
+  </header>
 
-    <div class="words-pc">
-      <div id="first">
-        <h1>This flower is thirsty. Nabta can see it.</h1>
-        <p>Nabta is an app on your phone. Take one photo of a plant: it finds the problem and gives you a plan for the week.</p>
-        <button class="button" id="getCode">Get your QR code</button>
-        <a class="how" href="#how">How it works</a>
+  <main>
+    <section class="hello">
+      <div>
+        <h1>This field is thirsty</h1>
+        <p>Move your mouse over it, and give it life. Then scroll.</p>
       </div>
-      <div id="second" class="off">
-        <h1>Now point your phone here</h1>
-        <p id="help" role="status">Open your phone's camera and look at the code. Nabta opens by itself.</p>
-        <p id="address" class="address" dir="ltr"></p>
-        <button class="button see" id="back">Back to the flower</button>
-        <p id="wifi" class="wifi" hidden>The phone must be on the same Wi-Fi as this computer.</p>
-      </div>
-    </div>
-
-    <div class="stage" id="stage">
-      <div class="found before bad" style="top: 25%" data-at="0.42"><b>Too dry</b><span>Water</span></div>
-      <div class="found after" style="top: 33%" data-at="0.28"><b>Good</b><span>Light</span></div>
-      <div class="found before" style="top: 58%" data-at="-0.18"><b>None</b><span>Insects</span></div>
-      <div class="found after" style="top: 70%" data-at="-0.42"><b>Dry</b><span>Soil</span></div>
-      <div class="qr" id="qr"></div>
-    </div>
-  </section>
-
-  <!-- the phone stays, its screen changes with the text -->
-  <section class="story" id="how">
-    <h2>From one photo to a healthy plant</h2>
-    <div class="story-grid">
-      <ol id="steps">
-        <li><h3>Take one photo</h3><p>Of a flower, a leaf or the soil. Nabta decides by itself what it sees.</p></li>
-        <li><h3>See what is wrong</h3><p>Water, soil, insects and light, in simple words, with a health score out of 100.</p></li>
-        <li><h3>Do one small thing at a time</h3><p>Nabta puts the care in your week. Press Done, and the task fills with water.</p></li>
-        <li><h3>Watch it heal</h3><p>Scan it again after a few days. The history keeps every score, so you see the change.</p></li>
-      </ol>
-      <div class="phone-place"><div class="phone" id="phone" aria-hidden="true"></div></div>
-    </div>
-  </section>
-
-  <section class="team">
-    <h2>Your plant is waiting</h2>
-    <p>With HTML, CSS and JavaScript, Node.js, Express, PostgreSQL and Gemini.</p>
-    <button class="button" id="tryIt">Try it on your phone</button>
-    <small><span>Dahlia photo: vultilion, Flickr,</span> <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a><span>, colors changed</span></small>
-  </section>
+      <p class="alive"><b id="alive">0</b><span>out of 100 is alive</span></p>
+    </section>
+    <section>
+      <h2>Nabta sees what you can't</h2>
+      <p>Take one photo. It looks at the plant and tells you what is wrong, in simple words.</p>
+      <ul>
+        <li class="bad"><span>Water</span><b>Too dry</b></li>
+        <li class="bad"><span>Soil</span><b>Dry</b></li>
+        <li><span>Insects</span><b>None</b></li>
+        <li><span>Light</span><b>Good</b></li>
+      </ul>
+    </section>
+    <section>
+      <h2>It tells you what to do</h2>
+      <p>Small tasks, on the right day. Today: water it slowly.</p>
+    </section>
+    <section>
+      <h2>And everything comes back</h2>
+      <p>Scan it again after a few days. The history keeps every score, so you see the change.</p>
+    </section>
+    <section class="end">
+      <h2>Now point your phone here</h2>
+      <p id="help" role="status">Open your phone's camera and look at the code. Plant a flower: it grows here.</p>
+      <p id="address" dir="ltr"></p>
+      <p id="wifi" hidden>The phone must be on the same Wi-Fi as this computer.</p>
+    </section>
+    <section class="garden">
+      <h2>This garden is yours</h2>
+      <p id="gardenText">Scan the code and plant the first flower.</p>
+      <button class="full" id="again">Start again</button>
+    </section>
   </main>
+  <div id="names" aria-hidden="true"></div>
+  <div class="small-code" id="smallCode"></div>
+  <div class="code" id="code"></div>
 
   <script src="js/qrcode.js"></script>
-  <script src="js/flower.js"></script>
+  <script src="js/three.js"></script>
+  <script src="js/field.js"></script>
+  <script src="js/sound.js"></script>
   <script src="js/pc.js"></script>
 </body>
 </html>

@@ -24,4 +24,9 @@ const scanBodySchema = z.object({
   plantId: z.string().optional(),
 });
 
-module.exports = { registerSchema, loginSchema, nameSchema, passwordSchema, scanBodySchema };
+const flowerSchema = z.object({
+  name: z.string().trim().min(1).max(16),
+  color: z.enum(['pink', 'red', 'orange', 'yellow', 'white', 'purple']),
+});
+
+module.exports = { flowerSchema, registerSchema, loginSchema, nameSchema, passwordSchema, scanBodySchema };

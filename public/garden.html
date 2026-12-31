@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Plant a flower - Nabta</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="garden.css">
+  <script src="js/theme.js"></script>
+  <script src="js/lang.js"></script>
+</head>
+<body>
+  <header>
+    <span class="logo">nabta</span>
+    <button id="lang"></button>
+  </header>
+
+  <div class="flower" id="flower" aria-hidden="true"></div>
+
+  <form id="form">
+    <h1>Plant your flower</h1>
+    <div class="colors" id="colors" role="group" aria-label="Color"></div>
+    <input id="name" type="text" placeholder="Your name" aria-label="Your name" maxlength="16" required autocomplete="given-name" enterkeyhint="done">
+    <p id="message" class="error" role="alert"></p>
+    <button class="button" type="submit" id="plant">Plant it</button>
+  </form>
+
+  <section id="done" hidden>
+    <h1>Look at the big screen</h1>
+    <p>Your flower is growing in the field.</p>
+    <a class="button" href="index.html">Discover Nabta</a>
+    <button id="more">Plant another one</button>
+  </section>
+
+  <script src="js/garden.js"></script>
+</body>
+</html>

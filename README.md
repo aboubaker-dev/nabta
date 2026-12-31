@@ -17,12 +17,14 @@ Scan a plant, read the diagnosis and follow the tasks.
 
 Nabta is a phone app. To see it on a computer, press F12, choose the phone view (Ctrl+Shift+M) and reload.
 
+The computer page is a 3D field (Three.js). Scan its QR code, write your name and choose a color: your flower is saved in the database (table `Flower`) and grows in the field. To remove a flower, delete its row in `npx prisma studio`.
+
 ## To do
 
 - `src/services/weather.service.js` returns a fixed answer. It is not used in the front yet.
 
 Dahlia photo: vultilion, Flickr, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), colors changed. Fonts: Gabarito, Figtree and Readex Pro (OFL).
-The QR code is made with qrcode-generator by Kazuhiko Arase (MIT).
+The 3D is made with Three.js (MIT). The QR code is made with qrcode-generator by Kazuhiko Arase (MIT).
 
 ## Team
 

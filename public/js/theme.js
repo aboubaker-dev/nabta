@@ -7,6 +7,7 @@ const thisPage = location.pathname.split('/').pop() || 'index.html';
 function findPage() {
   if (isComputer) return 'pc.html';
   if (thisPage === 'pc.html') return 'index.html';
+  if (thisPage === 'garden.html') return thisPage; // open to everybody, without an account
   // the first time, we explain what Nabta does
   if (!localStorage.getItem('welcome')) return 'welcome.html';
   if (!localStorage.getItem('token') && !['login.html', 'welcome.html'].includes(thisPage)) return 'login.html';
