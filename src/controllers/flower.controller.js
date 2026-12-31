@@ -1,7 +1,7 @@
 const prisma = require('../config/db');
 const { flowerSchema } = require('../validators/schemas');
 
-// آخر 24 وردة، باش الـ PC يرسمهم فالحقل
+// آخر 24 وردة، باش الـ PC يرسمهم فالجنينة
 async function getFlowers(req, res) {
   try {
     const flowers = await prisma.flower.findMany({ orderBy: { createdAt: 'desc' }, take: 24 });

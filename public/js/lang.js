@@ -90,9 +90,9 @@ const arabic = {
   'Try it on your phone': 'جربها على هاتفك',
   'Too dry': 'جاف جدا', 'Dry': 'جافة', 'None': 'لا توجد', 'Good': 'جيد',
   'Sound': 'الصوت',
-  'This field is thirsty': 'هذا الحقل عطشان',
-  'Move your mouse over it, and give it life. Then scroll.': 'حرك الفأرة فوقه وأعد إليه الحياة، ثم انزل في الصفحة.',
-  'out of 100 is alive': 'من 100 عاد إلى الحياة',
+  'This flower is thirsty': 'هذه الزهرة عطشى',
+  'Move your mouse over its petals, and give them life.': 'حرك الفأرة فوق بتلاتها وأعد إليها الحياة.',
+  'out of 100 is alive': 'من 100 عادت إلى الحياة',
   "Nabta sees what you can't": 'نبتة ترى ما لا تراه',
   'Take one photo. It looks at the plant and tells you what is wrong, in simple words.': 'التقط صورة واحدة. تنظر إلى النبتة وتخبرك بالمشكل بكلمات بسيطة.',
   'It tells you what to do': 'وتخبرك بما تفعله',
@@ -108,7 +108,7 @@ const arabic = {
   // the phone page where you plant a flower
   'Plant your flower': 'ازرع وردتك', 'Color': 'اللون', 'Your name': 'اسمك', 'Plant it': 'ازرعها',
   'pink': 'وردي', 'red': 'أحمر', 'orange': 'برتقالي', 'yellow': 'أصفر', 'white': 'أبيض', 'purple': 'بنفسجي',
-  'Look at the big screen': 'انظر إلى الشاشة الكبيرة', 'Your flower is growing in the field.': 'وردتك تنبت الآن في الحقل.',
+  'Look at the big screen': 'انظر إلى الشاشة الكبيرة', 'Your flower is growing right now.': 'وردتك تنبت الآن.',
   'Discover Nabta': 'اكتشف نبتة', 'Plant another one': 'ازرع وردة أخرى',
   'It did not work. Check your connection and try again.': 'لم تنجح العملية. تحقق من الاتصال وحاول مرة أخرى.'
 };

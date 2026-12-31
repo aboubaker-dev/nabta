@@ -1,4 +1,4 @@
-// The page for computers: you scroll, the field lives. Its petals make the QR code, and the visitors plant flowers with their phone.
+// The page for computers: you scroll, the flower lives. Its petals make the QR code, and the visitors plant flowers with their phone.
 translatePage();
 listenLangButton();
 
@@ -27,7 +27,7 @@ const ease = x => { const t = Math.min(1, Math.max(0, x)); return t * t * (3 - 2
 const pageEnd = () => document.body.scrollHeight - innerHeight;
 const whereAreWe = () => Math.min(5, Math.max(0, scrollY / pageEnd() * 5)); // 0 at the top, 5 at the end
 
-// the phone comes from below, stays over the field, then leaves
+// the phone comes from below, stays over the flower, then leaves
 function movePhone(p) {
   const here = p > 0.5 && p < 1.62;
   phone.style.visibility = here ? 'visible' : 'hidden';
@@ -91,14 +91,14 @@ function showNames(list) {
 }
 
 // the page asks the API every 2 seconds: is there a new flower?
-async function watchGarden(field) {
+async function watchGarden(bloom) {
   let first = true;
   while (true) {
     try {
       const res = await fetch('/api/flowers');
       if (res.ok) {
         const { flowers, total } = await res.json();
-        const isNew = field.setFlowers(flowers, first);
+        const isNew = bloom.setFlowers(flowers, first);
         first = false;
         if (total) document.getElementById('gardenText').textContent = t(total === 1 ? '1 flower planted. Scan the code and add yours.' : '{0} flowers planted. Scan the code and add yours.', total);
         if (isNew && whereAreWe() > 3.4 && whereAreWe() < 4.95) goTo(pageEnd(), 3); // go and see it
@@ -125,8 +125,8 @@ async function start() {
     document.getElementById('help').textContent = t('Connect this computer to the Wi-Fi, then reload the page.');
   }
 
-  const field = startField(document.getElementById('field'), code, lang === 'ar' ? 'نبتة' : 'nabta');
-  if (!field) { // very old computer: only the text and the code
+  const bloom = startBloom(document.getElementById('bloom'), code);
+  if (!bloom) { // very old computer: only the text and the code
     document.documentElement.style.background = '#fff3e6';
     document.body.style.height = 'auto';
     document.body.classList.add('light');
@@ -135,14 +135,14 @@ async function start() {
     return showText(4);
   }
 
-  watchGarden(field);
+  watchGarden(bloom);
   let now = whereAreWe(), last = performance.now();
   requestAnimationFrame(function frame(time) {
     const pause = Math.min(0.1, (time - last) / 1000);
     last = time;
     now += (whereAreWe() - now) * (calm ? 1 : 1 - Math.exp(-pause * 6)); // soft, even with a mouse wheel
     showText(now);
-    const look = field.draw(now, time / 1000, movePhone(now), findBox());
+    const look = bloom.draw(now, time / 1000, movePhone(now), findBox());
     playSound(now, time / 1000);
     alive.textContent = look.life;
     showNames(look.names);
