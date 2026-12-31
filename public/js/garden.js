@@ -1,4 +1,4 @@
-// The phone page: choose a color, write your name, and the flower grows on the big screen
+// The phone page: choose a color, and the flower grows on the big screen
 translatePage();
 listenLangButton();
 
@@ -15,7 +15,6 @@ let color = 'pink';
 
 const flower = document.getElementById('flower');
 const form = document.getElementById('form');
-const nameInput = document.getElementById('name');
 const message = document.getElementById('message');
 const plant = document.getElementById('plant');
 
@@ -60,10 +59,9 @@ form.addEventListener('submit', async function (event) {
     const res = await fetch('/api/flowers', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name: nameInput.value, color })
+      body: JSON.stringify({ color })
     });
     if (!res.ok) throw new Error();
-    nameInput.blur();
     form.hidden = true;
     flower.classList.add('gone');
     setTimeout(() => {
@@ -80,5 +78,4 @@ document.getElementById('more').addEventListener('click', function () {
   document.getElementById('done').hidden = true;
   form.hidden = flower.hidden = false;
   flower.className = 'flower back';
-  nameInput.value = '';
 });

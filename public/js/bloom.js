@@ -274,25 +274,21 @@ function startBloom(canvas, code) {
       if (garden.some(place => place.id === one.id)) return;
       const place = garden.find(place => !place.id);
       if (!place) return;
-      Object.assign(place, { id: one.id, name: one.name, born: first ? -1 : 0, lit: 0 });
+      Object.assign(place, { id: one.id, born: first ? -1 : 0, lit: 0 });
       tintList[garden.indexOf(place)].set(tints[one.color] || tints.pink);
       if (!first) { newest = place; isNew = true; }
     });
     return isNew;
   }
-  const point = new Vector3();
   function growGarden(p, time) {
     const show = smooth(4.2, 4.8, p); gardenPetals.visible = bush.visible = show > 0; bushPaint.uniforms.uUp.value = show;
-    if (!show) return [];
-    return garden.map((place, i) => {
+    if (!show) return;
+    garden.forEach((place, i) => {
       if (place.id && place.born === 0 && p > 4.8) place.born = time; // it waits until we look at the garden
       const t = !place.id || !place.born ? 0 : place.born < 0 || calm ? 1 : clamp((time - place.born) / 3), spot = spots[i];
       grow[i].set(smooth(0, 0.6, t) * show, mix(0.12, 1.02, smooth(0.35, 1, t)));
       heads[i].y = spot[1] - (1 - smooth(0, 0.55, t)) * 1.8 + (calm ? 0 : Math.sin(time * 0.9 + i) * 0.02);
-      if (!place.id) return null;
-      point.set(heads[i].x, heads[i].y - spot[3] * 0.98, heads[i].z + 0.3).project(camera);
-      return { id: place.id, name: place.name, x: (point.x + 1) / 2 * width, y: (1 - point.y) / 2 * height + 26, size: clamp(1.12 + spot[2] * 0.12, 0.62, 1.12), show: smooth(0.7, 1, t) * smooth(4.6, 4.9, p), z: Math.round(20 - spot[2] * 10) };
-    }).filter(Boolean);
+    });
   }
 
   // ---------- Butterflies ----------
@@ -408,7 +404,7 @@ function startBloom(canvas, code) {
       flyers.material.uniforms.uFly.value = smooth(2.6, 3, p) * (1 - smooth(3.4, 3.7, p)) + smooth(4.6, 5, p) * 1.25; flyers.visible = flyers.material.uniforms.uFly.value > 0.01;
       if (phone) u.uPhone.value.set((phone.x + phone.w / 2) / width, 1 - (phone.y + phone.h / 2) / height, phone.w / 2 / width, phone.h / 2 / height); else u.uPhone.value.set(-9, -9, 0, 0);
       u.uLine.value = Math.sin(time * 1.3) * 1.5;
-      live(p, now, pause); const labels = growGarden(p, time);
+      live(p, now, pause); growGarden(p, time);
 
       const code5 = smooth(3.52, 3.97, p) * (1 - smooth(4.04, 4.5, p)); flyPaint.uniforms.uStorm.value = smooth(3.15, 3.7, p) * (1 - smooth(4.3, 4.9, p)); flyPaint.uniforms.uCode.value = code5; flying.visible = p > 3.15 && p < 4.9;
       if (flying.visible) {
@@ -425,7 +421,7 @@ function startBloom(canvas, code) {
         xray.visible = true; u.uPhoneOn.value = 1; renderer.setScissor(phone.x, height - phone.y - phone.h, phone.w, phone.h); renderer.setScissorTest(true); renderer.clear(); renderer.render(scene, camera);
         renderer.setScissorTest(false); hidden.forEach(one => { one.visible = true; });
       }
-      return { code: code5, light: smooth(3.35, 3.7, p) * (1 - smooth(4.2, 4.5, p)), names: labels };
+      return { code: code5, light: smooth(3.35, 3.7, p) * (1 - smooth(4.2, 4.5, p)) };
     }
   };
 }

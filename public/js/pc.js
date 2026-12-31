@@ -80,24 +80,6 @@ function showText(p) {
 }
 
 // ---------- The garden ----------
-const names = new Map(); // one label for each flower
-function showNames(list) {
-  for (const [id, label] of names) if (!list.some(one => one.id === id)) { label.remove(); names.delete(id); }
-  for (const one of list) {
-    let label = names.get(one.id);
-    if (!label) {
-      label = document.createElement('span');
-      label.textContent = one.name; // only text: a name can never be code
-      label.dir = 'auto';
-      document.getElementById('names').append(label);
-      names.set(one.id, label);
-    }
-    label.style.opacity = one.show;
-    label.style.zIndex = 999 - one.z;
-    label.style.transform = `translate(${one.x}px, ${one.y}px) translate(-50%, -100%) scale(${one.size})`;
-  }
-}
-
 // the page asks the API every 2 seconds: is there a new flower?
 async function watchGarden(bloom) {
   let first = true;
@@ -156,7 +138,6 @@ async function start() {
     showText(now);
     const look = bloom.draw(now, time / 1000, movePhone(now), findBox());
     playSound(now, time / 1000);
-    showNames(look.names);
     document.body.classList.toggle('light', look.light > 0.5);
     const seen = String(ease((look.code - 0.97) / 0.03));
     if (codeBox.style.opacity !== seen) codeBox.style.opacity = seen;

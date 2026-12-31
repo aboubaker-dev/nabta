@@ -25,7 +25,6 @@ const scanBodySchema = z.object({
 });
 
 const flowerSchema = z.object({
-  name: z.string().trim().min(1).max(16),
   color: z.enum(['pink', 'red', 'orange', 'yellow', 'white', 'purple']),
 });
 

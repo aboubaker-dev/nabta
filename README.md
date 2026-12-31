@@ -17,7 +17,7 @@ Scan a plant, read the diagnosis and follow the tasks.
 
 Nabta is a phone app. To see it on a computer, press F12, choose the phone view (Ctrl+Shift+M) and reload.
 
-The computer page is a giant 3D flower (Three.js). The big QR code opens the app. The small QR code at the end opens the garden: write your name and choose a color, and your flower is saved in the database (table `Flower`) and grows in the garden. To remove a flower, delete its row in `npx prisma studio`.
+The computer page is a giant 3D flower (Three.js). The big QR code opens the app. The small QR code at the end opens the garden: choose a color, and your flower is saved in the database (table `Flower`) and grows in the garden. To remove a flower, delete its row in `npx prisma studio`.
 
 ## To do
 

@@ -105,7 +105,7 @@ const arabic = {
   '{0} flowers planted. Scan the small code and add yours.': 'عدد الورود المزروعة: {0}. افحص الرمز الصغير وأضف وردتك.',
 
   // the phone page where you plant a flower
-  'Plant your flower': 'ازرع وردتك', 'Color': 'اللون', 'Your name': 'اسمك', 'Plant it': 'ازرعها',
+  'Plant your flower': 'ازرع وردتك', 'Color': 'اللون', 'Plant it': 'ازرعها',
   'pink': 'وردي', 'red': 'أحمر', 'orange': 'برتقالي', 'yellow': 'أصفر', 'white': 'أبيض', 'purple': 'بنفسجي',
   'Look at the big screen': 'انظر إلى الشاشة الكبيرة', 'Your flower is growing right now.': 'وردتك تنبت الآن.',
   'Discover Nabta': 'اكتشف نبتة', 'Plant another one': 'ازرع وردة أخرى',

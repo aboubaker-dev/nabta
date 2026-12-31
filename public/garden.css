@@ -32,8 +32,6 @@ h1 { font: 700 38px/1.05 Gabarito, Figtree, sans-serif; letter-spacing: -.02em; 
 .colors { display: flex; justify-content: center; gap: 8px; margin: 18px 0; }
 .colors button { flex: none; width: min(46px, 12vw); aspect-ratio: 1; border-radius: 50%; background: var(--c); border: 4px solid var(--back); box-shadow: 0 0 0 0 var(--ink); transition: box-shadow .2s, transform .2s, border-color .5s; }
 .colors [aria-pressed="true"] { box-shadow: 0 0 0 3px var(--ink); transform: scale(1.08); }
-input { width: 100%; height: 60px; padding: 0 20px; border: 0; border-radius: 30px; background: #ffffffb8; color: var(--ink); font: 600 19px Figtree, sans-serif; text-align: center; }
-input::placeholder { color: inherit; opacity: .68; }
 .error { min-height: 26px; padding: 3px 0; font-size: 15px; font-weight: 600; }
 .button { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 60px; border-radius: 30px; background: var(--ink); color: var(--back); font: 700 20px Gabarito, Figtree, sans-serif; text-decoration: none; transition: transform .15s, background .5s, color .5s; }
 .button:active { transform: scale(.96); }
