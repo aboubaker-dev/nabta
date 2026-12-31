@@ -24,7 +24,11 @@ async function findAddress() {
 }
 
 const ease = x => { const t = Math.min(1, Math.max(0, x)); return t * t * (3 - 2 * t); };
-const pageEnd = () => document.body.scrollHeight - innerHeight;
+// the size of the page is measured once, not at each picture: measuring is slow
+let end = 0, boxNow = null;
+const measure = () => { end = document.body.scrollHeight - innerHeight; boxNow = null; };
+addEventListener('resize', measure);
+const pageEnd = () => end || (measure(), end);
 const whereAreWe = () => Math.min(5, Math.max(0, scrollY / pageEnd() * 5)); // 0 at the top, 5 at the end
 
 // the phone comes from below, stays over the flower, then leaves
@@ -36,18 +40,19 @@ function movePhone(p) {
   const come = ease((p - 0.5) / 0.38), leave = ease((p - 1.24) / 0.38);
   const x = innerWidth * (0.5 + (small ? 0 : 0.22 * side)) - w / 2;
   const y = innerHeight * (small ? 0.29 : 0.54) - h / 2 + (1 - come) * innerHeight - leave * innerHeight * 1.1;
-  phone.style.width = w + 'px';
-  phone.style.height = h + 'px';
+  if (phone.style.height !== h + 'px') { phone.style.width = w + 'px'; phone.style.height = h + 'px'; }
   phone.style.transform = `translate(${x}px, ${y}px)`;
-  score.textContent = Math.round(92 - 44 * ease((p - 0.75) / 0.2));
+  const points = String(Math.round(92 - 44 * ease((p - 0.75) / 0.2)));
+  if (score.textContent !== points) score.textContent = points;
   return { x: x + 9, y: y + 9, w: w - 18, h: h - 18 };
 }
 
 function findBox() {
+  if (boxNow) return boxNow;
   const small = innerWidth < 900, size = Math.min(innerHeight * (small ? 0.36 : 0.58), innerWidth * (small ? 0.7 : 0.36));
   const box = { x: innerWidth * (0.5 + (small ? 0 : 0.21 * side)), y: innerHeight * (small ? 0.72 : 0.48), size };
   Object.assign(codeBox.style, { left: box.x - size / 2 + 'px', top: box.y - size / 2 + 'px', width: size + 'px', height: size + 'px' });
-  return box;
+  return boxNow = box;
 }
 
 // a soft scroll through the whole story
@@ -65,7 +70,11 @@ function goTo(place, seconds) {
 document.getElementById('getCode').addEventListener('click', () => goTo(pageEnd() * 0.8, 13 * Math.abs(4 - whereAreWe()) / 4 + 0.5));
 document.getElementById('again').addEventListener('click', () => goTo(0, 3));
 
+let shown = '';
 function showText(p) {
+  const key = [Math.abs(p - Math.round(p)) < (p > 3.5 ? 0.3 : 0.36) ? Math.round(p) : -1, p > 3.6, p > 4.7].join();
+  if (key === shown) return; // nothing changed
+  shown = key;
   sections.forEach((one, i) => one.classList.toggle('on', Math.abs(p - i) < (i >= 4 ? 0.3 : 0.36)));
   document.getElementById('getCode').classList.toggle('gone', p > 3.6);
   document.getElementById('smallCode').classList.toggle('on', p > 4.7 && codeBox.innerHTML !== '');
@@ -144,10 +153,11 @@ async function start() {
     showText(now);
     const look = bloom.draw(now, time / 1000, movePhone(now), findBox());
     playSound(now, time / 1000);
-    alive.textContent = look.life;
+    if (alive.textContent !== String(look.life)) alive.textContent = look.life;
     showNames(look.names);
     document.body.classList.toggle('light', look.light > 0.5);
-    codeBox.style.opacity = ease((look.code - 0.97) / 0.03);
+    const seen = String(ease((look.code - 0.97) / 0.03));
+    if (codeBox.style.opacity !== seen) codeBox.style.opacity = seen;
     requestAnimationFrame(frame);
   });
 }
